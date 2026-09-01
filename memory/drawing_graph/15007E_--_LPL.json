@@ -6587,7 +6587,7 @@
         "marking_snips": [
           "data/drawings/processed/view_snips/15007E_--_LPL/page_001_DMC2.png"
         ],
-        "render_dpi": 300
+        "render_dpi": 150
       },
       "warnings": [
         "No standards citation was explicitly printed on this page."
@@ -6640,7 +6640,7 @@
         "header_snip": "data/drawings/processed/view_snips/15007E_--_LPL/page_002_header.png",
         "footer_snip": "data/drawings/processed/view_snips/15007E_--_LPL/page_002_footer.png",
         "marking_snips": [],
-        "render_dpi": 300
+        "render_dpi": 150
       },
       "warnings": [
         "No standards citation was explicitly printed on this page."
@@ -6693,7 +6693,7 @@
         "header_snip": "data/drawings/processed/view_snips/15007E_--_LPL/page_003_header.png",
         "footer_snip": "data/drawings/processed/view_snips/15007E_--_LPL/page_003_footer.png",
         "marking_snips": [],
-        "render_dpi": 300
+        "render_dpi": 150
       },
       "warnings": [
         "No standards citation was explicitly printed on this page."
@@ -6746,7 +6746,7 @@
         "header_snip": "data/drawings/processed/view_snips/15007E_--_LPL/page_004_header.png",
         "footer_snip": "data/drawings/processed/view_snips/15007E_--_LPL/page_004_footer.png",
         "marking_snips": [],
-        "render_dpi": 300
+        "render_dpi": 150
       },
       "warnings": [
         "No standards citation was explicitly printed on this page."
@@ -6799,7 +6799,7 @@
         "header_snip": "data/drawings/processed/view_snips/15007E_--_LPL/page_005_header.png",
         "footer_snip": "data/drawings/processed/view_snips/15007E_--_LPL/page_005_footer.png",
         "marking_snips": [],
-        "render_dpi": 300
+        "render_dpi": 150
       },
       "warnings": [
         "No standards citation was explicitly printed on this page."
@@ -19263,7 +19263,7 @@
         "marking_snips": [
           "data/drawings/processed/view_snips/15007E_--_LPL/page_006_DMC1.png"
         ],
-        "render_dpi": 300
+        "render_dpi": 150
       },
       "warnings": [
         "No standards citation was explicitly printed on this page."
@@ -31727,7 +31727,7 @@
         "marking_snips": [
           "data/drawings/processed/view_snips/15007E_--_LPL/page_007_DMC1.png"
         ],
-        "render_dpi": 300
+        "render_dpi": 150
       },
       "warnings": [
         "No standards citation was explicitly printed on this page."
@@ -38307,7 +38307,7 @@
         "marking_snips": [
           "data/drawings/processed/view_snips/15007E_--_LPL/page_008_DMC2.png"
         ],
-        "render_dpi": 300
+        "render_dpi": 150
       },
       "warnings": [
         "No standards citation was explicitly printed on this page."
@@ -50769,7 +50769,7 @@
         "marking_snips": [
           "data/drawings/processed/view_snips/15007E_--_LPL/page_009_DMC1.png"
         ],
-        "render_dpi": 300
+        "render_dpi": 150
       },
       "warnings": [
         "No standards citation was explicitly printed on this page."
@@ -63231,7 +63231,7 @@
         "marking_snips": [
           "data/drawings/processed/view_snips/15007E_--_LPL/page_010_DMC1.png"
         ],
-        "render_dpi": 300
+        "render_dpi": 150
       },
       "warnings": [
         "No standards citation was explicitly printed on this page."
@@ -69811,7 +69811,7 @@
         "marking_snips": [
           "data/drawings/processed/view_snips/15007E_--_LPL/page_011_DMC2.png"
         ],
-        "render_dpi": 300
+        "render_dpi": 150
       },
       "warnings": [
         "No standards citation was explicitly printed on this page."
@@ -82273,7 +82273,7 @@
         "marking_snips": [
           "data/drawings/processed/view_snips/15007E_--_LPL/page_012_DMC1.png"
         ],
-        "render_dpi": 300
+        "render_dpi": 150
       },
       "warnings": [
         "No standards citation was explicitly printed on this page."
@@ -94735,7 +94735,7 @@
         "marking_snips": [
           "data/drawings/processed/view_snips/15007E_--_LPL/page_013_DMC1.png"
         ],
-        "render_dpi": 300
+        "render_dpi": 150
       },
       "warnings": [
         "No standards citation was explicitly printed on this page."
@@ -110448,6 +110448,6 @@
   "explicit_standard_citations": [],
   "applicable_standards_research": ".planning/research/LAYOUT-DRAWING-RESEARCH.md",
   "precision_note": "Text and bounding boxes come from native PDF vector objects in 1/72-inch page points; 300-DPI renders are evidence previews, not the extraction source. Category meanings for manufacturer-specific prefixes remain low-confidence heuristics.",
-  "generated_at": "2026-08-31T17:35:42+05:30",
+  "generated_at": "2026-09-01T11:33:03+05:30",
   "extractor": "scripts/extract_layout_drawings.py"
 }

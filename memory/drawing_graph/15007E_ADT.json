@@ -6581,7 +6581,7 @@
         "marking_snips": [
           "data/drawings/processed/view_snips/15007E_ADT/page_001_DMC2.png"
         ],
-        "render_dpi": 300
+        "render_dpi": 150
       },
       "warnings": [
         "No standards citation was explicitly printed on this page."
@@ -10564,6 +10564,6 @@
   "explicit_standard_citations": [],
   "applicable_standards_research": ".planning/research/LAYOUT-DRAWING-RESEARCH.md",
   "precision_note": "Text and bounding boxes come from native PDF vector objects in 1/72-inch page points; 300-DPI renders are evidence previews, not the extraction source. Category meanings for manufacturer-specific prefixes remain low-confidence heuristics.",
-  "generated_at": "2026-08-31T17:35:43+05:30",
+  "generated_at": "2026-09-01T11:33:04+05:30",
   "extractor": "scripts/extract_layout_drawings.py"
 }

@@ -1,0 +1,247 @@
+{
+  "drawing_id": "10003149116_D11_001_CEPS_NSK_A3W3_HEATSINK 1",
+  "source_file": "C:\\Users\\nazme\\AI project\\Ingenious Blueprint\\data\\drawings\\raw\\10003149116_D11_001_CEPS_NSK_A3W3_HEATSINK 1.tif",
+  "image_size": {
+    "width": 18724,
+    "height": 13244
+  },
+  "title_block": {
+    "title": "Size x [ym]",
+    "ordering_no_material_no": "rial 260,844-20",
+    "document_no": null,
+    "revision": "N",
+    "version": null,
+    "scale": null,
+    "date_released": "2015-07-27",
+    "weight": null,
+    "department": null,
+    "status": null,
+    "pep_phase": null,
+    "system_id": null,
+    "page_of": "1",
+    "format": null,
+    "document_content": "Forvia Drawing"
+  },
+  "revision_compliance_raw_text": "= uM —_S, 4 a\n= Sr a | Zh\n—GE-ZFT_TT] Hella Logo /;\\ ed <i\nSa NSS | eau EP TA\n7 R51 20.1 —— jOereer eae : L ae cit\n}>CUOGISIV< | LI\n0.4] A] B/C SSS ANTE Detail D netail C ~A\\\nON MP2 Scale: 2:1 , vee 5\nCale: , .\nSection view K-K Section view AD-AD\nScale: 3:2 Scale: 2:1\n-¢\nsurface requirements:\n- During and after parts manufacturing, grease, silicon based components or medias,\nmold parting agent must be removed before delivery\nfined on drawing - Spots on surfaces caused by washing, rinsing or drying processes not allowed\nined on drawing - Visible corrosion not allowed\n- Parting line of max 0.2mm allowed\n- Gleaning/washing procedure to be agreed by Hella\n- Surface shrinkage, black dots and flow marks are forbidden on cooling and functional areas\nion are allowed only if distance to exterior - Hot cracks are not allowed on cooling and functional areas gto catee.\ner than 1/3 of local wall thickness - No ejectors and parting lines allowed on cooling and functional areas DMC marking s ecifications:\n, /Rz< 350n cooling and functional areas when not specified Example Content:\n01234567015(85678923375200AA0 |\n/ Rz< 500n non functional areas when not specified } } —Cavity number\n- Gate location to be defined by moldflow analysis and must be approved | Te Material Nr\nby Hella before tooling built one eens |\nthe - Sprue, venting, ejectors and parting line marks, shape and arrangement Sequential (floating) number\nmust be approved by Hella before tooling built , Date of production, year counter\n",
+  "parts_list_raw_text": "a VLdLe. oil Composition ration of base material has to be sent for every delievery.\nForbidden materials according to ELV/2005/EC are not allowed.\n_ (ww yp 43s ON INTERSECTION OF THE THO AREAS:\nP| Q) (2x)M6 HOLES: NS VDG-P202-%5/0,0.75/A5/U0.3/H,0/N,0 This component to be manufactured in accordance with:\na -P202-% ! - [REC1] 00-10-050/--K\nc PSD VDG-P202-%7/8,2/A7/U0.5/H,0/N,0\nGLZLZ, Z n0/ Na — ZL . | - [REC2] 00-10-060/--D\n(A U | ft 7 ZL ' - [REC4] SUBS-MANAG-0001-0001 V21_ Anticipated list of forbidden substances (REAC\nCLL “i, | — CZ Z —\\—Cpaa - latest edition of \"NSK GREEN PROCUREMENT STANDARD'\noy VLILZ, | 0 Ker as YF Nay (2x) Material information must be entered and maintained in the international materi\n| SSNS yee! © — Nee eS 0.6 [MU] IMDS input is under supplier responsibility\nSSS co rai ial ON MP14 * 7 ;\n2 p oS SN aS IMDS to be declared in the ISIR.\n= —— S HET U AI Section cut E-E |\nSSSSSSSS Tl N Section cut V-V Scale: 3:1 The supplier shall confirm and be able to provide evidence that is processes pro\nSNL Za oO . \" are conform to the statutory, regulatory, and other requirements in the countrie\na Rear view Section view U-U Scale: 2:1 they are manufactured.\n; . Scale: 1:1 Scale: 2:1 |\nsection view B-B[2] VDG-P202-%5/8,0.5/A5/U0.2/H_0/N,0 Surface treatment: barrel tumbling\nScale: 2:1 FOR ALL SCREW HOLES Allowable surface\nON R1,R2,R3,R4 AREAS (4x) blowholes sizes are J 6) eas bebe barahnae | 7 | ber - 7\n; _ PACA less than 0.5 mm ——{]0.6| MY] urface tension: 32mN/m min in cooling areas (measured before packing on cooling\nON AREA (Al: = Aas ae after machining \\ S iM Handling with glove is mandatory (no organic polution)\nVDG-P202-%5/0,1/A7/U0.3/H,0/Ne0 N ZO | ‘ Detail A[2] (Aine 3.55 mm of <y (29 supplier to ensure no metallic particles remained inside the machined holes on @\nS Detail B[2] ak Scale: 2:1 CEHAY tole seth 7 on final part.\n; SS Sr , , SS el a .\nSection cut W-W , eC Scale: 2:1 om Section cut F-F packaging:\n3 NU ZO) ' 1 \"\nScale: 1:1 Zz CC 0 FOR ALL SCREW HOLES Scale: 2:1 Agreement on packaging together with Hella manufacturing plant\nwu + ON 21,272,73,74 AREAS (4x) According to packaging data sheet document\n} } J\npO 8 4 Bt a 8\n",
+  "standards_and_certifications_detected": [
+    {
+      "match": "HN20052",
+      "context": "[2)o.3[ufalc  (4x) 07.35 0.1  according HN20052 (2013-08-01)  FOR THE 2 SIMILAR  K  o"
+    },
+    {
+      "match": "VDG-P202",
+      "context": ":  upia| 1-8  - General inner Porosity: VDG-P202-6F3.0  Surface shrinkage, black dots an"
+    },
+    {
+      "match": "HN20103",
+      "context": "4] MBI  Sulfur free according to Hella  HN20103; 2014-09  VJ Ws Bion non functional are"
+    },
+    {
+      "match": "REACH",
+      "context": "ticipated list of forbidden substances (REACH)  aX  Material (180 11469)//Tool no./Ca"
+    },
+    {
+      "match": "HN21007-20",
+      "context": "d supplier  LA,  4  C4  Le  Hella logo (HN21007-20)  4  Ss;  =  =<.  =  Lee  NS  ZZ  La  L"
+    },
+    {
+      "match": "HN 22025",
+      "context": "s as drawn.  Tolerierung 180 8015 AD  - HN 22025 Ausgabe 2015  SS  SS  SS  SSS  SS  19"
+    },
+    {
+      "match": "IMDS",
+      "context": "5  SS  SS  SS  SSS  SS  19  O}0.6| MIU  IMDS input is under supplier responsibility."
+    },
+    {
+      "match": "ISO 8015",
+      "context": "r supplier responsibility.  Tolerancing ISO 8015 AD  - HN 22025 issue date 2015  --HE-"
+    },
+    {
+      "match": "ISIR",
+      "context": "ON MP14 *  IMDS to be declared in the ISIR.  Special Characteristics and Inspectio"
+    },
+    {
+      "match": "HN20037",
+      "context": "Inspection Characteristics according to HN20037, issue 2015-07-27  Masse nach ISO 14405"
+    },
+    {
+      "match": "ISO 14405",
+      "context": "o HN20037, issue 2015-07-27  Masse nach ISO 14405 GG  a  27  | Size 180 14405 GG  s  =  S"
+    },
+    {
+      "match": "VDA 19",
+      "context": "ining  S  Technical Cleanliness acc. to VDA 19.1,  Wax. quantity of particles  Descrip"
+    },
+    {
+      "match": "HN 20302",
+      "context": "Li  on final part.  Measurement acc. to HN 20302.  metallic  non metallic  ook. es Forvi"
+    },
+    {
+      "match": "VDA 495",
+      "context": "ze: AO  Page  Reduced drawing according VDA 4953  According to packaging data sheet doc"
+    }
+  ],
+  "special_characteristics": {
+    "occurrence_counts_from_full_page_scan": {
+      "SC_S": 0,
+      "SC_L": 1,
+      "SC_F": 18,
+      "IC_P": 4
+    },
+    "raw_mentions": [
+      {
+        "match": "SC/F",
+        "context": "1C/P P;  Section cut S-S  Scale:  ast  SC/F P3  warn  Prt  69.31] 16.62  Scale:  a"
+      },
+      {
+        "match": "IC/P",
+        "context": "[u-v]@)  pre  g  ©)  PTS:  38.49/ 1.21  IC/P P2  =\"  ON MP14  M3  V/  PT6  26.85|5.3"
+      },
+      {
+        "match": "IC/P",
+        "context": "DENTLY)  f  ia  pris  Prt2|69.31|-8.31  IC/P P2  Oo  M1  >  P113/65.27|9.18  date st"
+      },
+      {
+        "match": "SC/F",
+        "context": "tt  pri  Q  FAR  =  v4 (4x) 02.75 40.08 SC/F P3 @e@)  °  LA  (2x)  =n  U  9.68 20.25"
+      },
+      {
+        "match": "SC/F",
+        "context": "r max. O.1mm (4X)  MP13 | 0.6  ON MP17  SC/F P3  Functional area for DMC - ECC 200"
+      },
+      {
+        "match": "SC/F",
+        "context": "]  Section cut R-R  AD 0.5 | M |W] U-V  SC/F P3  Detail A  iain  Section view J-J  A"
+      },
+      {
+        "match": "SC/F",
+        "context": "ARTING LINE  Scale:  41  o  Scale:  11  SC/F P3  Specified roughness to be  FOR ALL"
+      },
+      {
+        "match": "SC/F",
+        "context": "PT13  $c/s pgcomplete surface.  iv,  <  SC/F Pt  \\  zi  FOR CENTERING SHAPE U2  1.35"
+      },
+      {
+        "match": "SC/F",
+        "context": "zi  FOR CENTERING SHAPE U2  1.35 x 0\"  SC/F P3  Rz<20 No burrs or hot cracks are al"
+      },
+      {
+        "match": "SC/F",
+        "context": "t cracks are allowed on  1.7 | yp7  ==  SC/F P3  los  this surface.  (2x9®  \\  _  Da"
+      },
+      {
+        "match": "sc/F",
+        "context": "\\  M  Jo,2 oz [Ml  Scale:  2:1  [A]  7  sc/F P3 (39) \\,  \\e\\  i  Wi  Ni  FOR THE 9 C"
+      },
+      {
+        "match": "SC/F",
+        "context": "a  ON U5 U25 V1 5A jW25H35¥1 5 ¥25¥3  SC/F P3  ON R PLANE  Section cut Q-Q  Isomet"
+      },
+      {
+        "match": "SC/F",
+        "context": "° scvF P3  Scale:  11  (2X) M6_x_1_-6H  SC/F P3  D1  D2  (2x)  04.5 s0.05 IC/P P3  ("
+      },
+      {
+        "match": "IC/P",
+        "context": "_-6H  SC/F P3  D1  D2  (2x)  04.5 s0.05 IC/P P3  (4x) 1.15 20.1  Rz < 20  :  00.15 ¢"
+      },
+      {
+        "match": "SC/F",
+        "context": "x)  (2x)  [c]  :  O.4|A  an  -©/0.3|A|B|SC/F P2  O10.8|D/E-F  10.4 |  a)  [L}o.t{A"
+      },
+      {
+        "match": "SC/F",
+        "context": "cracks allowed  fw  am)  ON R2 PLANE *  SC/F P2  (2x)  I  0.1  on these surfaces  Ww"
+      },
+      {
+        "match": "SC/F",
+        "context": "F  (2x)  (2x  R2  10.5 | ML UV  0.1  R  SC/F P3  Section view A-A  (3x)  | 0.5/4  Sc"
+      },
+      {
+        "match": "SC/F",
+        "context": "]B[c]  Vv  0.4) AIBC  RA 20.1  ON MP21  SC/F P3  A 90.5 | A  Hella Logo  AX  ain  TS"
+      },
+      {
+        "match": "SC/F",
+        "context": "POINTS PER SURFACE  Section view C-C  SC/F P3  Yt,Y2  i  —  h  A  (2x) Rt 40.4  No"
+      },
+      {
+        "match": "SC/L",
+        "context": "ety = 1  Section view U-U  Scale:  2:1  SC/L - Special Characteristics related to le"
+      },
+      {
+        "match": "SC/F",
+        "context": "tergabe sorie  Scale:  WW  Scale:  2:1  SC/F - Special Characteristics related to fu"
+      },
+      {
+        "match": "IC/P",
+        "context": ",0  Surface treatment: barrel tumbling  IC/P - Inspection Characteristics  10  the r"
+      },
+      {
+        "match": "SC/F",
+        "context": "VA  ‘echnical cleanliness Requirment: SC/F P5  Maximum no. of Particles per 1000 c"
+      }
+    ],
+    "checksum_validation": {
+      "rule_id": "PROD-SC-001",
+      "rule_title": "SC Checksum Validation",
+      "status": "fail",
+      "evidence": "SC_F: expected 46, found 17",
+      "details": {
+        "expected": {
+          "SC_F": 46
+        },
+        "actual_callouts": {
+          "SC_S": 0,
+          "SC_L": 0,
+          "SC_F": 17,
+          "IC_P": 4
+        },
+        "raw_mentions": {
+          "SC_S": 0,
+          "SC_L": 1,
+          "SC_F": 18,
+          "IC_P": 4
+        },
+        "summary_labels_excluded": {
+          "SC_L": 1,
+          "SC_F": 1
+        },
+        "mismatches": [
+          {
+            "type": "SC_F",
+            "expected": 46,
+            "found": 17
+          }
+        ]
+      }
+    }
+  },
+  "region_boxes_pixels": {
+    "title_block": [
+      11234,
+      10330,
+      18724,
+      13244
+    ],
+    "revision_compliance": [
+      10298,
+      7284,
+      18724,
+      10330
+    ],
+    "parts_list": [
+      0,
+      10330,
+      11234,
+      13244
+    ]
+  },
+  "view_snips": {
+    "title_block": "C:\\Users\\nazme\\AI project\\Ingenious Blueprint\\data\\drawings\\processed\\view_snips\\10003149116_D11_001_CEPS_NSK_A3W3_HEATSINK 1\\title_block.png",
+    "revision_compliance": "C:\\Users\\nazme\\AI project\\Ingenious Blueprint\\data\\drawings\\processed\\view_snips\\10003149116_D11_001_CEPS_NSK_A3W3_HEATSINK 1\\revision_compliance.png",
+    "parts_list": "C:\\Users\\nazme\\AI project\\Ingenious Blueprint\\data\\drawings\\processed\\view_snips\\10003149116_D11_001_CEPS_NSK_A3W3_HEATSINK 1\\parts_list.png"
+  },
+  "ocr_confidence_note": "POC regex-based parsing on Tesseract OCR output; fields should be human-verified before use in engineering decisions."
+}

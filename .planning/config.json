@@ -1,0 +1,26 @@
+{
+  "projectName": "Automotive Drawing Intelligence Hub",
+  "projectCode": "DIH",
+  "workflow": "new-project",
+  "mode": "auto",
+  "domain": "automotive engineering, mechanical design, drawing intelligence, manufacturing documentation",
+  "language": "en",
+  "sourceFormats": ["PDF", "TIFF", "TIF"],
+  "outputFormats": ["JSON", "Markdown", "Excel", "Word", "PowerPoint"],
+  "riskTolerance": "medium",
+  "humanInLoop": true,
+  "memorySystem": "drawing-memory-graph",
+  "standards": [
+    "ISO drawing standards",
+    "JASO automotive standards",
+    "GD&T practice",
+    "customer-specific special characteristics"
+  ],
+  "storageStructure": {
+    "rawDrawings": "data/drawings/raw",
+    "processedDrawings": "data/drawings/processed",
+    "memory": "memory",
+    "exports": "data/exports",
+    "planning": ".planning"
+  }
+}

@@ -1,0 +1,27 @@
+- ALL €yectors Marks V TO V,omm recessed | Date of production, day counter
+- Ejectors as defined on 3D model ‘Manufacturer code from the supplier
+|+0,3 |-0,3
+Non written work piece edges described: Yo f DMC guality:
+| Quality level= A or B equivalent to 4 or 3
+t Marking: Contrast to be checked by verifier (Cognex dataman 360)
+H) Material (180 11469)//Tool no./Cavity no. /Hella MAT no./Revision index Lettering DIN 1451-H1.8 Quality range of contrast to be validated by reading tests between Hella
+Date code D.8mm, a point must be added on the first working day of the month and supplier
+Hella logo (HN21007-20)
+1 data system, 0.3mm recessed and embossed (acc. 3D model) max Positions as drawn. Tolerierung ISO 8015 AD - HN 22025 Ausgabe 2015
+. ous as . ; Tolerancing ISO 8015 AD - HN 22025 issue date 2015
+special Characteristics and Inspection Characteristics according to HN20037, issue 2015-07-27 Masse nach IS0 14405 GG / Size IS0 14405 GG
+a, a, Umweltnorm Hella-N20100-02 ist zu beachten
+duct and services Total number of Special Characteristics and Inspections Characteristics: Hella Environmental Standard No 20100-02 to be considered
+§ where sC/S$ - Special Characteristics related to safety = 1 | Weight tolerances according Hella-Norm N22020
+SC/L - Special Characteristics related to legal and regulatory requirements = 0
+SC/F - Special Characteristics related to functions and requirements = 46 (28) Fee eee eee a esenesary ontaisencced’ | aetaeitaiequng Yerereug ud Mteeluns vines alec aet gut ait
+ieee (TET SS Master Material 260,844-20
+| surfaces) wy 38) XXKEXEO' a veneea, 10003149116
+Technical cleanliness Requirment: SC/F P5 :
+reas Z1. 22. 73 & Z4 Technical Cleanliness acc. to VDA 19.1, | Deseription content: Forvia Drawing
+yo middle pressure rinse, No Fibres > 3000 pm,|Class| Size x [ym] HEAT SINK Ook. Rorvda-Ledehnung
+| 1 |4oosx<6o0 | 8] 10 KUEHLKOERPER sreok-in ca: 2025-01-30 10:49
+J |eoosx< too} Size: AO [raye: "Reduced drawing according VDA 496%
+| K |fooo<sx | of 0 F - seit 001 Only valid together with Master Data Sheet same Document No.
+ormat. eite. (assigned to page 1)
+15 I A: AO I; (OS: TO

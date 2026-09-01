@@ -1,0 +1,29 @@
+= uM —_S, 4 a
+= Sr a | Zh
+—GE-ZFT_TT] Hella Logo /;\ ed <i
+Sa NSS | eau EP TA
+7 R51 20.1 —— jOereer eae : L ae cit
+}>CUOGISIV< | LI
+0.4] A] B/C SSS ANTE Detail D netail C ~A\
+ON MP2 Scale: 2:1 , vee 5
+Cale: , .
+Section view K-K Section view AD-AD
+Scale: 3:2 Scale: 2:1
+-¢
+surface requirements:
+- During and after parts manufacturing, grease, silicon based components or medias,
+mold parting agent must be removed before delivery
+fined on drawing - Spots on surfaces caused by washing, rinsing or drying processes not allowed
+ined on drawing - Visible corrosion not allowed
+- Parting line of max 0.2mm allowed
+- Gleaning/washing procedure to be agreed by Hella
+- Surface shrinkage, black dots and flow marks are forbidden on cooling and functional areas
+ion are allowed only if distance to exterior - Hot cracks are not allowed on cooling and functional areas gto catee.
+er than 1/3 of local wall thickness - No ejectors and parting lines allowed on cooling and functional areas DMC marking s ecifications:
+, /Rz< 350n cooling and functional areas when not specified Example Content:
+01234567015(85678923375200AA0 |
+/ Rz< 500n non functional areas when not specified } } —Cavity number
+- Gate location to be defined by moldflow analysis and must be approved | Te Material Nr
+by Hella before tooling built one eens |
+the - Sprue, venting, ejectors and parting line marks, shape and arrangement Sequential (floating) number
+must be approved by Hella before tooling built , Date of production, year counter

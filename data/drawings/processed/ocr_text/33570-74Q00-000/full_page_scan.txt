@@ -1,0 +1,1369 @@
+3
+
+10
+
+11
+
+12
+
+13
+
+14
+
+15
+
+16
+
+17
+
+18
+
+19
+
+22
+
+23
+
+24
+
+OUTLINE
+
+“SPEC TABLE
+
+(2x) 11.4 2037
+
+(2x) 21.5 233
+
+SYSTEM WIRING DIAGRAM
+
+ITEM
+
+SPEC
+
+LT
+
+PIN NO.8
+
+RANGE OF INPUT POTENTIAL
+
+4V~16V
+
+aes
+
+Z
+
+OUTPUT VOLTAGE
+
+4xR420.5
+
+ECU
+
+BOOST MODE : 12: 0.5V , BYPASS MODE : +BB +0/-0.3V
+
+PIN NO.10
+
+MAXIMUM OUTPUT CURRENT
+
+(EOL)
+
+17A ( TOTAL 2CH ( +B OUT , BSO ) @ INPUT VOLTAGE 4V~16V )
+
+ACC SW
+
+BSO
+
+RATED POWER (REFERENCE)
+
+EOL)
+
+APPROX.200W
+
+W{ULS*
+
+So
+
+(BBS!
+
+2
+
+3
+
+>
+
+ONO.
+
+Na
+
+igl 2)
+
+AUDIO
+
+EFFICIENCY
+
+OVER 79% @ INPUT VOLTAGE 6V, 85 deg C, OUTPUT CURRENT 9A
+
+im
+
+i
+
+(2x) 20°03
+
+1G1
+
+SW
+
+OVER 74% @ INPUT VOLTAGE 6V, 85 deg C, OUTPUT CURRENT 17A
+
+3
+
+aiiinin
+
+IGSW [DC/DC
+
+FET2
+
+OVER 75% @ INPUT VOLTAGE 6V, ROOM TEMP, OUTPUT CURRENT 17A
+
+L
+
+¢
+
+So
+
+OVO
+
+N.O.
+
+NUMBER OF OUTPUTS CH
+
+(EO
+
+2CH
+
+@
+
++B OUT IS ALWAYS CONNECTED
+
+|
+
+30A
+
+AND BSO SYNCHRONIZES WITH BSI.
+
+PIN NO.7
+
+7 PIN NO.
+
+ONO:
+
+MIN 2sq
+
+VOLTAGE OF OUTPUT RIPPLE
+
+MAX 200mVP-P
+
+t MAIN
+
+@yse
+
+ie
+
++B niet
+
+METER
+
+OL
+
+FET 1
+
+OPERATING TEMPERATURE RANGE
+
+(2x) 11.1 73%
+
+Pin Number Marking
+
+RELAY
+
+ECM
+
+-40~85'C ( BYPASS OPERATION ) ,-20~85'C ( BOOST OPERATION )
+
+=
+
+Detail D
+
+N.C.
+
+( 39.35 )
+
+Scale:
+
+au
+
+tise
+
+So
+
+STORAGE TEMPERATURE
+
+-40'C~85'C
+
+44.25 10.5
+
+\SerKs
+
+OPERATION FREQUENCY
+
+4 TIMES OF OPERATION FOR 1 SECOND ON AND 14 SECONDS OFF IN 1
+
+27 10.4
+
+N.c.(12) rs CU
+
+MINUTE.
+
+@ 85 deg C 17A, 6V
+
+DIAG DETECTION CONDITION
+
+THE FOLLOWING FAILURE DIAGNOSIS OUTPUTS POSSIBLE.
+
+Connector related dimension
+
+Top view
+
+7 )BCERR
+
+OTHER
+
+UNDERVOLTAGE , OVERVOLTAGE , OVERCURRENT , OVERHEAT , DEFECT ,
+
+PRESENT OTHER FAILMODE .
+
+g
+
+DIAG OUTPUT
+
+NON CRITICAL ERRORS : FREQUENCY 50 Hz:10% DUTY
+
+50%:5%
+
+—_
+
+OL
+
+i: +BB Terminal, LOW: 1.5 V LESS )
+
+CRITICAL ERRORS : +BB TERMINAL VOLTAGE
+
+—
+
+=
+
+PROTECTION FUNCTION
+
+OVERHEAT PROTECTION, OVERCURRENT PROTECTION,
+
+Sy
+
+Eo1C MIN 2¢ T
+
+OVERVOLTAGE PROTECTION AND BATTERY REVERSE POLARITY
+
+16.3 20.3
+
+PROTECTION
+
+a
+
+BODY
+
+WEIGHT
+
+R
+
+240:10g
+
+ENGINE BODY
+
+CONSUMPTION CURRENT
+
+MAX 120 mA
+
+3
+
+DARK CURRENT
+
+ot)
+
+MAX 300pA
+
+aN
+
+CRKS SIGNAL JUDGEMENT TIME OF DC/DC
+
+MIN 10m SECONDS
+
+hen
+
+il
+
+iN
+
+ic
+
+7
+
+20m SECONDS OR LESS AFTER SIGNAL ON OF CRKS
+
+~
+
+_
+
+_
+
+OPERATING CONDITION OF DC/DC (€01)
+
+(INLUDING CRKS SIGNAL JUDGEMENT TIME)
+
+15.3 40.5
+
+CONNECTOR DETAILS
+
+121.2 21.4
+
+MAXIMUM OPERATING TIME OF DC/DC
+
+5 sec
+
+Connector description
+
+System type
+
+Hella
+
+Receptacle
+
+definition
+
+LOAD DUMP VOLTAGE WHEN CURRENT CONSUMER
+
+MAX 35 V
+
+Front view
+
+connector
+
+Housing
+
+IS INTERCEPTED WHILE OPERATING DC/DC
+
+Right view
+
+__Pin type
+
+Pin No.
+
+Function
+
+¢
+
+1
+
+BOOST SELECTOR SWITCH / ACC SELECTOR
+
+FET
+
+E01 (KL31) GND
+
+SWITCH
+
+06.6 20.1 SC/L PS
+
++BB (KL30) POWER SUPPLY INPUT
+
+Power pin
+
+BSO (ACC OUT) ACC OUTPUT
+
+(39.2)
+
+Fa. 20180/L 5)
+
+Nv 2.2 20.1 SC/L PS
+
++BOUT (KL30_STABIL) PERMANENT POWER OUTPUT |
+
+Connector-
+
+BILL OF
+
+MATERIAL
+
+(43.8 )
+
+TYCO Part No
+
+TYCO Part No
+
+IGSW (KL15) IGINITION SWITCH SIGNAL
+
+(27.2)
+
+2502456-1
+
+1-1563331-1
+
+CRKS (KL50) DC/DC ON SIGNAL
+
+i, 2.2 40.1 SC/L P5
+
+ITEM NO. |PART NAME
+
+ary
+
+MATERIAL
+
+Surface Finish
+
+_ (31.8)
+
+1
+
+Signal pin
+
+DCERR (DIAG) DIAGNOSIS OUTPUT
+
+17.5 #1
+
+—
+
+y, i
+
+BSI (ACC IN) ACC INPUT
+
+1
+
+(Printed Circuit Board
+
+1
+
+FR-4
+
+NA
+
+|
+
+!
+
+2
+
+1
+
+CRCA Steel
+
+LIN COMMUNICATION (optional)
+
+Upper Housing
+
+Zinc plating
+
+j—| 40.5
+
+10
+
+R06 XOOXX
+
+10
+
+NO FUNCTION
+
+3
+
+Lower Cover
+
+1
+
+CRCA Steel
+
+Zinc plating
+
+J
+
+I
+
+4
+
+|Label
+
+1
+
+Standard
+
+NA
+
+5
+
+Screws for Connector
+
+2
+
+Steel
+
+Zinc plating
+
+IN
+
+SC/F P3
+
+6
+
+1
+
+PAG/6T-GF25
+
+NA
+
+O Interface required, Harness Connected
+
+(Connector
+
+Detail E
+
+O Interface required, Functionality required but harness not connected
+
+7
+
+Pins
+
+10
+
+Copper Alloy
+
+Nickel with Tin Plating
+
+-F
+
+SZ
+
+Scale 4:1
+
+— Interface not required, circuit pattern required
+
+(Only for Pins)
+
+NN
+
+git
+
+7
+
+(Rotated at 270’)
+
+_—\
+
+—t
+
+VA
+
+GSLOT 0
+
+0.5x9+0.5 SC/F P3 /
+
+THIS DRAWING IS MADE TO MEET ALL SWC'S REQUIREMENTS AS SHOWN IN THE
+
+)
+
+Label Content
+
+0.5
+
+White Paper Label
+
+DESIGN SPECIFICATION DRAWING (DWG.NO. 33570-74QX0). AND NOT TO INFRINGE
+
+Scale 2:1
+
+UPON ANY THIRD PARTY'S INTELLECTUAL PROPERTY RIGHTS.
+
+10.5 #1
+
+1
+
+a{\
+
+\
+
+"Et marking as per ECE R10
+
+TF 145 20.7 SC/F PS
+
+Series of amendments 06
+
+(AR) #4
+
+Notes: -
+
+159.7 #1.2
+
+Mark For Assembly
+
+Hella-TRADEWARK
+
+TO Hella-N 2107-32
+
+vee
+
+SUZUKI MOTOR CO Part no.
+
+BX
+
+e__
+
+BLACK PRINTED
+
+Mechanical Packaging information relevant for ECU depicted
+
+OOOO,
+
+Press and hold the wiring harness before de-latching connector from the
+
+SUZUKI MOTOR CO Part Name.
+
+T sore 01 attributive
+
+respective interface on Housing
+
+\be
+
+Bottom view
+
+| — HN Ver -XX
+
+— CONVERTER ASSY DCOC |
+
+All the dimensions are in mm.
+
+Part HW Details
+
+Vor -XXX
+
+_ ADE IN INDIA
+
+HELLA PART & REVISION LEVEL NO.
+
+IP Protection: IP 30
+
+( PROHIBITION OF ANY TREATMENT, SUCH AS LEAVING THE ELECTRICAL PARTS OUTDOORS OR IN
+
+CS
+
+K
+
+Part SH Details
+
+-
+
+amen
+
+i
+
+~
+
+THE DUST/WATER, WHICH CAUSES DAMAGE TO THEIR FUNCTIONS AT STOCKING AND DELIVERING. )
+
+~
+
+PRODUCTION DATE
+
+HW Version: HW X.X
+
+a)
+
+MANUFACTURING COUNTRY
+
+2
+
+(10)
+
+SW Version: SW X.X.X
+
+bar
+
+Tse
+
+For Product weight consider 240:10 g
+
+=
+
+——
+
+(AR) #3 Certification Type
+
+bw
+
+“(42.5 )
+
+White Paper Label is used.
+
+T sore ot attributive
+
+DC/DC function/performance check at EOL and DMC scanning are done at 100% at room temperature and the /
+
+Lit
+
+J
+
+——
+
+Isometric view
+
+(2
+
+results shall be OK.
+
+F SC/F P1 Attributive
+
+Ss
+
+Section view F-F
+
+Content of DMC
+
+>
+
+1. I/F SPECIFICATIONS IS SHOWN IN "DC/DC CONVERTER I/F SPECIFICATIONS".
+
+SR
+
+Ver. IS SHOWN IN TABLE. PDM DIR NUMBER OF CORRESPONDING SYSTEM DESIGN SPEC IS 10003872283.
+
+Se
+
+ve,
+
+Tolerierung 180 8015 (
+
+HN22025 Ausgabe 2022
+
+6.1 41
+
+BarCode
+
+Vendor
+
+Line
+
+Part No
+
+Date of
+
+Shift Of
+
+Part
+
+Total
+
+2, RELIABILITY TEST IS SHOWN IN
+
+a
+
+Tolerancing 180 8015 (
+
+A
+
+HN22025 issue date 2022
+
+Information | Code
+
+Code
+
+Manufacturing) Manufacture
+
+Serial
+
+.>
+
+SE
+
+" DC/DC CONVERTER RELIABILITY TESTS SPECIFICATIONS Ver. 1.0". PDM NUMBER OF CORRESPONDING DV PLAN IS 10003741065.
+
+CRs.
+
+Pa
+
+UB
+
+|
+
+Hasse nach 180 14405 (
+
+86) | Size 180 14405 (66)
+
+(DDMMYY)
+
+No/Batch
+
+3. THE UNIT MUST CONFORM TO THE RESTRICTIONS ON USE OF ENVIRONMENTAL IMPACT SUBSTANCES
+
+if
+
+SJ
+
+7)
+
+Unweltnorn HN20100-02 ist zu beachten
+
+No
+
+SPECIFIED IN SES N 2402.
+
+7}
+
+(AR)
+
+S.No
+
+1
+
+2
+
+3
+
+4
+
+6
+
+UT
+
+LA OS
+
+Environmental Standard HN20100-02 to be considered
+
+|
+
+|
+
+4, FOR MATERIAL INDICATION : REFER TO SES N 3220
+
+WY
+
+Data
+
+XXXX
+
+x
+
+1 22000002X
+
+XXXXXX
+
+XXXK
+
+|
+
+5. THE DIMENSIONAL TOLERANCES AND GEOMETRICAL TOLERANCES WITHOUT
+
+3
+
+No of
+
+4
+
+1
+
+11
+
+6
+
+1
+
+4
+
+27
+
+INDIVIDUAL TOLERANCE INDICATION SHALL BE SES D 2110.
+
+YD. \\\
+
+So~
+
+Digits
+
+Y////}
+
+Detail G
+
+Scale 10:1
+
+er
+
+Exploded view
+
+‘AR CONTROL TABLE
+
+RECEIVED
+
+ba’
+
+Feb.26.2026
+
+Special characteristics according to HN20037
+
+0 OPERATION
+
+1/0 OPERATIONS CORRECTLY.
+
+#1
+
+MARUTI_SUZUKI_INDIA LTD.
+
+STONATURE
+
+x
+
+"B24, 017 EOL narking added and Label color
+
+Ww?
+
+changed to white
+
+345672
+
+16-01-2026 |HIA/SHRIAN
+
+TO ENSURE THAT THE I/O OPERATIONS,
+
+AMANS ABHARG
+
+ABHOLA
+
+L11,N2 |Notes, Control and compliance table
+
+TRADEMARK/SUPPLIER NAME/LOGO AND TYPE ARE
+
+TRADEMARK/SUPPLIER
+
+PRESENSE OF TRADEMARK ON
+
+Total number of special characteristics:
+
+Feb.27 Mar.03,
+
+Mar.10
+
+x
+
+LAK)
+
+Updated
+
+345672
+
+16-01-2026 |HIA/SHRIAN1
+
+AIS-004
+
+CORRECT. THESE CHECKS GUARANTEE THE UNIFORMITY
+
+#2
+
+SC/S - Special characteristics related to safety = ..
+
+x
+
+tts Kt
+
+345672
+
+16-01-2026 |HIA/SHRIAN1
+
+NAME/LOGO
+
+LABEL SHALL BE CONFIRMED.
+
+SC/L - Special characteristics related to legal and regulatory requirements = 06
+
+rL6,K10/AR warking and SC Werkings added
+
+WITH PRODUCTS THAT HAVE PASSED HOMOLOGATION
+
+INDICATION OF TYPE ON LABEL
+
+xX
+
+Initial Greation
+
+332530
+
+03-10-2025 |HIA/ SHRIANY
+
+TESTS.
+
+TYPE
+
+SHALL BE CORRECT AND
+
+#3
+
+SC/F - Special characteristics related to functions and requirements =06
+
+‘-Indox| war [alate
+
+Feld
+
+Aenderung
+
+Ihender. tr.
+
+Datun
+
+K-6r. [Wane
+
+CONFIRMED.
+
+20/90
+
+Rer.tnd) vas [Page
+
+Zone
+
+Rev. Description
+
+Ec-Wa.
+
+Date
+
+Depart. (Mane
+
+Test Specification
+
+Surface
+
+SEE DRAWING
+
+UNIFORM PROVISION CONCERNING THE
+
+Product Certification Details:
+
+Pruefvorschrift
+
+Oberflaeche
+
+SEE DRAWING
+
+0 OPERATION
+
+1/0 OPERATIONS CORRECTLY.
+
+#1
+
+Material
+
+‘SEE DRAWING
+
+APPROVAL OF VEHICLES WITH REGARD TO
+
+-
+
+Nerkstott
+
+SEE DRAWING
+
+ELECTROMAGNETIC COMPATIBILITY
+
+TRADEMARK/SUPPLIER
+
+PRESENSE OF TRADEMARK ON
+
+#2
+
+Sr.No |Certification Standard
+
+Certification Number
+
+Dated (Certification Agency
+
+Hella reference PDM doc.no.
+
+General Tolerance
+
+Weight
+
+Genicnt
+
+260,000
+
+Cy
+
+TO ENSURE THAT THE I/O OPERATIONS,
+
+NAME/LOGO
+
+LABEL SHALL BE CONFIRMED.
+
+Allgeneintoleranz
+
+TRADEMARK/SUPPLIER NAME/LOGO,TYPE,APPROVAL
+
+1
+
+AIS004:
+
+Part 3: 2009
+
+ARAI/AED/ 20192020 /300000XXXX/CT/XXXXX
+
+ARAL
+
+10003872245
+
+F Scie Ps
+
+has to be treated contdentiaiy. 285 contents
+
+uae teen Lat vartratlh x btu. be Hei
+
+MARK AND APPROVAL NUMBER ARE CORRECT. THESE
+
+INDICATION OF TYPE ON LABEL
+
+without our express
+
+ion. ALL rights res
+
+elally
+
+ina
+
+unserer euscrusctlicton 6
+
+ncere fuer
+
+Fall
+
+chat rechtvantel dun
+
+ng guntate’
+
+‘lle
+
+te vorbehalten,
+
+UN R10
+
+CHECKS GUARANTEE THE UNIFORMITY
+
+TYPE
+
+SHALL BE CORRECTED AND
+
+#3
+
+2
+
+ECE R10 series of Amendment 06 |Ex*10R06/XX*XXXXX*XX
+
+10003872246
+
+TF SC/L PS
+
+the right to
+
+yf
+
+ective rights
+
+Tes
+
+on. contenT
+
+Teleases
+
+WITH PRODUCTS THAT HAVE PASSED HOMOLOGATION
+
+CONFIRMED.
+
+Scale
+
+wassstab
+
+11
+
+Fash
+
+f
+
+veranteert
+
+Freigegeben
+
+HIA
+
+TEST.
+
+INDICATION OF APPROVAL MARK
+
+2025-10-03
+
+APPROVAL MARK AND | AND APPROVAL NUMBER ON LABEL
+
+Projection
+
+Projektionsnethoas
+
+HELLA India Autonotive
+
+PART NUMBER LIST /«
+
+COMPLAICE TABLE
+
+OF]
+
+wEDGI_ (TW)
+
+Private Limited
+
+APPROVAL NUMBER
+
+SHALL BE CORRECT AND
+
+Title
+
+Ordering Wo. Material No.
+
+evision
+
+CONFIRMED.
+
+Ordnungs-Nr, Materdal-Wr.
+
+33570-74000
+
+018.002-00
+
+B2
+
+33570-74Q0X-C01
+
+MSIL (AR)
+
+AR)
+
+CONVERTER ASSY,DC/DC
+
+BES 018.002-00
+
+VEHICLE
+
+ESA
+
+| CONVERTER ASSY.DC/DC | 07400
+
+Document No.
+
+Version]
+
+TEST
+
+TEST
+
+_
+
+UN R10 | AIS-004
+
+Benennung
+
+Dok
+
+nt 4° 49003825889
+
+RELATED REGULATIONS
+
+METHOD OF
+
+SHC PART NUMBER
+
+HELLA PART NUMBER
+
+PART NAME
+
+TYPE
+
+MARK FOR ASSEMBLY
+
+I/F SPEC. VER.
+
+REMARKS
+
+i
+
+cont
+
+Toe
+
+Custoner Draving - Forvia Wane
+
+CAR) Ne
+
+(System Design Spec)
+
+COHVERTER ASSY, DC/DC
+
+vee.
+
+Kunden-Zeichauag Forvia Hane
+
+OBTAINING
+
+(AR) MANAGEMENT OBJECTIVES
+
+AR) CONTROL ITEM
+
+AR) OBJECT
+
+[First
+
+APPROVAL
+
+Erstv
+
+Tine:
+
+Faraat:
+
+status:
+
+alate
+
+Blacee
+
+PEP-Phase:
+
+5
+
+10
+
+11
+
+12
+
+13
+
+14
+
+15
+
+16
+
+17
+
+18
+
+19
+
+20
+
+Syst
+
+1D

@@ -1,0 +1,107 @@
+{
+  "_comment": "Schema grounded in 4 real Hella GmbH & Co. KGaA supplier drawings reviewed in training data: Suzuki/Maruti DC-DC converter, NSK heatsink, TATA intelligent battery sensor.",
+  "drawing": {
+    "drawing_id": "string",
+    "source_file": "string (tif/pdf path)",
+    "format": "TIF | TIFF | PDF",
+    "page_count": "int",
+    "title_block": {
+      "title_en": "e.g. INTELLIGENT BATTERY SENSOR [ TATA M6 ]",
+      "title_local": "e.g. INTELLIGENTER BATTERIESENSOR [ TATA M6 ] (Benennung)",
+      "ordering_no_material_no": "e.g. 6PK 014.285.03",
+      "document_no": "e.g. 10003147026",
+      "revision": "e.g. AA / D11.001.01",
+      "document_content_type": "e.g. Quotation Drawing for Customer / Fervia Drawing",
+      "scale": "e.g. 1:1",
+      "format": "e.g. A2 / A0",
+      "projection_method": "first-angle or third-angle symbol",
+      "responsible_name": "e.g. Rusnac",
+      "department": "e.g. HRO-E (RO)",
+      "date_released": "YYYY-MM-DD",
+      "weight": "e.g. 69.100 G",
+      "general_tolerance_standard": "e.g. per HN20037",
+      "manufacturer": "e.g. HELLA GmbH & Co. KGaA",
+      "page_of": "e.g. 001 of 001",
+      "system_id": "e.g. 10003147026.D11.001.01",
+      "pep_phase": "e.g. Series",
+      "status": "e.g. 25 internal assessm ()",
+      "replaces_document": "string or null",
+      "revision_history_table": [
+        { "index": "string", "change_desc": "string", "eco_no": "string", "date": "date", "department": "string" }
+      ]
+    },
+    "material_table": [
+      { "part_no": "int", "part_name_local": "string", "part_name_en": "string", "material_local": "string", "material_en": "string" }
+    ],
+    "views": [
+      {
+        "view_id": "string",
+        "view_type": "front | rear | isometric | section | detail | auxiliary | section_cut",
+        "label": "e.g. Section view A-A, Detail Z, Auxiliary view B",
+        "scale": "e.g. 2:1, 4:1",
+        "rotation": "e.g. rotated 90Deg",
+        "bounding_box": { "x": 0, "y": 0, "w": 0, "h": 0, "source_page": 0 }
+      }
+    ],
+    "dimensions": [
+      {
+        "dimension_id": "string",
+        "nominal_value": "number",
+        "unit": "mm",
+        "tolerance_upper": "number|null",
+        "tolerance_lower": "number|null",
+        "tolerance_class": "e.g. ISO 8062-DIS / ISO 14405 (GG)",
+        "gdt_symbol": "e.g. position, flatness, profile, concentricity",
+        "datum_references": ["A", "B", "C"],
+        "related_view_id": "string",
+        "region": { "x": 0, "y": 0, "w": 0, "h": 0, "source_page": 0 },
+        "confidence": 0.0
+      }
+    ],
+    "datum_system": {
+      "datum_features": ["A", "B", "C", "U1", "U2", "V1", "V2", "W1", "W2", "W3", "Y1", "Y2", "Z1", "Z2", "Z3", "Z4"],
+      "measuring_planes": ["MP2", "MP3", "..", "MP21"],
+      "notes": "e.g. 'All measuring points 1...13 to be taken within datum system (ABCDE)'"
+    },
+    "special_characteristics": {
+      "legend": {
+        "SC_S": "Special Characteristic - Safety",
+        "SC_L": "Special Characteristic - Legal/Regulatory",
+        "SC_F": "Special Characteristic - Functional",
+        "IC_P": "Inspection Characteristic - Process"
+      },
+      "counts_summary": { "SC_S": 0, "SC_L": 0, "SC_F": 0, "IC_P": 0 },
+      "flagged_items": [
+        { "id": "string", "type": "SC_S|SC_L|SC_F|IC_P", "location": "string", "description": "string", "region": {}, "confidence": 0.0 }
+      ]
+    },
+    "certifications_and_standards": {
+      "tolerancing_standard": "e.g. ISO 8015 (AD), HN22025",
+      "size_tolerancing_standard": "e.g. ISO 14405 (GG)",
+      "environmental_standard": "e.g. Hella-N20100-02 / ELV 2005/EC / REACH",
+      "marking_standard": "e.g. DMC marking per HN20052, ISO 11469 (material marking)",
+      "material_data_system": "e.g. IMDS mandatory input",
+      "process_standards": "e.g. VDG-P202 (mold/tool spec), ISO 8062 (casting tolerance)",
+      "cleanliness_standard": "e.g. VDA 19 / HN 20302",
+      "customer_specific_notes": "e.g. NSK Green Procurement Standard, ISIR declaration"
+    },
+    "connector_and_electrical_data": {
+      "connector_part_numbers": [
+        { "role": "male/receptacle or female", "supplier": "e.g. Tyco", "part_no": "string", "coding": "e.g. Code A" }
+      ],
+      "pin_assignment": [
+        { "pin_no": "int", "function": "e.g. LIN, B+" }
+      ]
+    },
+    "dmc_marking_spec": {
+      "symbol_size_mm": "number",
+      "data_region_mm": "string",
+      "field_size_mm": "string",
+      "module_size_mm": "number",
+      "content_fields": ["material number", "revision status", "Hella material Nr", "sequential number", "date of production", "manufacturer code"]
+    },
+    "notes_and_instructions": [
+      { "id": "string", "text": "string", "category": "surface|cleanliness|packaging|material|environmental|manufacturing", "region": {} }
+    ]
+  }
+}

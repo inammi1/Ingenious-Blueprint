@@ -1,0 +1,484 @@
+{
+  "project": "Automotive Drawing Intelligence Hub - PCB Layout Training",
+  "drawing_count": 3,
+  "page_count": 15,
+  "sheet_type_counts": {
+    "assembly_drawing": 2,
+    "assembly_plot": 3,
+    "component_placement_plot": 3,
+    "copper_layer_plot": 7
+  },
+  "side_counts": {
+    "bottom": 7,
+    "internal": 4,
+    "top": 4
+  },
+  "physical_assembly_reference_inventory": {
+    "bottom": {
+      "unique_reference_count": 688,
+      "unique_counts_by_prefix": {
+        "C": 94,
+        "CK": 13,
+        "D": 31,
+        "DMC": 1,
+        "IC": 6,
+        "L": 5,
+        "MV": 1,
+        "R": 155,
+        "ST": 1,
+        "T": 6,
+        "TP": 375
+      },
+      "unique_counts_by_category": {
+        "capacitor": 94,
+        "connector_or_contact": 13,
+        "connector_or_terminal": 1,
+        "data_matrix_marking": 1,
+        "diode": 31,
+        "inductor": 5,
+        "integrated_circuit": 6,
+        "manufacturer_specific_device": 1,
+        "resistor": 155,
+        "test_point": 375,
+        "transistor_or_transformer": 6
+      }
+    },
+    "top": {
+      "unique_reference_count": 361,
+      "unique_counts_by_prefix": {
+        "C": 149,
+        "CK": 14,
+        "D": 25,
+        "DMC": 1,
+        "F": 1,
+        "IC": 13,
+        "L": 17,
+        "MV": 2,
+        "Q": 4,
+        "R": 121,
+        "RN": 1,
+        "ST": 1,
+        "T": 12
+      },
+      "unique_counts_by_category": {
+        "capacitor": 149,
+        "connector_or_contact": 14,
+        "connector_or_terminal": 1,
+        "data_matrix_marking": 1,
+        "diode": 25,
+        "fuse": 1,
+        "inductor": 17,
+        "integrated_circuit": 13,
+        "manufacturer_specific_device": 2,
+        "resistor": 121,
+        "resistor_network": 1,
+        "transistor": 4,
+        "transistor_or_transformer": 12
+      }
+    }
+  },
+  "validation_summary": {
+    "not_evaluable": 1,
+    "pass": 7
+  },
+  "validation_results": [
+    {
+      "rule_id": "LAY-PKG-001",
+      "title": "Expected layout package is complete",
+      "status": "pass",
+      "evidence": "drawing IDs from this extraction run",
+      "details": {
+        "expected": [
+          "15007E_--_LPL",
+          "15007E_ADB",
+          "15007E_ADT"
+        ],
+        "actual": [
+          "15007E_--_LPL",
+          "15007E_ADB",
+          "15007E_ADT"
+        ],
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    {
+      "rule_id": "LAY-LAYER-001",
+      "title": "LPL layer order and mirror states are complete",
+      "status": "pass",
+      "evidence": "explicit LPL footer labels and mirrored markers",
+      "details": {
+        "expected": [
+          [
+            "TOP",
+            false
+          ],
+          [
+            "2C",
+            false
+          ],
+          [
+            "3C",
+            false
+          ],
+          [
+            "4C",
+            false
+          ],
+          [
+            "5C",
+            false
+          ],
+          [
+            "BOTTOM",
+            false
+          ],
+          [
+            "BOTTOM",
+            true
+          ],
+          [
+            "BPTOP",
+            false
+          ],
+          [
+            "BPBOTTOM",
+            false
+          ],
+          [
+            "BPBOTTOM",
+            true
+          ],
+          [
+            "ASSEMBLY",
+            false
+          ],
+          [
+            "ASSEMBLY",
+            false
+          ],
+          [
+            "ASSEMBLY",
+            true
+          ]
+        ],
+        "actual": [
+          [
+            "TOP",
+            false
+          ],
+          [
+            "2C",
+            false
+          ],
+          [
+            "3C",
+            false
+          ],
+          [
+            "4C",
+            false
+          ],
+          [
+            "5C",
+            false
+          ],
+          [
+            "BOTTOM",
+            false
+          ],
+          [
+            "BOTTOM",
+            true
+          ],
+          [
+            "BPTOP",
+            false
+          ],
+          [
+            "BPBOTTOM",
+            false
+          ],
+          [
+            "BPBOTTOM",
+            true
+          ],
+          [
+            "ASSEMBLY",
+            false
+          ],
+          [
+            "ASSEMBLY",
+            false
+          ],
+          [
+            "ASSEMBLY",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "rule_id": "LAY-MIRROR-001",
+      "title": "Mirrored sheets preserve their source reference inventory",
+      "status": "pass",
+      "evidence": "exact reference-set comparison",
+      "details": [
+        {
+          "comparison": "BOTTOM vs mirrored BOTTOM",
+          "match": true,
+          "expected_count": 688,
+          "actual_count": 688,
+          "missing_count": 0,
+          "unexpected_count": 0,
+          "missing_sample": [],
+          "unexpected_sample": []
+        },
+        {
+          "comparison": "bpBOTTOM vs mirrored bpBOTTOM",
+          "match": true,
+          "expected_count": 688,
+          "actual_count": 688,
+          "missing_count": 0,
+          "unexpected_count": 0,
+          "missing_sample": [],
+          "unexpected_sample": []
+        },
+        {
+          "comparison": "assembly bottom vs mirrored bottom",
+          "match": true,
+          "expected_count": 688,
+          "actual_count": 688,
+          "missing_count": 0,
+          "unexpected_count": 0,
+          "missing_sample": [],
+          "unexpected_sample": []
+        }
+      ]
+    },
+    {
+      "rule_id": "LAY-XDOC-001",
+      "title": "Canonical and LPL reference inventories agree",
+      "status": "pass",
+      "evidence": "exact reference-set comparison across ADT, ADB, copper, placement, and assembly plots",
+      "details": [
+        {
+          "comparison": "ADT vs TOP copper",
+          "match": true,
+          "expected_count": 361,
+          "actual_count": 361,
+          "missing_count": 0,
+          "unexpected_count": 0,
+          "missing_sample": [],
+          "unexpected_sample": []
+        },
+        {
+          "comparison": "ADT vs bpTOP",
+          "match": true,
+          "expected_count": 361,
+          "actual_count": 361,
+          "missing_count": 0,
+          "unexpected_count": 0,
+          "missing_sample": [],
+          "unexpected_sample": []
+        },
+        {
+          "comparison": "ADT vs top assembly plot",
+          "match": true,
+          "expected_count": 361,
+          "actual_count": 361,
+          "missing_count": 0,
+          "unexpected_count": 0,
+          "missing_sample": [],
+          "unexpected_sample": []
+        },
+        {
+          "comparison": "ADB vs BOTTOM copper",
+          "match": true,
+          "expected_count": 688,
+          "actual_count": 688,
+          "missing_count": 0,
+          "unexpected_count": 0,
+          "missing_sample": [],
+          "unexpected_sample": []
+        },
+        {
+          "comparison": "ADB vs bpBOTTOM",
+          "match": true,
+          "expected_count": 688,
+          "actual_count": 688,
+          "missing_count": 0,
+          "unexpected_count": 0,
+          "missing_sample": [],
+          "unexpected_sample": []
+        },
+        {
+          "comparison": "ADB vs bottom assembly plot",
+          "match": true,
+          "expected_count": 688,
+          "actual_count": 688,
+          "missing_count": 0,
+          "unexpected_count": 0,
+          "missing_sample": [],
+          "unexpected_sample": []
+        }
+      ]
+    },
+    {
+      "rule_id": "LAY-MARK-001",
+      "title": "Side-specific DMC markers are present",
+      "status": "pass",
+      "evidence": "coordinate-mapped DMC reference tokens",
+      "details": [
+        {
+          "page": "ADT",
+          "expected_marker": "DMC2",
+          "present": true
+        },
+        {
+          "page": "ADB",
+          "expected_marker": "DMC1",
+          "present": true
+        },
+        {
+          "page": "LPL TOP",
+          "expected_marker": "DMC2",
+          "present": true
+        },
+        {
+          "page": "LPL BOTTOM",
+          "expected_marker": "DMC1",
+          "present": true
+        },
+        {
+          "page": "LPL bpTOP",
+          "expected_marker": "DMC2",
+          "present": true
+        },
+        {
+          "page": "LPL bpBOTTOM",
+          "expected_marker": "DMC1",
+          "present": true
+        },
+        {
+          "page": "LPL assembly top",
+          "expected_marker": "DMC2",
+          "present": true
+        },
+        {
+          "page": "LPL assembly bottom",
+          "expected_marker": "DMC1",
+          "present": true
+        }
+      ]
+    },
+    {
+      "rule_id": "LAY-META-001",
+      "title": "LPL export metadata is internally consistent",
+      "status": "pass",
+      "evidence": "page-edge vector text",
+      "details": {
+        "generated_by": [
+          "kalidu2"
+        ],
+        "generated_at": [
+          "2025-12-01T02:41"
+        ],
+        "plot_format": [
+          "A4L"
+        ],
+        "plot_versions": [
+          "1.54",
+          "1.55"
+        ]
+      }
+    },
+    {
+      "rule_id": "LAY-DATA-001",
+      "title": "All sheets retain native vector evidence",
+      "status": "pass",
+      "evidence": "PDF text and drawing-object inspection",
+      "details": {
+        "pages_checked": 15,
+        "native_vector_pages": 15,
+        "raster_only_or_empty_pages": 0
+      }
+    },
+    {
+      "rule_id": "LAY-STD-001",
+      "title": "Governing standards compliance is established",
+      "status": "not_evaluable",
+      "evidence": "no standards are explicitly cited in the supplied plot PDFs",
+      "details": {
+        "required_inputs": [
+          "controlled fabrication drawing and customer specification",
+          "applicable standard editions and addenda",
+          "native CAM/CAD, stack-up, netlist, BOM, and inspection/test evidence"
+        ],
+        "research": ".planning/research/LAYOUT-DRAWING-RESEARCH.md"
+      }
+    }
+  ],
+  "drawings": [
+    {
+      "drawing_id": "15007E_--_LPL",
+      "page_count": 13,
+      "sheet_types": [
+        "copper_layer_plot",
+        "copper_layer_plot",
+        "copper_layer_plot",
+        "copper_layer_plot",
+        "copper_layer_plot",
+        "copper_layer_plot",
+        "copper_layer_plot",
+        "component_placement_plot",
+        "component_placement_plot",
+        "component_placement_plot",
+        "assembly_plot",
+        "assembly_plot",
+        "assembly_plot"
+      ],
+      "sides": [
+        "top",
+        "internal",
+        "internal",
+        "internal",
+        "internal",
+        "bottom",
+        "bottom",
+        "top",
+        "bottom",
+        "bottom",
+        "top",
+        "bottom",
+        "bottom"
+      ],
+      "explicit_standard_citations": []
+    },
+    {
+      "drawing_id": "15007E_ADB",
+      "page_count": 1,
+      "sheet_types": [
+        "assembly_drawing"
+      ],
+      "sides": [
+        "bottom"
+      ],
+      "explicit_standard_citations": []
+    },
+    {
+      "drawing_id": "15007E_ADT",
+      "page_count": 1,
+      "sheet_types": [
+        "assembly_drawing"
+      ],
+      "sides": [
+        "top"
+      ],
+      "explicit_standard_citations": []
+    }
+  ],
+  "research": ".planning/research/LAYOUT-DRAWING-RESEARCH.md",
+  "schema": ".planning/research/LAYOUT-DRAWING-SCHEMA.json",
+  "generated_at": "2026-08-31T17:48:08+05:30"
+}

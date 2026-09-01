@@ -1,0 +1,2065 @@
+3
+
+q
+
+10
+
+141
+
+12
+
+13
+
+14
+
+15
+
+16
+
+17
+
+18
+
+19
+
+20
+
+24
+
+22
+
+23
+
+24
+
+0.5 | ALBIC
+
+7 5
+
+0.5|A| BB| CC
+
+13.15
+
+ON MP18
+
+8.9
+
+Tool number
+
+MS
+
+M6
+
+ON MP16
+
+Cavity number /i\,
+
+ON PARTING LINE oq EYECTORS ALLOWED
+
+12
+
+ALL measuring points 1,...,13
+
+J]o.5[A]B[c]
+
+ON THESE SURFACES (4x)
+
+to be taken within datum system
+
+£1
+
+OF
+
+Ee
+
+>|0.4/ MY
+
+Section cut T-T
+
+Detail AC
+
+21
+
+ON PARTING LINE
+
+a
+
+NE
+
+@ fo}
+
+REF. |X
+
+y
+
+04.5 20.05 1C/P P;
+
+Section cut S-S
+
+Scale:
+
+ast
+
+SC/F P3
+
+warn
+
+Prt
+
+69.31] 16.62
+
+Scale:
+
+a
+
+(4x)
+
+ZI
+
+\wa]
+
+cx ¢
+
+Pr2
+
+59.34] 16.73
+
+(Lfo.1}a]
+
+Scale:
+
+13
+
+4
+
+O.4|A
+
+=
+
+ini
+
+P13
+
+49,56|17.8
+
+ON R4 PLANE *
+
+F
+
+i=
+
+PTs
+
+38.4 [16.71
+
+0.25 CZ
+
+=
+
+(0.5 [uy [u-v]@)
+
+pre
+
+g
+
+©)
+
+PTS:
+
+38.49/ 1.21
+
+IC/P P2
+
+="
+
+ON MP14
+
+M3
+
+V/
+
+PT6
+
+26.85|5.3
+
+3) 5.45 +0.1 1C/P P2
+
+(5x
+
+23
+
+|
+
+BB
+
+<<
+
+re
+
+yy
+
+PIT
+
+27.52| 18.47
+
+([o.6[a}B[c] \7
+
+Elicit
+
+AD0.6/A}BIC
+
+Al
+
+7<20
+
+M2
+
+pre pir
+
+PTS.
+
+17.7 |18.47
+
+tI
+
+AC
+
+pr9
+
+pu
+
+P13) pr pr}
+
+PT9
+
+5.81 [18.4
+
+x TZ
+
+1
+
+04,5 20.1 1C/P p2 VV
+
+I
+
+——
+
+PT10
+
+11.51/6.55
+
+{a
+
+Babs
+
+@u ON MP14
+
+@® 4x) 1.55 +0.2
+
+(=21,22,23,24
+
+A
+
+ptt
+
+p16
+
+Pritt
+
+12.7
+
+-6.83
+
+| 0.6] A/B/C
+
+Revision rev Z\ @)
+
+//\0.4)A
+
+Production
+
+INDEPENDENTLY)
+
+f
+
+ia
+
+pris
+
+Prt2|69.31|-8.31
+
+IC/P P2
+
+Oo
+
+M1
+
+>
+
+P113/65.27|9.18
+
+date stamp
+
+putt
+
+pri
+
+Q
+
+FAR
+
+=
+
+v4 (4x) 02.75 40.08 SC/F P3 @e@)
+
+°
+
+LA
+
+(2x)
+
+=n
+
+U
+
+9.68 20.25
+
+| 0.4] M|U +}
+
+LI
+
+|
+
+J
+
+EAs
+
+| 0.8/A/B/C
+
+ON PARTING LINE
+
+|
+
+ASE
+
+(2x)
+
+i
+
+i
+
+0.3 CZ|A
+
+24
+
+Burr max. O.1mm (4X)
+
+MP13 | 0.6
+
+ON MP17
+
+SC/F P3
+
+Functional area for DMC - ECC 200
+
+10
+
+Mg
+
+[2)o.3[ufalc
+
+(4x) 07.35 0.1
+
+according HN20052 (2013-08-01)
+
+FOR THE 2 SIMILAR
+
+K
+
+o
+
+(2x
+
+CENTERING SHAPES
+
+L
+
+men [:
+
+=
+
+P|
+
+P
+
+00.3 CZJA
+
+| 0.5/T|B/C
+
+(9.2)
+
+Y4;¥2
+
+[0.5 | A} BB| CC
+
+R
+
+=
+
+17
+
+®
+
++
+
+:
+
+30° +1°
+
+ON MP10
+
+>| | 1A] B/C
+
+5
+
+(2x)
+
+00.4] A] B/C]
+
+Section cut R-R
+
+AD 0.5 | M |W] U-V
+
+SC/F P3
+
+Detail A
+
+iain
+
+Section view J-J
+
+Auxiliary view A
+
+—e]0.4 | M/W
+
+ON MP14
+
+C
+
+Scale:
+
+2:1
+
+Scale:
+
+re
+
+ON PARTING LINE
+
+Scale:
+
+41
+
+o
+
+Scale:
+
+11
+
+SC/F P3
+
+Specified roughness to be
+
+FOR ALL SCREW HOLES ON Z1,22,Z3,24 AREAS (4x)
+
+"quiet zone"
+
+c¢
+
+MEASURE TO BE TAKEN ON MP17 PLANE
+
+(3x)
+
+N77
+
+a SS |
+
+O}0.5 | MU-V
+
+Rear view
+
+ensured over complete DMC surface
+
+{h)
+
+(10x10mm) .
+
+J)
+
+Sy
+
+BAOOG
+
+Scale:
+
+a
+
+Rz<20
+
+No burrs, no hot cracks and no scratches
+
+3)
+
+iS
+
+Sy
+
+Ok O
+
+Section cut P-P
+
+allowed on this surface.
+
+=
+
+a
+
+OT,
+
+DMC marking according HN20052 (2013-08-01) |
+
+AINKINS
+
+(4x)
+
+ae
+
+\
+
+——(
+
+Symbol size
+
+= 18x18 / Data region
+
+=
+
+=
+
+16X16
+
+ey
+
+BB
+
+O}0.3 | MBLC
+
+Scale:
+
+231
+
+SI
+
+\
+
+=
+
+<M
+
+Module size = 0.4
+
+|
+
+Field size = 9.2x9.2mm
+
+HL
+
+FOR THE 4 SIMILAR
+
+FOR ALL SCREW HOLES ON R1,R2,R3,R4 AREAS (4x)
+
+SS
+
+ae
+
+SEE
+
+COMPLETE THREADING
+
+| 0.1] R
+
+aes
+
+{LL \ \
+
+Detail Y
+
+CENTERING SHAPES
+
+es
+
+THROUGH HOLE
+
+(2x) ©
+
+TO BE MEASURED
+
+6.4 | upg
+
+\
+
+—
+
+U1; WA 3253
+
+4
+
+00.3 CZIA
+
+G1) Specified roughness to be ensured over
+
+SS
+
+\\
+
+\\
+
+\\
+
+Scale:
+
+Qs
+
+O} 0.25 | M/ BIC
+
+boas
+
+00.4 ABC
+
+ON PT1,...,PT13
+
+$c/s pgcomplete surface.
+
+iv,
+
+<
+
+SC/F Pt
+
+\
+
+zi
+
+FOR CENTERING SHAPE U2
+
+1.35 x 0"
+
+SC/F P3
+
+Rz<20 No burrs or hot cracks are allowed on
+
+1.7 | yp7
+
+==
+
+SC/F P3
+
+los
+
+this surface.
+
+(2x9®
+
+\
+
+_
+
+Datum System
+
+R
+
+Section view H-H
+
+jo removable
+
+Any type of Elevated Defects are not
+
+=O] 0.5 | MWY
+
+LE
+
++0.08
+
+\S&
+
+——
+
+burrs allowed (2x)
+
+X
+
+A|&
+
+allowed on this entire cooling surface
+
+|
+
+pe =Rt R2,R3, Ra
+
+INDEPENDENTLY)
+
+(4x) 02.8
+
+\
+
+M
+
+Jo,2 oz [Ml
+
+Scale:
+
+2:1
+
+[A]
+
+7
+
+sc/F P3 (39) \,
+
+\e\
+
+i
+
+Wi
+
+Ni
+
+FOR THE 9 CENTERING SHAPES
+
+g
+
+i
+
+and its edges
+
+—
+
+4
+
+FOR THE 9 CENTERING SHAPES
+
+0.5
+
+i,
+
+we)
+
+ON U1;U2; V4 ;W1 ;W2;W3 573
+
+64)
+
+DN 0.5 [AL BLC
+
+a
+
+ON U5 U25 V1 5A jW25H35¥1 5 ¥25¥3
+
+SC/F P3
+
+ON R PLANE
+
+Section cut Q-Q
+
+Isometric view
+
+MIN 17
+
+--f
+
+eeeecececececeseewese
+
+Scale:
+
+2:1
+
+Scale:
+
+Ww
+
+(
+
+is}
+
+Section cut X-X
+
+AB
+
+Ny
+
+LF]
+
+=
+
+(4x) 02.72 °° scvF P3
+
+Scale:
+
+11
+
+(2X) M6_x_1_-6H
+
+SC/F P3
+
+D1
+
+D2
+
+(2x)
+
+04.5 s0.05 IC/P P3
+
+(4x) 1.15 20.1
+
+Rz < 20
+
+:
+
+00.15 ¢Z|D|
+
+(2x)
+
+(2x)
+
+[c]
+
+:
+
+O.4|A
+
+an
+
+-©/0.3|A|B|SC/F P2
+
+O10.8|D/E-F
+
+10.4 |
+
+a)
+
+[L}o.t{A
+
+|| 00.15 |D
+
+00.3] A[B v4
+
+D2
+
+(6x) R1 40.1
+
+(4x)
+
+ON R1,R3,R4
+
+>| 0.2] A
+
+( 1
+
+oy
+
+65.4
+
+L
+
+0.5/8
+
+70.1 02
+
+No burrs and hot cracks allowed
+
+fw
+
+am)
+
+ON R2 PLANE *
+
+SC/F P2
+
+(2x)
+
+I
+
+0.1
+
+on these surfaces
+
+Ww)
+
+erate
+
+| 0.6|D|E-F
+
+(2x)
+
+(2x
+
+R2
+
+10.5 | ML UV
+
+0.1
+
+R
+
+SC/F P3
+
+Section view A-A
+
+(3x)
+
+| 0.5/4
+
+Scale:
+
+a
+
+8.75
+
+rr] 0.5] A
+
+BETWEEN RIBS
+
+R3
+
+(2x20)
+
+R220 @)
+
+0.5 ALBIC
+
+Qo
+
+ON R1,R2,R3,R4
+
+ee
+
+Section view I-I
+
+ZZ
+
+weeeeeeeeeee gee LL
+
+—
+
+> — 70.15 62
+
+4
+
+Cooling areas
+
+(2x)
+
+>|0.2|M
+
+MP21
+
+STN
+
+Specified roughness to be ensured
+
+=,
+
+Scale:
+
+21
+
+70.8] ]W] 43)
+
+over complete surface.
+
+\_¥
+
+Detail B
+
+No burrs or hot cracks
+
+En
+
+unctional areas
+
+LL
+
+ON MP21 a
+
+ON MP20*
+
+allowed on this surface.
+
+(——
+
+oC MP20
+
+4 We
+
+ON MP14*
+
+Scale:
+
+41
+
+0.5/A
+
+Section view L-L
+
+—
+
+AD
+
+R2
+
+AREA D
+
+A
+
+¢
+
+AB
+
+=e
+
+AD10.5/ ABC
+
+Ut, U2
+
+016.7
+
+Scale:
+
+a
+
+ON R PLANE
+
+Section cut AA-AA
+
+aay
+
+jimi
+
+Ve
+
+R8.5 40.5 (2X)
+
+“a 0.4|D[E-F] (21)
+
+D
+
+1,02
+
+R4
+
+Scale:
+
+2:1
+
+f
+
+UNS
+
+yp
+
+{Ao.7Ja[B[c]
+
+tl
+
+U2
+
+Ze
+
+(>
+
+LY
+
+ON MP3 PLANE
+
+Material number
+
+(2x)
+
+0.4]A
+
+ON MP20*
+
+7
+
+fl
+
+(2x)
+
+0-5 ALB IC
+
+1
+
+Section view G-G
+
+[10-5] ups
+
+hy
+
+Material sign
+
+Ol) 0.6) M |W
+
+i
+
+(4x) °
+
+:
+
+:
+
+E —_
+
+Scale:
+
+2:1
+
+|0.7{A
+
+(3x)
+
+5 |ypig
+
+[}o.6 [uu
+
+R3
+
+|e] 00,3[a]B[c]
+
+Vv
+
+0.4) AIBC
+
+RA 20.1
+
+ON MP21
+
+SC/F P3
+
+A 90.5 | A
+
+Hella Logo
+
+AX
+
+ain
+
+TS
+
+:
+
+ON MP2 & MP19
+
+10.4/A
+
+i:
+
+?
+
+PLANES
+
+=
+
+12.25 | ypo |
+
+Section view D-D
+
+WY
+
+Rt so.
+
+A;—4¢
+
+I
+
+Scale:
+
+1
+
+\
+
+7.75 |yp4 et 8
+
+[70.4] AB] C]
+
+—
+
+—.
+
+\
+
+Detail D
+
+D pt,2
+
++
+
+ON MP20*
+
+R4
+
+(2x)
+
+ON MP12
+
+Detail ¢
+
+ite
+
+i=] 0.5} A
+
+Scale:
+
+211
+
+©) | AA
+
+‘
+
+4
+
+0.4 CZ|A
+
+Scale:
+
+2:1
+
+Section view AD-AD
+
+TIE A
+
+a
+
+Ut
+
+wi
+
+F
+
+0.4 CZ)L
+
+Section view K-K
+
+Rz<20
+
+ON MP14 *
+
+Scale:
+
+2:1
+
+(2x) Rt 40.4
+
+*
+
+(2x)
+
+wets Y
+
+val
+
+//\0.2 CZ|M
+
+Scale:
+
+3:2
+
+i
+
+:
+
+Y
+
+ON AT LEAST FOUR
+
+ON MP4 PLANE
+
+%
+
+i)
+
+0.3 cz[A|B|C|
+
+V
+
+ae
+
+POINTS PER SURFACE
+
+Section view C-C
+
+SC/F P3
+
+Yt,Y2
+
+i
+
+—
+
+h
+
+A
+
+(2x) Rt 40.4
+
+No burrs allowed
+
+AA
+
+Scale:
+
+WW
+
+Surface requirements:
+
+on these surfaces
+
+0.4 AI BIC
+
+- During and after parts manufacturing, grease, silicon based components or medias,
+
+(2x)
+
+Front view
+
+Section cut Z-Z
+
+mold parting agent must be removed before delivery
+
+(2x)
+
+ON MP20 *
+
+Scale:
+
+Qu
+
+Spots on surfaces caused by washing, rinsing or drying processes not allowed
+
+$
+
+, [0.5 CZ/A|2)
+
+4
+
+ON MP13 *
+
+Scale:
+
+WW
+
+ON MP13*
+
+*=Measuring plane can be taken 1mm away from plane defined on drawing
+
+0.4 CZ|1
+
+D1 0.6 [MY
+
+Measured linked values to be extrapolate from plane defined on drawing
+
+Visible corrosion not allowed
+
+ON BOTH AREAS D
+
+ON MP21
+
+taking into account the draft angle in this area
+
+Parting line of max 0.2mm allowed
+
+(18)[//[0.3 ¢Z|M
+
+Cleaning/washing procedure to be agreed by Hella
+
+N AT LEAST FOUR
+
+-**=Draft angle for information
+
+POINTS PER SURFACE
+
+ON Mt... M10
+
+:
+
+upia| 1-8
+
+- General inner Porosity: VDG-P202-6F3.0
+
+Surface shrinkage, black dots and flow marks are forbidden on cooling and functional areas
+
++
+
+0.3 CZ\A
+
+Single blowholes in thick areas including bigger extension are allowed only if distance to exterior
+
+Hot cracks are not allowed on cooling and functional areas
+
+[S]o.3 [alec
+
+surface is bigger than 1mm and maximum extension is lower than 1/3 of local wall thickness
+
+No ejectors and parting lines allowed on cooling and functional areas
+
+NC marking specifications:
+
+Xample Content:
+
+No burrs or
+
+10.3] ALB |Cs——4}
+
+t,...,uo
+
+Sa
+
+Ww
+
+3D model according to DIS 10003148991
+
+hot cracks allowed ~~
+
+~
+
+No burrs or
+
+\
+
+Draft angles and radii according 3D model
+
+VJ ts Ban cooling and functional areas when not specified
+
+1234567015)
+
+167892337520
+
+hot cracks allowed //
+
+\ (2x)
+
+Respect Hella measuring instruction
+
+itn
+
+on this surface L
+
+on this surface
+
+up20 10-3
+
+10.4] MBI
+
+Sulfur free according to Hella
+
+HN20103; 2014-09
+
+VJ Ws Bion non functional areas when not specified
+
+avity number
+
+1-90
+
+|
+
+==
+
+FOR THE 2 SIMILAR
+
+180 8062-3 DS (ayByC
+
+evision status
+
+Section cut N-N
+
+0.3
+
+CENTERING SHAPES
+
+- Gate location to be defined by moldflow analysis and must be approved
+
+‘Hella Material Nr
+
+Section cut 0-0
+
+EXCEPT SPECIFIED
+
+vA; W3
+
+Environmental standards:
+
+by Hella before tooling built
+
+Detail F
+
+Scale:
+
+41
+
+- Sprue, venting, ejectors and parting line marks, shape and arrangement
+
+Sequential (floating) number
+
+Scale:
+
+41
+
+Section view M-M
+
+Base material marking of the component has to fulfill the
+
+Scale:
+
+431
+
+LI
+
+current environmental regulations.
+
+must be approved by Hella before tooling built
+
+Date of production, year counter
+
+Scale:
+
+3:1
+
+Composition ration of base material has to be sent for every delievery.
+
+- All ejectors marks 0 to 0,3mm recessed
+
+Date of production, day counter
+
+- Ejectors as defined on 3D model
+
+Manufacturer code from the supplier
+
+ON INTERSECTION OF THE TWO AREAS:
+
+Forbidden materials according to ELV/2005/EC are not allowed.
+
+[+03
+
+[:0,3
+
+_—
+
+© (oxyns HOLES:
+
+ore
+
+VDG-P202-%5/G,0.75/A5/U0.3/H,0/N,0
+
+This component to be manufactured in accordance with:
+
+Non written work piece edges described: a
+
+OMC quality:
+
+1.6
+
+- [REC1] 00-10-050/--K
+
+Quality level= A or B equivalent to 4 or 3
+
+VDG-P202-%7 /,2/A7/U0.5/H,0/N,0
+
+Marking:
+
+Z
+
+—
+
+Z
+
+FZ
+
+- [REC2] 00-10-060/--D
+
+Contrast to be checked by verifier (Cognex dataman 360)
+
+M
+
+|
+
+- [REC4] SUBS-MANAG-0001-0001_V21_Anticipated list of forbidden substances (REACH)
+
+aX
+
+Material (180 11469)//Tool no./Cavity no. /Hella MAT no./Revision index Lettering DIN 1451-H1.8
+
+Quality range of contrast to be validated by reading tests between Hella
+
+i)
+
+yy
+
+ZG
+
+A
+
+- latest edition of "NSK GREEN PROCUREMENT STANDARD"
+
+Date code D.8mm, a point must be added on the first working day of the month
+
+and supplier
+
+LA,
+
+4
+
+C4
+
+Le
+
+Hella logo (HN21007-20)
+
+4
+
+Ss;
+
+=
+
+=<.
+
+=
+
+Lee
+
+NS
+
+ZZ
+
+La
+
+Ld
+
+iow
+
+be]
+
+(2x) ©
+
+Material information must be entered and maintained in the international material data system.
+
+0.3mm recessed and embossed (acc. 3D model) max Positions as drawn.
+
+Tolerierung 180 8015 AD
+
+- HN 22025 Ausgabe 2015
+
+SS
+
+SS
+
+SS
+
+SSS
+
+SS
+
+19
+
+O}0.6| MIU
+
+IMDS input is under supplier responsibility.
+
+Tolerancing ISO 8015 AD
+
+- HN 22025 issue date 2015
+
+--HE-
+
+ON MP14 *
+
+IMDS to be declared in the ISIR.
+
+Special Characteristics and Inspection Characteristics according to HN20037, issue 2015-07-27
+
+Masse nach ISO 14405 GG
+
+a
+
+27
+
+| Size 180 14405 GG
+
+s
+
+=
+
+SS
+
+SS
+
+S
+
+S
+
+SS
+
+=
+
+SS
+
+\
+
+i}
+
+Section cut E-E
+
+Unweltnorm Hella-N20100-02 ist zu beachten
+
+RS
+
+~
+
+S
+
+SS
+
+SS
+
+S
+
+S
+
+=
+
+SS
+
+SS
+
+SSS
+
+SS
+
+Section cut V-V
+
+The supplier shall confirm and be able to provide evidence that is processes product and services
+
+Total number of Special Characteristics and Inspections Characteristics:
+
+Hella Environmental Standard No 20100-02 to be considered
+
+SS
+
+LF)
+
+Scale:
+
+3:1
+
+are conform to the statutory, regulatory, and other requirements in the countries where
+
+/
+
+- Special Characteristics related to safety = 1
+
+Section view U-U
+
+Scale:
+
+2:1
+
+SC/L - Special Characteristics related to legal and regulatory requirements
+
+=
+
+=
+
+Weight tolerances according Hella-Norm N22020
+
+Rear view
+
+they are manufactured.
+
+This document has to be treated confidentially. Its contents
+
+Dieses Dokusent ist vertraulich zu behandeln. Dis Heitergabe sorie
+
+Scale:
+
+WW
+
+Scale:
+
+2:1
+
+SC/F - Special Characteristics related to functions and requirements = 46 (28)
+
+=
+
+=
+
+are not to be passed on, duplicated, exploited or disclosed
+
+uithout our express pernission. All rights reserved, especially
+
+unserer ausdrvecklichen Geneheigung gestet!
+
+VervieLfeeltigon, Yervertung and Aitteituag se
+
+Alle Rechte vorbetalten,
+
+malts ist ave ai
+
+VDG-P202-%5/0,0.5/A5/U0.2/H,0/N,0
+
+Surface treatment: barrel tumbling
+
+IC/P - Inspection Characteristics
+
+10
+
+the right to apply for protective rights.
+
+Ansbesondere fuer den Fall der Sohutzrechtsaneeldvag.
+
+Section view B-B[2]
+
+Scale
+
+Scale:
+
+211
+
+FOR ALL SCREW HOLES
+
+Allowable surface
+
+Massstab
+
+1H
+
+waster Material 260.844-20
+
+blowholes sizes are
+
+©
+
+Cleanliness requirements:
+
+Projection Projektionsmethode|
+
+HELLA GmbH & Co. KGaA
+
+ocusent vo.
+
+CAD-VS
+
+ON RI,R2,R9,R4 AREAS (4x)
+
+f=—-
+
+less than 0.5 mm
+
+Surface tension: 32mN/m min in cooling areas (measured before packing on cooling surfaces)
+
+jokunent-Nr.
+
+10003149116
+
+04
+
+ON AREA [A]:
+
+=
+
+-—{a[0.6 why]
+
+Handling with glove is mandatory (no organic polution)
+
+VA
+
+‘echnical cleanliness Requirment: SC/F P5
+
+Maximum no. of Particles per 1000 cm2
+
+KKXKEXE-©1
+
+S|
+
+rs
+
+after machining
+
+S
+
+Technical Cleanliness acc. to VDA 19.1,
+
+Wax. quantity of particles
+
+Description
+
+poe ont: Forvia Drawing
+
+R
+
+VDG-P202-%5/0,1/A7/U0.3/H,0/N,0
+
+S
+
+Detail A[2] |
+
+funtil 3.55 mm of
+
+29 Supplier to ensure no metallic particles remained inside the machined holes on areas Z1, 22, 23 & 24
+
+middle pressure rinse, No Fibres > 3000 pm,| Class
+
+Size x [um]
+
+HEAT SINK
+
+N
+
+Detail B[2]
+
+a
+
+Li
+
+on final part.
+
+Measurement acc. to HN 20302.
+
+metallic
+
+non metallic
+
+ook. es Forvia-Zeichnung
+
+S
+
+Zz
+
+Scale:
+
+2:1
+
+hole depth D)
+
+Section cut F-F
+
+H
+
+200 < x < 400
+
+20
+
+30
+
+Benennung
+
+Section cut W-W
+
+S
+
+S
+
+Scale:
+
+231
+
+(4.5)
+
+Packaging:
+
+I
+
+400 < x < 600
+
+5
+
+10
+
+KUEHLKOERPER
+
+Scale:
+
+ee
+
+Ss!
+
+Scale:
+
+231
+
+oneck-in cao: 2025-01-30 10:49
+
+=
+
+FOR ALL SCREW HOLES
+
+Agreement on packaging together with Hella manufacturing plant
+
+v
+
+600 < x < 1000
+
+0
+
+1
+
+size: AO
+
+Page
+
+Reduced drawing according VDA 4953
+
+According to packaging data sheet document
+
+K
+
+1000 < x
+
+0
+
+0
+
+Format:
+
+Seite:
+
+001
+
+Only valid together with Master Data Sheet sane Docunent No.
+
+ON Z1,22,Z3,24 AREAS (4x)
+
+(assigned to page 1)
+
+7
+
+8
+
+10
+
+11
+
+12
+
+13
+
+14
+
+15
+
+16
+
+17
+
+18
+
+19
+
+20

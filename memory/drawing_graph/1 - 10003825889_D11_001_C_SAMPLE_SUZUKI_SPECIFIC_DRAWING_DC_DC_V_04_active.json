@@ -1,0 +1,152 @@
+{
+  "drawing_id": "1 - 10003825889_D11_001_C_SAMPLE_SUZUKI_SPECIFIC_DRAWING_DC_DC_V_04_active",
+  "source_file": "C:\\Users\\nazme\\AI project\\Ingenious Blueprint\\data\\drawings\\raw\\1 - 10003825889_D11_001_C_SAMPLE_SUZUKI_SPECIFIC_DRAWING_DC_DC_V_04_active.tif",
+  "image_size": {
+    "width": 7021,
+    "height": 4966
+  },
+  "title_block": {
+    "title": "CONVERTER ASSY.DC/DC",
+    "ordering_no_material_no": "BES 018.002-00",
+    "document_no": "10003825889",
+    "revision": null,
+    "version": null,
+    "scale": null,
+    "date_released": "2026-08-12",
+    "weight": "10004005118",
+    "department": null,
+    "status": null,
+    "pep_phase": null,
+    "system_id": "10003825889,011,001,04 2026",
+    "page_of": null,
+    "format": null,
+    "document_content": null
+  },
+  "revision_compliance_raw_text": "for ECU depicted. SG Za SS , VS Q\nde-latching connector from the (2) ») _-< = \\\nY TREATMENT ,SUCH AS LEAVING THE ELECTRICAL PARTS OUTDOORS OR Ng (-s) (7 ws << Say, 2 gy)\nR FUNCTIONS AT STOCKING AND DELIVERING. ) a a N OV >\nnd DMC scanning are done at 100% at room temperature and the al <a il KS Ca\n# meal \\C YS Isometric view\nins as, Psy) aoa\n\" \" gas = Ais, | (4 x 6)\nSPECIFICATION ARE SHOWN IN \"DC/DC CONVERTER I/F SPECIFICATIONS “€(+07) oO B oe hime 2 Tolerierung 190 8015 CAD) - HN22025 Ausgabe 2022\n$ ON USE OF ENVIRONMENTAL IMPACT SUBSTANCES EEE Iie ae SZ Tolerancing 180 8015 CAD) - HN22025 issue date 2022\nSEPTIC Teak hb Wasse nach 180 14405 (GG) / Size 180 14405 (GG)\n3220 ¢ : re Za | a. (6) Umweltnorm HN20100-02 ist zu beachten\nAL TOLERANCES WITHOUT 4 // 5.0 “UT « Environmental Standard HN20100-02 to be considered\n$D 2110. ee ® ZAP WSs;\nRo GFE Z ee a re\n—> ——————<——=—=——\nLA A [eT\naracteristics according to HN20037-4(+-70) S i _——————— ee\n: st NS PLL [SRS ear etc alam |\nar of special characteristics: (=) hii cii,eiglTYPO Corrected , Table Updated |\nial characteristics related to safety = 0 secant - a: ee OR Mercere\ncial characteristics related to legal and regulatory requirements = 08 < 7 SAHA Ia (11,419 SHAHN Version Added , Notes updated Ioyayq  |oe-ar-covelusaisuaiani\nm46)] nhanantanietinge poalatad ¢n Ffinatinne and rnonitiinramante —NA = I” . . \" INOQ Wit land Serawe Removed\n",
+  "parts_list_raw_text": "AR Product Certification Details:-<(\n1/0 OPERATION 1/0 OPERATIONS CORRECTLY. Certification Standard\nTO ENSURE THAT THE I/O OPERATIONS,\nTRADEMARK/SUPPLIER NAME/LOGO AND TYPE ARE TRADEMARK/SUPPLIER PRESENSE OF TRADEMARK ON #2 AIS004: Part 3: 2009\nAlS-004 CORRECT. THESE CHECKS GUARANTEE THE UNIFORMITY NAME/LOGO LABEL SHALL BE CONFIRMED. 1\nWITH PRODUCTS THAT HAVE PASSED HOMOLOGATION\nTESTS INDICATION OF TYPE ON LABEL 2 uN ECE R10 series of Amendme\n: TYPE SHALL BE CORRECT AND #3\nCONFIRMED.\nUNIFORM PROVISION CONCERNING THE 1/0 OPERATION 1/0 OPERATIONS CORRECTLY.\nAPPROVAL OF VEHICLES WITH REGARD TO\nELECTROMAGNETIC COMPATIBILITY TO ENSURE THAT THE I/O OPERATIONS, TRADEMARK/SUPPLIER| PRESENSE OF TRADEMARK ON />\\ PART N UM B F R\nTRADEMARK/SUPPLIER NAME/LOGO,TYPE,APPROVAL : ewe\nUN ECE MARK AND APPROVAL NUMBER ARE CORRECT. THESE INDICATION OF TYPE ON LABEL\nR10 CHECKS GUARANTEE THE UNIFORMITY TYPE SHALL BE CORRECTED AND #3\nWITH PRODUCTS THAT HAVE PASSED HOMOLOGATION CONFIRMED. IN\nTEST. INDICATION OF APPROVAL MARK 33570-52000 018.002-10\nAPPROVAL MARK AND | AND APPROVAL NUMBER ON LABEL #4\nAPPROVAL NUMBER SHALL BE CORRECT AND /\\ 33570-74000 018.002-20\nCONFIRMED.\nVEHICLE ESA 33570-74000 018.002-00\nTEST TEST\nRELATED REGULATIONS No.\nMETHOD OF\nMANAGEMENT OBJECTIVES (AR) CONTROL ITEM PART NUMBER |HELLA PART NUM\nOBTAINING\nAPPROVAL\na GO («GY A ;  :  OS )  G O O G\n",
+  "standards_and_certifications_detected": [
+    {
+      "match": "HN22025",
+      "context": "<on) @  NZ  Tolerierung 180 8015 (AD)  HN22025 Ausgabe 2022  6.1 #1  1-850  BarCode  V"
+    },
+    {
+      "match": "HN20100-02",
+      "context": "3220  KS a  is  <)  ss  SJ  Unweltnorm HN20100-02 ist zu beachten  No  C)  4, THE DIMENSI"
+    },
+    {
+      "match": "AIS-004",
+      "context": "pdated  345672  16-01-2026  HIA/SHAIAN  AIS-004  CORRECT. THESE CHECKS GUARANTEE THE UN"
+    },
+    {
+      "match": "UN ECE R10",
+      "context": "GATION  INDICATION OF TYPE ON LABEL  2  UN ECE R10 series of Amendment 06  E9*10R06/04*255"
+    }
+  ],
+  "special_characteristics": {
+    "occurrence_counts_from_full_page_scan": {
+      "SC_S": 0,
+      "SC_L": 4,
+      "SC_F": 5,
+      "IC_P": 0
+    },
+    "raw_mentions": [
+      {
+        "match": "SC/L",
+        "context": "CRKS (KL50) DC/DC ON SIGNAL  2.2 40.1 SC/L PS  ITEM NO. |PART NAME  ary  MATERIAL"
+      },
+      {
+        "match": "SC/F",
+        "context": "Connector  PAG/61-GF25  NA  F 06.5 20.5 SC/F P3  6  Pins  10  © Interface required,"
+      },
+      {
+        "match": "SC/F",
+        "context": ")  1-480)  VA  aN  GF SLOT 07+0.5x9+0.5 SC/F P3  THIS DRAWING IS MADE TO MEET ALL SM"
+      },
+      {
+        "match": "SC/F",
+        "context": "“E* marking as per ECE R10)  © 145 10.7 SC/F P3  1-500  AY  Series of amendments 06"
+      },
+      {
+        "match": "SC/L",
+        "context": "R) »  S  SS  Isometric view  SSs  G  AX SC/L P1 Attributive  KI  Spas  Pi.  @&  Sect"
+      },
+      {
+        "match": "SC/L",
+        "context": "ation]  34g4at  06-07-2026  HIA/SHAIAN  SC/L - Special characteristics related to le"
+      },
+      {
+        "match": "SC/F",
+        "context": "ewoved  s4a4a1  06-07-2026  HIA/SHAIAN  SC/F - Special characteristics related to fu"
+      },
+      {
+        "match": "SC/F",
+        "context": "DC  s4a4at  04-06-2026  HIA/SHAIAN  M0  SC/F changed to SC/L  34a441  26-05-2026  HI"
+      },
+      {
+        "match": "SC/L",
+        "context": "6-2026  HIA/SHAIAN  M0  SC/F changed to SC/L  34a441  26-05-2026  HIA/SHAIAM  CONTRO"
+      }
+    ],
+    "checksum_validation": {
+      "rule_id": "PROD-SC-001",
+      "rule_title": "SC Checksum Validation",
+      "status": "fail",
+      "evidence": "SC_L: expected 8, found 3",
+      "details": {
+        "expected": {
+          "SC_L": 8,
+          "SC_F": 4
+        },
+        "actual_callouts": {
+          "SC_S": 0,
+          "SC_L": 3,
+          "SC_F": 4,
+          "IC_P": 0
+        },
+        "raw_mentions": {
+          "SC_S": 0,
+          "SC_L": 4,
+          "SC_F": 5,
+          "IC_P": 0
+        },
+        "summary_labels_excluded": {
+          "SC_L": 1,
+          "SC_F": 1
+        },
+        "mismatches": [
+          {
+            "type": "SC_L",
+            "expected": 8,
+            "found": 3
+          }
+        ]
+      }
+    }
+  },
+  "region_boxes_pixels": {
+    "title_block": [
+      4212,
+      3873,
+      7021,
+      4966
+    ],
+    "revision_compliance": [
+      3861,
+      2731,
+      7021,
+      3873
+    ],
+    "parts_list": [
+      0,
+      3873,
+      4212,
+      4966
+    ]
+  },
+  "view_snips": {
+    "title_block": "C:\\Users\\nazme\\AI project\\Ingenious Blueprint\\data\\drawings\\processed\\view_snips\\1 - 10003825889_D11_001_C_SAMPLE_SUZUKI_SPECIFIC_DRAWING_DC_DC_V_04_active\\title_block.png",
+    "revision_compliance": "C:\\Users\\nazme\\AI project\\Ingenious Blueprint\\data\\drawings\\processed\\view_snips\\1 - 10003825889_D11_001_C_SAMPLE_SUZUKI_SPECIFIC_DRAWING_DC_DC_V_04_active\\revision_compliance.png",
+    "parts_list": "C:\\Users\\nazme\\AI project\\Ingenious Blueprint\\data\\drawings\\processed\\view_snips\\1 - 10003825889_D11_001_C_SAMPLE_SUZUKI_SPECIFIC_DRAWING_DC_DC_V_04_active\\parts_list.png"
+  },
+  "ocr_confidence_note": "POC regex-based parsing on Tesseract OCR output; fields should be human-verified before use in engineering decisions."
+}

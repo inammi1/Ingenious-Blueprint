@@ -1,0 +1,89 @@
+{
+  "drawing_id": "IBS_Global_TATA_M6",
+  "source_file": "C:\\Users\\nazme\\AI project\\Ingenious Blueprint\\data\\drawings\\raw\\IBS_Global_TATA_M6.tif",
+  "image_size": {
+    "width": 9354,
+    "height": 6614
+  },
+  "title_block": {
+    "title": "franrzeg a INTELLIGENT BATTERY SENSOR [ TATA MG ]",
+    "ordering_no_material_no": "3147026,011,001",
+    "document_no": null,
+    "revision": "NT",
+    "version": null,
+    "scale": "1:1",
+    "date_released": "2022-03-24",
+    "weight": null,
+    "department": null,
+    "status": ": .",
+    "pep_phase": "Series",
+    "system_id": null,
+    "page_of": null,
+    "format": null,
+    "document_content": "s Dieses Dokument ist vertraulich zu behandeln. Die Weiterga"
+  },
+  "revision_compliance_raw_text": "suis phy fpf pees\nphy pep pees\nEe\nEe\n\\ pp fp pee\nIA \\ 1 First distribution EN-D34\nLA € | gp[r: index war} Blatt} Feld Aenderung Aender.-Nr. Datum K-Gr./Name\nat 3 Rev. Ind} was} Page| Zone Rev.Description ECO-No. Date Depart. /Name\nNe. \\ —S Test Specification Surface\nLe Pruefvorschrift Oberflaeche\nMaterial\nWerkstoff\nGeneral Tolerance Weight\n6 9 4 d Allgemeintoleranz 69, 100 G\n",
+  "parts_list_raw_text": "___|press in bolt M6 steel ZnNi covered | - | | |\nLike cable routing and fixing, cable weight, specific vibrat\nif 1 1X1NQ,\n5 NRleper TERY alvestertolie weiss and the performance of corresponding testing is in customer r\nResulting risks - like warranty defects - originated in insuf\nsystem tests are liable to the system responsible customer.\nClamping screw M6 steel ZnNi covered\na Sehraubonnuteer M5 Seeahh Zt Beschicrtst Fahrzeug spezifische System-Einflusse (z.B. Einbausituation 3\nscrew nut M6 steel ZnNi covered Kabelfihrung und -fixierung, Kabelgewicht, spezifisches Vibré\n9 Skonaet (not visibtey (StNison glue und die Durchfuhrung der damit verbundenen notwendigen Tests\nSilicon glue(not visible) der Verantwortung des Kunden,\nLeiterplattengruppe Risiken (z.B. Feldausfalle), die auf unzureichende Systemtest\n10 PCB-Gr(not visible) Sind, sind durch den systemverantwortlichen Kunden zu trager\nI es <Q, SQ» OO\n",
+  "standards_and_certifications_detected": [
+    {
+      "match": "HN 22025",
+      "context": "ug/Aufnahme  Tolerierung 180 8015 CAD)  HN 22025 Ausgabe 2015  with device/acceptance  m"
+    }
+  ],
+  "special_characteristics": {
+    "occurrence_counts_from_full_page_scan": {
+      "SC_S": 0,
+      "SC_L": 0,
+      "SC_F": 0,
+      "IC_P": 0
+    },
+    "raw_mentions": [],
+    "checksum_validation": {
+      "rule_id": "PROD-SC-001",
+      "rule_title": "SC Checksum Validation",
+      "status": "not_evaluable",
+      "evidence": "No printed SC summary table found in document",
+      "details": {
+        "expected": {},
+        "actual_callouts": {
+          "SC_S": 0,
+          "SC_L": 0,
+          "SC_F": 0,
+          "IC_P": 0
+        },
+        "raw_mentions": {
+          "SC_S": 0,
+          "SC_L": 0,
+          "SC_F": 0,
+          "IC_P": 0
+        }
+      }
+    }
+  },
+  "region_boxes_pixels": {
+    "title_block": [
+      5612,
+      5158,
+      9354,
+      6614
+    ],
+    "revision_compliance": [
+      5144,
+      3637,
+      9354,
+      5158
+    ],
+    "parts_list": [
+      0,
+      5158,
+      5612,
+      6614
+    ]
+  },
+  "view_snips": {
+    "title_block": "C:\\Users\\nazme\\AI project\\Ingenious Blueprint\\data\\drawings\\processed\\view_snips\\IBS_Global_TATA_M6\\title_block.png",
+    "revision_compliance": "C:\\Users\\nazme\\AI project\\Ingenious Blueprint\\data\\drawings\\processed\\view_snips\\IBS_Global_TATA_M6\\revision_compliance.png",
+    "parts_list": "C:\\Users\\nazme\\AI project\\Ingenious Blueprint\\data\\drawings\\processed\\view_snips\\IBS_Global_TATA_M6\\parts_list.png"
+  },
+  "ocr_confidence_note": "POC regex-based parsing on Tesseract OCR output; fields should be human-verified before use in engineering decisions."
+}

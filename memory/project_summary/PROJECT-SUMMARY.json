@@ -1,0 +1,216 @@
+{
+  "project": "Automotive Drawing Intelligence Hub - POC",
+  "drawing_count": 4,
+  "sc_checksum_status_counts": {
+    "fail": 3,
+    "not_evaluable": 1
+  },
+  "drawings": [
+    {
+      "drawing_id": "1 - 10003825889_D11_001_C_SAMPLE_SUZUKI_SPECIFIC_DRAWING_DC_DC_V_04_active",
+      "title": "CONVERTER ASSY.DC/DC",
+      "document_no": "10003825889",
+      "standards_detected": [
+        "HN22025",
+        "HN20100-02",
+        "AIS-004",
+        "UN ECE R10"
+      ],
+      "sc_counts": {
+        "SC_S": 0,
+        "SC_L": 4,
+        "SC_F": 5,
+        "IC_P": 0
+      },
+      "sc_checksum": {
+        "rule_id": "PROD-SC-001",
+        "rule_title": "SC Checksum Validation",
+        "status": "fail",
+        "evidence": "SC_L: expected 8, found 3",
+        "details": {
+          "expected": {
+            "SC_L": 8,
+            "SC_F": 4
+          },
+          "actual_callouts": {
+            "SC_S": 0,
+            "SC_L": 3,
+            "SC_F": 4,
+            "IC_P": 0
+          },
+          "raw_mentions": {
+            "SC_S": 0,
+            "SC_L": 4,
+            "SC_F": 5,
+            "IC_P": 0
+          },
+          "summary_labels_excluded": {
+            "SC_L": 1,
+            "SC_F": 1
+          },
+          "mismatches": [
+            {
+              "type": "SC_L",
+              "expected": 8,
+              "found": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drawing_id": "10003149116_D11_001_CEPS_NSK_A3W3_HEATSINK 1",
+      "title": "Size x [ym]",
+      "document_no": null,
+      "standards_detected": [
+        "HN20052",
+        "VDG-P202",
+        "HN20103",
+        "REACH",
+        "HN21007-20",
+        "HN 22025",
+        "IMDS",
+        "ISO 8015",
+        "ISIR",
+        "HN20037",
+        "ISO 14405",
+        "VDA 19",
+        "HN 20302",
+        "VDA 495"
+      ],
+      "sc_counts": {
+        "SC_S": 0,
+        "SC_L": 1,
+        "SC_F": 18,
+        "IC_P": 4
+      },
+      "sc_checksum": {
+        "rule_id": "PROD-SC-001",
+        "rule_title": "SC Checksum Validation",
+        "status": "fail",
+        "evidence": "SC_F: expected 46, found 17",
+        "details": {
+          "expected": {
+            "SC_F": 46
+          },
+          "actual_callouts": {
+            "SC_S": 0,
+            "SC_L": 0,
+            "SC_F": 17,
+            "IC_P": 4
+          },
+          "raw_mentions": {
+            "SC_S": 0,
+            "SC_L": 1,
+            "SC_F": 18,
+            "IC_P": 4
+          },
+          "summary_labels_excluded": {
+            "SC_L": 1,
+            "SC_F": 1
+          },
+          "mismatches": [
+            {
+              "type": "SC_F",
+              "expected": 46,
+              "found": 17
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drawing_id": "33570-74Q00-000",
+      "title": "CONVERTER ASSY.DC/DC",
+      "document_no": null,
+      "standards_detected": [
+        "HN22025",
+        "HN20100-02",
+        "HN20037",
+        "AIS-004"
+      ],
+      "sc_counts": {
+        "SC_S": 1,
+        "SC_L": 5,
+        "SC_F": 5,
+        "IC_P": 0
+      },
+      "sc_checksum": {
+        "rule_id": "PROD-SC-001",
+        "rule_title": "SC Checksum Validation",
+        "status": "fail",
+        "evidence": "SC_L: expected 6, found 4; SC_F: expected 6, found 4",
+        "details": {
+          "expected": {
+            "SC_L": 6,
+            "SC_F": 6
+          },
+          "actual_callouts": {
+            "SC_S": 0,
+            "SC_L": 4,
+            "SC_F": 4,
+            "IC_P": 0
+          },
+          "raw_mentions": {
+            "SC_S": 1,
+            "SC_L": 5,
+            "SC_F": 5,
+            "IC_P": 0
+          },
+          "summary_labels_excluded": {
+            "SC_S": 1,
+            "SC_L": 1,
+            "SC_F": 1
+          },
+          "mismatches": [
+            {
+              "type": "SC_L",
+              "expected": 6,
+              "found": 4
+            },
+            {
+              "type": "SC_F",
+              "expected": 6,
+              "found": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "drawing_id": "IBS_Global_TATA_M6",
+      "title": "franrzeg a INTELLIGENT BATTERY SENSOR [ TATA MG ]",
+      "document_no": null,
+      "standards_detected": [
+        "HN 22025"
+      ],
+      "sc_counts": {
+        "SC_S": 0,
+        "SC_L": 0,
+        "SC_F": 0,
+        "IC_P": 0
+      },
+      "sc_checksum": {
+        "rule_id": "PROD-SC-001",
+        "rule_title": "SC Checksum Validation",
+        "status": "not_evaluable",
+        "evidence": "No printed SC summary table found in document",
+        "details": {
+          "expected": {},
+          "actual_callouts": {
+            "SC_S": 0,
+            "SC_L": 0,
+            "SC_F": 0,
+            "IC_P": 0
+          },
+          "raw_mentions": {
+            "SC_S": 0,
+            "SC_L": 0,
+            "SC_F": 0,
+            "IC_P": 0
+          }
+        }
+      }
+    }
+  ]
+}

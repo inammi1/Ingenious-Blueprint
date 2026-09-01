@@ -1,0 +1,563 @@
+a ee ee
+
+po
+
+Section view A-A
+
+Stecksockel nach Ausfuehrungsvorschrift /
+
+Auxiliary view B
+
+M6
+
+Detail Z
+
+Scale:
+
+2:1
+
+016.2
+
+5
+
+Scale:
+
+2:1
+
+receptacle according to:
+
+TATA
+
+Kodierung A / Code A
+
+rotated 90Deg
+
+IBS
+
+t=!
+
+rotated 90Deg
+
+Tyco-Nr: C-114-18679-3
+
+MMDDYY
+
+bea
+
+7h
+
+rT)
+
+Pall
+
+=——
+
+H65600
+
+|
+
+Olt" Ti
+
+Ks
+
+Kodierung A / Code A
+
+544254209909
+
+]
+
++1
+
+Gegenstecker /female connector:
+
+6PK 014.285-03
+
+HW: 42/19 SW: 3.2
+
+a
+
+i
+
+Aufkleber / Label:
+
+|
+
+f
+
+lI
+
+\)
+
+Kodierung A / Code A
+
+Tyco No.:1-1670916-1
+
+DMC: 5x5mm, 12x12 Dots
+
+(\
+
+!
+
+|
+
+Kodierung A / Code A
+
+Schrifthoehe / Letter size: 1.2mm, black
+
+/\\2
+
+017.8 +0.5
+
+\
+
+_——____ - —__.
+
+Kundenname / Customer name: TATA
+
+CO”
+
+Produkt / Product: IBS
+
+Pin assigment
+
+Fertingungsdatum / Manufacturing date: MMDDYY
+
+os
+
+PIN-Nr.| functions
+
+Anbieter code / Supplier code: H65600
+
+Kunden Teil nr. / Customer part no.: 544254209909
+
++1
+
+1
+
+LIN
+
+Seriennummer / Hella serial no.: 6PK 014.285-03
+
+(m=
+
++1
+
+[| Wes
+
+S
+
+ys
+
+2
+
+B+
+
+Hella HW status: 42/19 and SW status: 3.2
+
+|
+
+| |
+
+Me
+
+Y
+
+Spezifikation Drehmoment M8 Einpressbolzen
+
+torque specification for press-in bolt M6:
+
+Anzugsmoment Schraube (Klemme) 5+1Nm
+
+fastening torque clamping screw 5+1Nm
+
+mit Werkzeug/Aufnahme
+
+Tolerierung 180 8015 CAD)
+
+HN 22025 Ausgabe 2015
+
+with device/acceptance
+
+max 12Nm
+
+Tolerancing 180 8015 (AD)
+
+HN 22025 issue date 2015
+
+TT
+
+hoo
+
+Wasse nach 180 14405 (GG) / Size 180 14405 (GG)
+
+Beim Montieren der Mutter muss das Anschraubdrehmoment (max 12Nm)
+
+{|
+
+Unweltnorm Hella-N20100-02 ist zu beachten
+
+vollstandig durch ein geeignetes Werkzeug/Aufnahme abgefangen werden.
+
+eo
+
+CH)!
+
+SSS
+
+-
+
+T_T
+
+|
+
+Hella Environmental Standard No 20100-02 to be considered
+
+During the mounting of the screw nut the torque (max 12Nm) must
+
++1
+
+WH
+
+a
+
+be completely intercepted by an appropriate device/acceptance.
+
+NU
+
+| ©
+
+i
+
+==
+
+I
+
+|
+
+Abweichende Drehmomente nach Absprache
+
+Deviating torques in consulation
+
+\
+
+<S!
+
+SA}
+
+‘SS
+
+| al
+
+1
+
+IDA
+
+|
+
+il
+
+a
+
+21 #1.5
+
+17.6 #1.5
+
+Werkstofftabelle / Material table
+
+\\
+
+Zz
+
+Nr
+
+Bauteil
+
+Werkstoff
+
+8
+
+Om
+
+Pee
+
+No
+
+Part
+
+Material
+
+o
+
+Gp
+
+ws
+
+X|X
+
+erste Verteilung
+
+306160
+
+c/HRO-E-
+
+Klemme
+
+Kupferlegierung / verzinnt
+
+Zy
+
+First distribution
+
+2022-03-24 | Rust
+
+4
+
+Isometric view
+
+.
+
+3
+
+oo
+
+20/3)
+
+A-Index! war] Blatt
+
+Feld
+
+Aenderung
+
+Aender.-Nr.
+
+Datum
+
+K-Gr./Name
+
+pole clamp
+
+copper alloy / tin plated
+
+Zz,
+
+2
+
+Rev. Ind) was} Page
+
+Zone
+
+Rev.Description
+
+ECO-No.
+
+Date
+
+Depart. /Name
+
+Gehaeuse/ housing
+
+PBT, black
+
+Las!
+
+ee
+
+h
+
+ic
+
+c
+
+Test Specification
+
+Surface
+
+HK
+
+x
+
+Pruefvorschrift
+
+Oberflaeche
+
+Messwiderstand
+
+Kupferlegierung
+
+Qe)
+
+Material
+
+shunt
+
+Copper alloy
+
+Werkstoff
+
+Stahl ZnNi beschichtet
+
+Einpressbolzen M6
+
+press in bolt M6
+
+steel ZnNi covered
+
+This document has to be treated confidentially. Its contents
+
+are not to be passed on, duplicated, exploited or disclosed
+
+Dieses Dokument ist vertraulich zu behandeln. Die Weitergabe sowie
+
+Vervielfaeltigung, Verwertung und Mitteilung seines Inhalts ist nur mit
+
+Vehicle-specific system influences (e.g. installation setup within the vehicle
+
+without our express permission. All rights reserved, especially
+
+unserer ausdruecklichen Genehmigung gestattet. Alle Rechte vorbehalten,
+
+Abdeckung/cover
+
+PBT, nature
+
+the right to apply for protective rights.
+
+insbesondere fuer den Fall der Schutzrechtsanmeldung.
+
+Aufkleber
+
+EDV Polyesterfolie weiss
+
+like cable routing and fixing, cable weight, specific vibration profile, etc.)
+
+Scale
+
+Fachverantwortl
+
+Respon.f.content
+
+| ervigeneben |
+
+label
+
+and the performance of corresponding testing is in customer responsibility.
+
+Massstab
+
+Date
+
+fl
+
+2022-03-24
+
+EDV polyester foil white
+
+Resulting risks - like warranty defects - originated in insufficient vehicle
+
+Projection
+
+Projektionsmethode 2
+
+Klemmschraube M6
+
+Stahl ZnNi beschichtet
+
+X
+
+(GLB e111 cmon sco. Kan
+
+steel ZnNi covered
+
+system tests are liable to the system responsible customer.
+
+XEO
+
+Clamping screw M6
+
+Title
+
+Ordnungs-Nr. Material-Nr
+
+Ordering No. Material No
+
+Schraubenmutter M6
+
+Stahl ZnNi beschichtet
+
+Fahrzeug spezifische System-Einflusse (z.B. Einbausituation im Fahrzeug inkl.
+
+screw nut M6
+
+steel ZnNi covered
+
+INTELLIGENT BATTERY SENSOR [ TATA M6 ]
+
+6 PK
+
+014,.285-03
+
+ne
+
+Kabelfiihrung und -fixierung, Kabelgewicht, spezifisches Vibrationsprofil etc.)
+
+Benennung
+
+Silikongel
+
+und die Durchfihrung der damit verbundenen notwendigen Tests liegen in
+
+Docunent NO. 49003147026
+
+Document
+
+or
+
+Silicon glue(not visible)
+
+Silicon glue
+
+der Verantwortung des Kunden.
+
+INTELLIGENTER BATTERIESENSOR [ TATA M6 J]
+
+content:
+
+Quotation Drawing for Customer
+
+Lertste fuer
+
+inhalt:
+
+Dokument -
+
+Angebots-Zeichnung fir Kunden
+
+10
+
+Leiterplattengruppe
+
+Risiken (z.B. Feldausfalle), die auf unzureichende Systemtests zuruckzufuhren
+
+Erstverwendung:
+
+First Project No.:
+
+Status:
+
+PCB-Gr(not visible)
+
+sind, sind durch den systemverantwortlichen Kunden zu tragen.
+
+001
+
+25 internal assessm ()
+
+Blatt:
+
+001
+
+Blattzahl:
+
+are aie
+
+PT Fy 2 TOF70005147026,017,001,01 2022-07-08 13:14 | ITN Series

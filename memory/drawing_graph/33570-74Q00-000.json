@@ -1,0 +1,166 @@
+{
+  "drawing_id": "33570-74Q00-000",
+  "source_file": "C:\\Users\\nazme\\AI project\\Ingenious Blueprint\\data\\drawings\\raw\\33570-74Q00-000.TIF",
+  "image_size": {
+    "width": 9362,
+    "height": 6622
+  },
+  "title_block": {
+    "title": "CONVERTER ASSY.DC/DC",
+    "ordering_no_material_no": "BES 018.002-00",
+    "document_no": null,
+    "revision": "r",
+    "version": null,
+    "scale": null,
+    "date_released": "2025-10-03",
+    "weight": "250,000",
+    "department": null,
+    "status": "Page: Of: Size: Format",
+    "pep_phase": null,
+    "system_id": null,
+    "page_of": null,
+    "format": null,
+    "document_content": null
+  },
+  "revision_compliance_raw_text": "SSg > \\) —— x\nfor ECU depicted. be QL = Q\nde-latching connector from the (2) 5) _—< Sees NS\nY TREATMENT, SUCH AS LEAVING THE ELECTRICAL PARTS OUTDOORS OR IN KS | << aa onl 2 yey\nR FUNCTIONS AT STOCKING AND DELIVERING. Ae a | WN care ——_—.\nES N 7, Pe\nTae Ses\nnd DMC scanning are done at 100% at room temperature and the rs] ay NT es Isometric view\nttributive ! A 2. \"@&\nNVERTER I/F SPECIFICATIONS\". gGakeE (es , 16)\nORRESPONDING SYSTEM DESIGN SPEC 18 Youn9972289 WD re Re IS PRG 7 —_—Ceerierung 180 1015 (0) = atzeeas musgabe 2003\nCATIONS Ver. 1.0\". PDM NUMBER OF CORRESPONDING DV PLAN IS 10003741065. Sige POL ck Hasse nach 180 14405 (GG) / Size 180 14405 (GG)\n$ ON USE OF ENVIRONMENTAL IMPACT SUBSTANCES tiki: FH ae (7) uaveltnorm 4N20100-02 ist zu beachten\non SSE Sill | o> Environmental Standard HN20100-02 to be considered\na Teaaces wri se, ae Fr\n< LY\n",
+  "parts_list_raw_text": "Special characteristics according\nTO ENSURE THAT THE I/O OPERATIONS 0 OPERATION HO OPERATIONS CORRECTLY:\n. Total number of special characteri\nTRADEMARK/SUPPLIER NAME/LOGO AND TYPE ARE TRADEMARK/SUPPLIER PRESENSE OF TRADEMARK ON #2 SC/S - Special shoracteristics rel\nTESTS INDICATION OF TYPE ON LABEL SC/F - Special characteristics rel\nTYPE SHALL BE CORRECT AND #3\nCONFIRMED.\nUNIFORM PROVISION CONCERNING THE 1/0 OPERATION {0 OPERATIONS CORRECTLY. Product Certification Details:\nAPPROVAL OF VEHICLES WITH REGARD TO certification Standard\nertirication anaar\nTRADEMARK/SUPPLIER NAME/LOGO,TYPE,APPROVAL 1 [atsoo4: Part 8: 2009\nMARK AND APPROVAL NUMBER ARE CORRECT. THESE INDICATION OF TYPE ON LABEL : Part 3:\nUN R10 CHECKS GUARANTEE THE UNIFORMITY TYPE SHALL BE CORRECTED AND #3 2  |ECE R10 series of Amendment\nWITH PRODUCTS THAT HAVE PASSED HOMOLOGATION CONFIRMED.\nTEST. INDICATION OF APPROVAL MARK PA R T N UM B F R\nAPPROVAL MARK AND | AND APPROVAL NUMBER ON LABEL / 2 \\\nAPPROVAL NUMBER SHALL BE CORRECT AND\nCONFIRMED. 33570-74000 018.002-00\nVEHICLE | ESA\nTEST TEST\nRELATED REGULATIONS METHOD OF MANAGEMENT OBJECTIVES CONTROL ITEM No. SHC PART NUMBER HELLA PART NUM\nOBTAINING\nAPPROVAL\nPe 8 4 BB a aT\n",
+  "standards_and_certifications_detected": [
+    {
+      "match": "HN22025",
+      "context": "2283.  Se  ve,  Tolerierung 180 8015 (  HN22025 Ausgabe 2022  6.1 41  BarCode  Vendor"
+    },
+    {
+      "match": "HN20100-02",
+      "context": "PACT SUBSTANCES  if  SJ  7)  Unweltnorn HN20100-02 ist zu beachten  No  SPECIFIED IN SES N"
+    },
+    {
+      "match": "HN20037",
+      "context": "6  Special characteristics according to HN20037  0 OPERATION  1/0 OPERATIONS CORRECTLY."
+    },
+    {
+      "match": "AIS-004",
+      "context": "dated  345672  16-01-2026 |HIA/SHRIAN1  AIS-004  CORRECT. THESE CHECKS GUARANTEE THE UN"
+    }
+  ],
+  "special_characteristics": {
+    "occurrence_counts_from_full_page_scan": {
+      "SC_S": 1,
+      "SC_L": 5,
+      "SC_F": 5,
+      "IC_P": 0
+    },
+    "raw_mentions": [
+      {
+        "match": "SC/L",
+        "context": "FET  E01 (KL31) GND  SWITCH  06.6 20.1 SC/L PS  +BB (KL30) POWER SUPPLY INPUT  Powe"
+      },
+      {
+        "match": "SC/L",
+        "context": "UT  (39.2)  Fa. 20180/L 5)  Nv 2.2 20.1 SC/L PS  +BOUT (KL30_STABIL) PERMANENT POWER"
+      },
+      {
+        "match": "SC/L",
+        "context": "RKS (KL50) DC/DC ON SIGNAL  i, 2.2 40.1 SC/L P5  ITEM NO. |PART NAME  ary  MATERIAL"
+      },
+      {
+        "match": "SC/F",
+        "context": "Connector  2  Steel  Zinc plating  IN  SC/F P3  6  1  PAG/6T-GF25  NA  O Interface"
+      },
+      {
+        "match": "SC/F",
+        "context": "270’)  _—\\  —t  VA  GSLOT 0  0.5x9+0.5 SC/F P3 /  THIS DRAWING IS MADE TO MEET ALL"
+      },
+      {
+        "match": "SC/F",
+        "context": "\"Et marking as per ECE R10  TF 145 20.7 SC/F PS  Series of amendments 06  (AR) #4  N"
+      },
+      {
+        "match": "SC/F",
+        "context": "etric view  (2  results shall be OK.  F SC/F P1 Attributive  Ss  Section view F-F  C"
+      },
+      {
+        "match": "SC/S",
+        "context": "SE CHECKS GUARANTEE THE UNIFORMITY  #2  SC/S - Special characteristics related to sa"
+      },
+      {
+        "match": "SC/L",
+        "context": "NAME/LOGO  LABEL SHALL BE CONFIRMED.  SC/L - Special characteristics related to le"
+      },
+      {
+        "match": "SC/F",
+        "context": "TESTS.  TYPE  SHALL BE CORRECT AND  #3  SC/F - Special characteristics related to fu"
+      },
+      {
+        "match": "SC/L",
+        "context": "|Ex*10R06/XX*XXXXX*XX  10003872246  TF SC/L PS  the right to  yf  ective rights  Te"
+      }
+    ],
+    "checksum_validation": {
+      "rule_id": "PROD-SC-001",
+      "rule_title": "SC Checksum Validation",
+      "status": "fail",
+      "evidence": "SC_L: expected 6, found 4; SC_F: expected 6, found 4",
+      "details": {
+        "expected": {
+          "SC_L": 6,
+          "SC_F": 6
+        },
+        "actual_callouts": {
+          "SC_S": 0,
+          "SC_L": 4,
+          "SC_F": 4,
+          "IC_P": 0
+        },
+        "raw_mentions": {
+          "SC_S": 1,
+          "SC_L": 5,
+          "SC_F": 5,
+          "IC_P": 0
+        },
+        "summary_labels_excluded": {
+          "SC_S": 1,
+          "SC_L": 1,
+          "SC_F": 1
+        },
+        "mismatches": [
+          {
+            "type": "SC_L",
+            "expected": 6,
+            "found": 4
+          },
+          {
+            "type": "SC_F",
+            "expected": 6,
+            "found": 4
+          }
+        ]
+      }
+    }
+  },
+  "region_boxes_pixels": {
+    "title_block": [
+      5617,
+      5165,
+      9362,
+      6622
+    ],
+    "revision_compliance": [
+      5149,
+      3642,
+      9362,
+      5165
+    ],
+    "parts_list": [
+      0,
+      5165,
+      5617,
+      6622
+    ]
+  },
+  "view_snips": {
+    "title_block": "C:\\Users\\nazme\\AI project\\Ingenious Blueprint\\data\\drawings\\processed\\view_snips\\33570-74Q00-000\\title_block.png",
+    "revision_compliance": "C:\\Users\\nazme\\AI project\\Ingenious Blueprint\\data\\drawings\\processed\\view_snips\\33570-74Q00-000\\revision_compliance.png",
+    "parts_list": "C:\\Users\\nazme\\AI project\\Ingenious Blueprint\\data\\drawings\\processed\\view_snips\\33570-74Q00-000\\parts_list.png"
+  },
+  "ocr_confidence_note": "POC regex-based parsing on Tesseract OCR output; fields should be human-verified before use in engineering decisions."
+}

@@ -1,0 +1,173 @@
+{
+  "_comment": "Schema for dense PCB layout PDFs. Observed facts, filename/page-label inferences, and externally applicable standards must remain distinguishable.",
+  "layout_drawing": {
+    "drawing_id": "string",
+    "drawing_domain": "pcb_layout",
+    "source_file": "repository-relative PDF path",
+    "format": "PDF",
+    "page_count": "integer",
+    "document_metadata": {
+      "format": "PDF version when available",
+      "creator": "PDF creator when available",
+      "producer": "PDF producer when available",
+      "creationDate": "source PDF creation timestamp when available"
+    },
+    "pages": [
+      {
+        "page_number": "1-based integer",
+        "page_size_points": {
+          "width": "number; PDF points at 1/72 inch",
+          "height": "number; PDF points at 1/72 inch"
+        },
+        "metadata": {
+          "plot_kind": "assembly_drawing | assembly_plot | component_placement_plot | copper_layer_plot | unclassified_layout_plot",
+          "side": "top | bottom | internal | unknown",
+          "layer": "TOP | BOTTOM | 2C | 3C | 4C | 5C | BPTOP | BPBOTTOM | ASSEMBLY | null",
+          "raw_layer_label": "exact source label or null",
+          "mirrored": "boolean",
+          "classification_evidence": "explicit label or stated inference basis",
+          "plot_format": "e.g. A4L or null; do not assume ISO paper size",
+          "plot_version": "e.g. 1.54 or null; do not assume drawing scale",
+          "generated_by": "source export user or null",
+          "generated_at": "source export local timestamp or null",
+          "device_no": "string or null",
+          "cad_layer_ids": ["e.g. 1C15007E"],
+          "page_edge_labels": ["verbatim header/footer labels"]
+        },
+        "reference_designators": [
+          {
+            "reference": "e.g. R1305, IC1001, TP19138, DMC2",
+            "prefix": "e.g. R, IC, TP, DMC",
+            "category": "normalized heuristic category",
+            "category_confidence": "high | medium | low",
+            "occurrence_count": "integer",
+            "locations": [
+              {
+                "bbox_points": {
+                  "x0": "number",
+                  "y0": "number",
+                  "x1": "number",
+                  "y1": "number"
+                },
+                "source_token": "verbatim PDF token"
+              }
+            ]
+          }
+        ],
+        "reference_summary": {
+          "unique_reference_count": "integer",
+          "unique_counts_by_prefix": {
+            "prefix": "integer"
+          },
+          "unique_counts_by_category": {
+            "category": "integer"
+          }
+        },
+        "explicit_standard_citations": [
+          "Only standards literally present on the source page; never inferred applicability"
+        ],
+        "quality_signals": {
+          "extraction_method": "native_pdf_vector_text | OCR_fallback",
+          "embedded_text_characters": "integer",
+          "word_count": "integer",
+          "vector_primitive_count": "integer",
+          "embedded_image_count": "integer",
+          "sparse_text": "boolean"
+        },
+        "artifacts": {
+          "embedded_text": "repository-relative traceability text path",
+          "preview": "repository-relative full-page render path",
+          "header_snip": "repository-relative path",
+          "footer_snip": "repository-relative path",
+          "marking_snips": ["repository-relative DMC evidence paths"],
+          "render_dpi": "integer"
+        },
+        "warnings": ["string"]
+      }
+    ],
+    "cross_page_reference_inventory": [
+      {
+        "reference": "string",
+        "prefix": "string",
+        "category": "string",
+        "pages": ["integer"],
+        "sides": ["top | bottom | internal | unknown"]
+      }
+    ],
+    "explicit_standard_citations": ["document-level union of literal citations"],
+    "applicable_standards_research": ".planning/research/LAYOUT-DRAWING-RESEARCH.md",
+    "precision_note": "string",
+    "generated_at": "pipeline timestamp",
+    "extractor": "scripts/extract_layout_drawings.py"
+  },
+  "future_native_cam_extension": {
+    "board_outline": {
+      "units": "mm",
+      "closed_contour": ["x/y vertices or arcs"],
+      "cutouts": ["contours"],
+      "confidence": "number"
+    },
+    "layer_stack": [
+      {
+        "order": "integer",
+        "name": "string",
+        "function": "signal | plane | mixed | solder_mask | paste | legend | mechanical",
+        "copper_weight": "number or null",
+        "dielectric_thickness": "number or null",
+        "material": "string or null"
+      }
+    ],
+    "holes": [
+      {
+        "x_mm": "number",
+        "y_mm": "number",
+        "finished_diameter_mm": "number",
+        "plated": "boolean or null",
+        "slot": "boolean",
+        "tool_id": "string"
+      }
+    ],
+    "features": [
+      {
+        "feature_id": "string",
+        "type": "pad | via | trace | pour | keepout | fiducial | test_point | marking",
+        "layer": "string",
+        "net": "string or null",
+        "geometry": "native coordinate geometry",
+        "source_format": "Gerber X2/X3 | IPC-2581 | ODB++ | CAD"
+      }
+    ],
+    "components": [
+      {
+        "reference": "string",
+        "package": "string or null",
+        "value": "string or null",
+        "manufacturer_part_no": "string or null",
+        "x_mm": "number",
+        "y_mm": "number",
+        "rotation_deg": "number",
+        "side": "top | bottom",
+        "pins": [
+          {
+            "pin": "string",
+            "net": "string",
+            "x_mm": "number",
+            "y_mm": "number"
+          }
+        ]
+      }
+    ],
+    "rule_results": [
+      {
+        "rule_id": "string",
+        "standard_or_customer_source": "string",
+        "severity": "info | warning | error | critical",
+        "status": "pass | fail | not_evaluable | needs_review",
+        "evidence_regions": ["source geometry references"],
+        "measured_value": "number/string or null",
+        "required_value": "number/string or null",
+        "confidence": "number"
+      }
+    ]
+  }
+}

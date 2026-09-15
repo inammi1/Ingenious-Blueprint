@@ -5,3 +5,17 @@ __pycache__/
 .vscode/
 .DS_Store
 Thumbs.db
+# ECC
+.ecc/
+
+# Node
+node_modules/
+
+# Build
+dist/
+build/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/

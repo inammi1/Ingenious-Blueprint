@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ingenious Blueprint — Engineering Intelligence Console</title>
+<style>
+:root{
+ --bg:#0b0d0f;--panel:#14171a;--panel2:#1c2024;--line:#262b31;--line2:#20262c;
+ --text:#e8ebee;--muted:#a6aeb6;--faint:#6c737b;--blue:#4c86d6;--blue2:#1c3f6e;--blue-hover:#6398e0;
+ --green:#5ca37a;--amber:#d19a44;--red:#c0574e;--slate:#7c8791;
+ --cyan:#4ca6c7;--violet:#8b7fd6;--magenta:#c267a8;--line-emph:#3a4046;
+ --shadow:0 4px 20px rgba(4,6,8,.6);
+ --sans:'IBM Plex Sans',ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+ --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:var(--sans)}
+body{overflow-x:hidden}
+button,input,select,textarea{font:inherit}
+button{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+table,.metric,.mono,.kpi b{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+@keyframes fieldPulse{0%{stroke-width:2}50%{stroke-width:3.4}100%{stroke-width:2}}
+@keyframes checkDraw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+.box-anim{animation:fieldPulse .32s ease-out}
+.chk-anim{stroke-dasharray:24;stroke-dashoffset:24;animation:checkDraw .28s ease-out forwards .05s}
+*{scrollbar-width:thin;scrollbar-color:var(--line-emph,#3a4046) transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#2c333b;border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:#425064;background-clip:padding-box}
+::-webkit-scrollbar-corner{background:transparent}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.nav{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);padding:16px 11px;background:#080b0f}
+.brand{font-weight:850;letter-spacing:.06em;padding:4px 9px 18px;font-size:13px}
+.brand span{color:var(--blue)}
+.nav-group{margin:13px 7px 7px;font-size:9px;text-transform:uppercase;letter-spacing:.18em;color:#566171}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:var(--muted);padding:9px 10px;text-align:left;border-radius:6px;margin:2px 0;cursor:pointer;font-size:12px;transition:background .1s linear,color .1s linear}
+.nav button:hover{background:var(--panel2);color:#fff}
+.nav button.active{background:var(--blue2);color:#fff;border-left:2px solid var(--blue);padding-left:8px}
+.nav .ico{width:18px;opacity:.85;text-align:center}
+.nav-footer{margin-top:20px;padding:9px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);line-height:1.45}
+.main{min-width:0}
+.context{position:sticky;top:0;z-index:12;border-bottom:1px solid var(--line);padding:10px 17px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#0c1117eF;backdrop-filter:blur(9px)}
+.context .project-name{font-size:13px;font-weight:750;white-space:nowrap}
+.ctxitem{display:flex;gap:5px;align-items:center;font-size:11px}
+.ctxitem .label{color:#697587;font-size:9px;text-transform:uppercase;letter-spacing:.08em}
+.content{padding:18px;max-width:1800px;margin:auto}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:15px}
+.h1{font-size:22px;font-weight:780;margin:0 0 4px;letter-spacing:-.015em}
+.h2{font-size:13px;font-weight:730;margin:0 0 10px}
+.h3{font-size:12px;font-weight:700;margin:0 0 7px}
+.sub{font-size:12px;color:var(--muted)}
+.tiny{font-size:10px;color:var(--muted)}
+.muted{color:var(--muted)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.eyebrow{font-size:9px;text-transform:uppercase;letter-spacing:.17em;color:#697587}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;transition:border-color .12s linear}
+.card:hover{border-color:var(--line-emph,#3a4046)}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s9{grid-column:span 9}.s10{grid-column:span 10}.all{grid-column:1/-1}
+.metric{font-size:25px;font-weight:840;margin-top:6px}
+.kpis{display:flex;gap:7px;flex-wrap:wrap}.kpi{padding:9px 10px;border:1px solid var(--line);background:#0b1016;border-radius:6px;min-width:116px}.kpi b{display:block;font-size:16px}
+.pill{border:1px solid var(--line);padding:3px 7px;border-radius:999px;font-size:10px;display:inline-flex;align-items:center;gap:4px}
+.green{color:var(--green)}.amber{color:var(--amber)}.red{color:var(--red)}.gray{color:var(--slate)}.blue{color:#9bc0ff}.cyan{color:var(--cyan)}.violet{color:var(--violet)}
+.btn{background:#16202b;border:1px solid #334052;color:#e8eef6;padding:8px 11px;border-radius:6px;cursor:pointer;font-size:11px;transition:background .1s linear}
+.btn:hover{background:#1a2735}.btn.primary{background:var(--blue);border-color:var(--blue);color:#081019;font-weight:650}.btn.primary:hover{background:var(--blue-hover)}
+.btn.ghost{background:transparent}.btn.ghost:hover{background:var(--panel2)}
+.btn.destructive{background:transparent;border-color:var(--red);color:var(--red)}.btn.destructive:hover{background:#2a1615}
+.btn:disabled{opacity:.42;cursor:not-allowed;background:#16202b!important;color:#e8eef6!important;border-color:#334052!important}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap}
+.conf-ticks{display:inline-flex;gap:2px;align-items:center;vertical-align:middle}
+.conf-ticks b{width:6px;height:6px;border-radius:50%;background:var(--line);display:inline-block}
+.conf-ticks.high b:nth-child(-n+3){background:var(--green)}
+.conf-ticks.medium b:nth-child(-n+2){background:var(--amber)}
+.conf-ticks.low b:nth-child(-n+1){background:var(--red)}
+.legend-strip{display:flex;gap:10px;flex-wrap:wrap;padding:7px 11px;border-bottom:1px solid var(--line);font-size:9px;color:var(--muted);justify-content:space-between;align-items:center}
+.view-toggle{display:flex;gap:6px;padding:8px 11px;border-bottom:1px solid var(--line);align-items:center;background:var(--panel2)}
+.legend-strip .sw{display:inline-flex;align-items:center;gap:4px}
+.legend-strip svg{width:16px;height:10px;flex:none}
+.gdt-frame{display:inline-flex;align-items:stretch;border:1.5px solid #cfd6dd;background:#e9e6dd;font-family:var(--mono);font-size:9px;color:#1b1d20;vertical-align:middle}
+.gdt-frame > span{padding:3px 5px;border-right:1.5px solid #cfd6dd;display:flex;align-items:center}
+.gdt-frame > span:last-child{border-right:0}
+.gdt-frame svg{width:13px;height:13px}
+.table{width:100%;border-collapse:collapse;font-size:11px}
+.table th,.table td{border-bottom:1px solid var(--line2);padding:8px 6px;text-align:left;vertical-align:top}
+.table th{color:#798596;font-size:9px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.table tr:hover td{background:#0d141c}
+.status{font-size:9px;padding:3px 6px;border-radius:4px;border:1px solid var(--line);display:inline-block;text-transform:uppercase;letter-spacing:.04em}
+.status.fail{color:var(--red);background:#2b1616}.status.flag{color:var(--amber);background:#292015}.status.pass{color:var(--green);background:#14271d}.status.ne{color:var(--slate);background:#151c23}.status.info{color:#a8c7ff;background:#142238}
+.progress{height:6px;background:#0a0f14;border:1px solid var(--line);border-radius:99px;overflow:hidden}.progress>span{display:block;height:100%;background:var(--blue)}
+.searchbar{display:flex;gap:7px;align-items:center}.searchbar input,.searchbar select,.chatbox textarea,.field-input{background:#0b1016;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:11px;outline:none}
+.searchbar input:focus,.searchbar select:focus,.chatbox textarea:focus,.field-input:focus{border-color:#416aa4;box-shadow:0 0 0 2px #264a782e}
+.split{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}
+.list-item{border-bottom:1px solid var(--line2);padding:9px 0;cursor:pointer}.list-item:hover{background:#0c131a}.list-item.sel{background:#132031;border-left:2px solid var(--blue);padding-left:8px}
+.tag{font-size:9px;padding:2px 5px;border:1px solid var(--line);border-radius:4px;color:#b9c4d2}
+.check{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--line2);font-size:11px}.check input{margin-top:2px;accent-color:var(--blue)}
+/* Engineering scape */
+.hero{position:relative;overflow:hidden;min-height:285px;background:
+ radial-gradient(circle at 72% 30%,#1a3152 0,#0e1723 32%,#0b1016 65%),
+ linear-gradient(135deg,#0d1219,#0b1015);border:1px solid var(--line);border-radius:9px;box-shadow:var(--shadow)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(#2b3d5440 1px,transparent 1px),linear-gradient(90deg,#2b3d5440 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(to right,transparent 0%,#000 35%,#000 100%);opacity:.36}
+.hero-copy{position:relative;z-index:2;padding:22px;max-width:500px}
+.hero-title{font-size:25px;font-weight:820;letter-spacing:-.03em;margin:3px 0 8px}
+.hero-model{position:absolute;right:1.5%;top:0;bottom:0;width:56%;display:flex;align-items:center;justify-content:center}
+.hero-model svg{width:92%;height:92%;filter:drop-shadow(0 18px 24px #0007)}
+.model-shadow{fill:#0a0f15;stroke:#6c84a2;stroke-width:2}
+.model-line{stroke:#91b0d8;fill:none;stroke-width:2}
+.model-accent{fill:#173a6d;stroke:#4d8dff;stroke-width:2}
+.model-part{fill:#15212f;stroke:#7e93aa;stroke-width:1.5}
+.model-hot{fill:#4a3517;stroke:#e5ad4f;stroke-width:1.8}
+.model-text{fill:#99abc1;font-size:10px;font-family:ui-monospace,monospace}
+/* Review */
+.review{display:grid;grid-template-columns:255px minmax(360px,1fr) 365px;gap:10px;min-height:700px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ph{padding:10px 11px;border-bottom:1px solid var(--line);font-weight:720;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+.field{padding:9px 10px;border-bottom:1px solid #1c2530;cursor:pointer}.field:hover{background:#111a24}.field.sel{background:#152031}
+.viewer{position:relative;background:#0d1116;display:flex;flex-direction:column;overflow:hidden}
+.sheet-svg{flex:1;width:100%;height:100%}
+.sheet-bg{fill:#e9e6dd}
+.sheet-ink{stroke:#2a2d32;fill:none}
+.sheet-ink2{stroke:#54585f;fill:none}
+.sheet-text{fill:#23262b;font-family:var(--mono)}
+.sheet-hatch{stroke:#8b8d90;stroke-width:1}
+.sheet-water{fill:#1a2e46;opacity:.07;font-weight:800}
+.sheet-tb-line{stroke:#2a2d32}
+.sheet-tb-text{fill:#1b1d20;font-family:var(--mono)}
+.sheet-tb-label{fill:#6b6e73;font-family:var(--mono)}
+.inspector{padding:12px}.kv{display:grid;grid-template-columns:116px 1fr;gap:7px;margin:7px 0;font-size:11px}.audit{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.audititem{padding:7px 0;border-bottom:1px dashed #26313d;font-size:10px}
+.shortcut{border:1px solid #394656;background:#121820;border-radius:4px;padding:2px 5px;font:9px monospace}
+.evidence-crop{height:110px;background:#e7e3d7;border:1px solid #53606d;border-radius:5px;margin:8px 0;display:flex;align-items:center;justify-content:center;color:#222}
+.standards{margin-top:11px;border-top:1px solid var(--line);padding-top:10px}
+/* Graph */
+.graph-wrap{background:#0c1218;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.graph-wrap svg{width:100%;height:400px;display:block}
+/* Chat */
+.chat{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px;min-height:650px}
+.chat-main{display:flex;flex-direction:column;min-height:650px}.chat-stream{flex:1;padding:14px;overflow:auto;background:#0c1117;border:1px solid var(--line);border-radius:8px 8px 0 0}
+.msg{max-width:78%;padding:10px 11px;border:1px solid var(--line);border-radius:7px;margin-bottom:10px;font-size:11px;line-height:1.5}.msg.user{margin-left:auto;background:#12233a;border-color:#27456b}.msg.ai{background:#111820}.msg .who{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:#718096;margin-bottom:3px}
+.chatbox{display:flex;gap:7px;padding:9px;border:1px solid var(--line);border-top:0;background:#0e141a;border-radius:0 0 8px 8px}.chatbox textarea{flex:1;resize:none;min-height:50px}.chipbar{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1px solid #2f3c4d;background:#0e151d;color:#c3cfdd;border-radius:999px;padding:5px 8px;font-size:9px;cursor:pointer}.chip:hover{background:#152235}
+.chat-nav{border:1px solid var(--line);border-radius:8px;background:#0f151b;padding:12px}.chat-nav .navcard{padding:8px;border:1px solid var(--line);border-radius:6px;margin-bottom:7px;cursor:pointer}.chat-nav .navcard:hover{border-color:#3a5577;background:#111c28}
+/* Work products / 3d */
+.wp-card{border:1px solid var(--line2);border-radius:6px;padding:10px;background:#0c1218}.wp-card + .wp-card{margin-top:7px}.wp-title{display:flex;justify-content:space-between;gap:8px}.type-badge{font-size:8px;text-transform:uppercase;letter-spacing:.08em;color:#93a8bf}
+.product-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.info-box{padding:9px;background:#0b1117;border:1px solid var(--line2);border-radius:6px}.info-label{font-size:8px;color:#718096;text-transform:uppercase;letter-spacing:.08em}.info-val{font-size:11px;margin-top:3px;line-height:1.35}
+.model-stage{min-height:560px;border:1px solid var(--line);border-radius:8px;position:relative;overflow:hidden;background:
+ radial-gradient(circle at 50% 44%,#16335b 0,#0b131d 31%,#080d12 66%);
+}
+.model-stage .grid3d{position:absolute;inset:0;background-image:linear-gradient(#35506d33 1px,transparent 1px),linear-gradient(90deg,#35506d33 1px,transparent 1px);background-size:28px 28px;transform:perspective(700px) rotateX(62deg) scale(1.45);transform-origin:50% 70%;opacity:.55}
+.model-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.model-caption{position:absolute;left:14px;top:13px}.model-legend{position:absolute;right:14px;top:13px;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.sim-row{display:grid;grid-template-columns:1.15fr .8fr .75fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2);font-size:11px}
+.sim-row:last-child{border-bottom:0}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.stage{padding:9px;border:1px solid var(--line);border-radius:6px;background:#0b1117}.stage b{font-size:11px}.stage span{display:block;font-size:9px;color:var(--muted);margin-top:4px}
+/* Toast / modal */
+.toast{position:fixed;right:18px;bottom:18px;background:#161e27;border:1px solid var(--line);padding:10px 12px;border-radius:6px;box-shadow:var(--shadow);z-index:50;font-size:11px}
+.modal-back{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;z-index:40}
+.modal{width:min(560px,92vw);background:#11171e;border:1px solid #3a4655;border-radius:9px;box-shadow:var(--shadow);padding:16px}
+.modal h3{margin:0 0 8px}.modal p{font-size:11px;color:var(--muted);line-height:1.5}
+.boot-fallback{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 38%,#152238 0,#0b0d0f 55%);font-family:var(--sans);color:var(--text)}.boot-mark{width:58px;height:58px;border:1px solid #3a4655;border-radius:50%;display:grid;place-items:center;color:#9bb6da;background:#111820;font-weight:800;letter-spacing:.08em}.boot-title{margin-top:14px;font-size:18px;font-weight:800;letter-spacing:.08em}.boot-sub{margin-top:6px;font-size:11px;color:var(--muted)}
+.welcome{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 38%,#152238 0,#0b0d0f 55%)}
+.welcome>.hero-grid{position:absolute;inset:0;background-image:linear-gradient(#2b3d5433 1px,transparent 1px),linear-gradient(90deg,#2b3d5433 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(circle at 50% 40%,#000 0%,transparent 72%);opacity:.75}
+.welcome-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px;padding:24px}
+.welcome-wordmark{font-size:34px;font-weight:850;letter-spacing:.07em}
+.welcome-wordmark span{color:var(--blue)}
+.welcome-tagline{font-size:12.5px;color:var(--muted);max-width:420px;line-height:1.6}
+.welcome-mark{width:88px;height:88px;border-radius:50%;border:1.5px solid var(--line-emph,#3a4046);background:var(--panel);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .16s linear,box-shadow .16s linear;box-shadow:0 0 0 0 rgba(76,134,214,0)}
+.welcome-mark:hover{border-color:var(--blue);box-shadow:0 0 0 8px rgba(76,134,214,.08)}
+.welcome-mark:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.welcome-mark svg{width:40px;height:40px}
+.welcome-mark .cog{transform-origin:50% 50%;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.welcome-mark:hover .cog{transform:rotate(50deg)}
+.welcome-enter-label{font-size:9px;text-transform:uppercase;letter-spacing:.18em;color:var(--faint)}
+.welcome-foot{position:absolute;bottom:22px;left:0;right:0;display:flex;justify-content:center;z-index:2}
+@media(prefers-reduced-motion:reduce){.welcome-mark .cog{transition:none}.welcome-mark:hover .cog{transform:none}}
+@media(max-width:1150px){.app{grid-template-columns:76px 1fr}.nav button span.label{display:none}.nav-group{display:none}.review{grid-template-columns:1fr}.review .panel.left,.review .panel.right{display:none}.chat{grid-template-columns:1fr}.s2,.s3,.s4,.s5,.s6,.s7,.s8,.s9,.s10{grid-column:1/-1}.hero-model{opacity:.48;width:72%}}
+
+/* Showcase upgrades */
+.project-switcher{min-width:245px;background:#0b1016;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font-size:11px}
+.ctx-select{display:flex;align-items:center;gap:7px}
+.hero-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:14px}
+.hero-meta .hm{padding:8px 9px;background:#0a1016d9;border:1px solid #263649;border-radius:6px}
+.hm .v{display:block;font-size:13px;font-weight:760;margin-top:2px}.hm .l{font-size:8px;text-transform:uppercase;letter-spacing:.09em;color:#73849a}
+.rail-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.rail-item{background:#0c1218;border:1px solid var(--line);border-radius:6px;padding:8px 9px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rail-item b{font-size:10px}.rail-item span{font-size:9px;color:var(--muted)}
+.eng-strip{margin-top:12px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}
+.mini-sheet{height:112px;background:#dfe1dc;border:1px solid #36404b;border-radius:7px;overflow:hidden;position:relative}.mini-sheet svg{width:100%;height:100%}.mini-label{position:absolute;left:8px;bottom:7px;background:#0d1319e8;color:#d7dee8;border:1px solid #314051;border-radius:4px;padding:3px 5px;font:8px monospace}
+.mini-card{background:#0d141b;border:1px solid var(--line);border-radius:7px;padding:10px}.mini-card .mini-head{display:flex;justify-content:space-between;align-items:center}.mini-card .mini-value{font-size:18px;font-weight:800;margin:9px 0 2px}.mini-card .mini-desc{font-size:9px;color:var(--muted);line-height:1.4}
+.group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.project-group{border:1px solid var(--line);background:#0d1319;border-radius:8px;overflow:hidden}.project-group.open{border-color:#395575}.project-group-head{padding:10px 11px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}.project-group-head:hover{background:#111923}.project-group-body{padding:0 11px 11px;border-top:1px solid var(--line)}
+.stagebar{display:flex;gap:4px;margin-top:9px}.stagebar span{height:5px;flex:1;background:#27303a;border-radius:3px}.stagebar span.on{background:var(--blue)}.stagebar span.done{background:var(--green)}.stagebar span.warn{background:var(--amber)}
+.form-row{display:grid;grid-template-columns:1.2fr .75fr .75fr auto;gap:8px;padding:8px 0;border-bottom:1px solid var(--line2);align-items:center}.form-row:last-child{border-bottom:0}.form-row .name{font-size:10px;font-weight:680}.form-row .meta{font-size:8px;color:var(--muted)}
+.filter-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filter-row input,.filter-row select{background:#0b1016;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font-size:10px}
+.drawer-back{position:fixed;inset:0;background:#0008;z-index:45;display:flex;justify-content:flex-end}.drawer{width:min(520px,92vw);height:100%;background:#10161d;border-left:1px solid #3b4858;box-shadow:var(--shadow);padding:15px;overflow:auto}.drawer .drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:11px}
+.chat-evidence{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.ce-card{border:1px solid var(--line);border-radius:6px;padding:8px;background:#0d141b}.ce-card b{font-size:10px}.ce-card span{display:block;font-size:8px;color:var(--muted);margin-top:3px}
+.ai-action{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.ai-action .btn{font-size:9px;padding:5px 8px}
+.model-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.slider{width:140px}.feature-list{display:grid;gap:6px}.feature{padding:8px;border:1px solid var(--line2);border-radius:6px;background:#0c1218;display:flex;align-items:center;justify-content:space-between;gap:7px}.feature b{font-size:10px}.feature span{font-size:8px;color:var(--muted)}
+.sim-panel{border:1px solid var(--line);border-radius:7px;background:#0c1218;padding:12px;margin-top:10px}.param-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.param input,.param select{width:100%;background:#0b1016;color:var(--text);border:1px solid var(--line);border-radius:5px;padding:7px;font-size:10px}.param label{display:block;font-size:8px;text-transform:uppercase;color:#748196;letter-spacing:.07em;margin-bottom:4px}
+.diff-wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px}.diff-sheet{background:#e7e4da;border:1px solid #323941;border-radius:7px;min-height:380px;overflow:hidden}.diff-note{padding:8px;border-top:1px solid var(--line);background:#0c1218}.diff-note b{font-size:10px}.diff-note span{font-size:9px;color:var(--muted)}
+@media(max-width:900px){.hero-meta,.rail-strip,.eng-strip,.group-grid,.diff-wrap{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.hero-copy{max-width:100%}.hero-model{opacity:.32;width:82%}}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const marketNames={IN:'India',JP:'Japan',EU:'European Union',US:'United States',GLOBAL:'Global program'};
+function marketPills(codes){return codes.map(c=>`<span class=pill title="${marketNames[c]||c}">${c}</span>`).join('')}
+const projects=[
+ {id:'P01',name:'Suzuki / Maruti DC-DC Converter',short:'10003825889',subject:'Suzuki/Maruti-specific DC-DC converter',category:'Mechanical / Product',markets:['IN','JP'],files:[
+  ['1 - 10003825889_D11_001_C_SAMPLE_SUZUKI_SPECIFIC_DRAWING_DC_DC_V_04_active.tif','TIF','Mechanical / product','Title block · Parts · Standards · SC'],],standards:['GD&T / ISO','JASO','VDA','REACH / ELV / IMDS'],revision:'V04',state:'REVIEW IN PROGRESS',color:'#4d8dff',
+  info:{customer:'Suzuki / Maruti',domain:'Power electronics / DC-DC',input:'Raster TIFF',drawings:'1 source drawing',evidence:'OCR + crop regions + graph record',scope:'Title block, parts, standards, SC content',market:'India · Japan'},
+  work:['Source inventory','Normalized document package','Title-block record','Revision & compliance record','Notes & standards register','Special-characteristic register','Datum / dimension / tolerance register','Review & correction record','Verification status report','Excel characteristic sheet','Word compliance summary','PPTX engineering review pack','Audit trail & export manifest'],
+ },
+ {id:'P02',name:'NSK CEPS A3W3 Heatsink',short:'10003149116',subject:'NSK CEPS A3W3 heatsink',category:'Mechanical / Product',markets:['JP','EU'],files:[
+  ['10003149116_D11_001_CEPS_NSK_A3W3_HEATSINK 1.tif','TIF','Mechanical / product','Many views · Standards · Notes · SC'],],standards:['GD&T / ISO','JASO','VDA','VDG'],revision:'A3W3',state:'REVIEW IN PROGRESS',color:'#67c58a',
+  info:{customer:'NSK / CEPS',domain:'Thermal / mechanical hardware',input:'Raster TIFF',drawings:'1 source drawing',evidence:'OCR + view snippets + region scans',scope:'Views, notes, compliance, SC and revision data',market:'Japan · European Union'},
+  work:['Source inventory','Normalized document package','Title-block record','Revision & compliance record','Parts-list / BOM record','Notes & standards register','Special-characteristic register','Datum / dimension / tolerance register','Confidence & review queue','Verification status report','Excel characteristic sheet','Word drawing-review summary','Audit trail & export manifest'],
+ },
+ {id:'P03',name:'Customer Drawing Variant 33570-74Q00-000',short:'33570-74Q00-000',subject:'Customer/product drawing variant',category:'Mechanical / Variant',markets:['EU'],files:[
+  ['33570-74Q00-000.TIF','TIF','Mechanical / product','SC and title-block extraction fixture'],],standards:['GD&T / ISO','JASO','VDA'],revision:'000',state:'BLOCKED',color:'#e5ad4f',
+  info:{customer:'Customer / product variant',domain:'Mechanical drawing variant',input:'TIF',drawings:'1 source drawing',evidence:'SC/title-block extraction checks',scope:'SC checksum, title block and revision controls',market:'European Union'},
+  work:['Source inventory','Drawing-role classification','Title-block record','Revision & compliance record','Notes & standards register','Special-characteristic register','Confidence & review queue','Verification status report','Excel characteristic sheet','Word drawing-review summary','Audit trail & export manifest'],
+ },
+ {id:'P04',name:'TATA M6 Intelligent Battery Sensor',short:'IBS_Global_TATA_M6',subject:'TATA M6 intelligent battery sensor',category:'Mechanical / Product',markets:['IN'],files:[
+  ['IBS_Global_TATA_M6.tif','TIF','Mechanical / product','Title block · Compliance · Characteristics'],],standards:['GD&T / ISO','JASO','REACH / ELV / IMDS'],revision:'M6',state:'REVIEW IN PROGRESS',color:'#a48bdf',
+  info:{customer:'TATA',domain:'Battery sensing / electrical hardware',input:'Raster TIFF',drawings:'1 source drawing',evidence:'OCR + derived evidence',scope:'Title block, compliance and characteristic information',market:'India'},
+  work:['Source inventory','Normalized document package','Title-block record','Revision & compliance record','Notes & standards register','Special-characteristic register','Datum / dimension / tolerance register','Confidence & review queue','Verification status report','Excel characteristic sheet','Word compliance summary','PPTX engineering review pack','Audit trail & export manifest'],
+ },
+ {id:'P05',name:'15007E PCB Package',short:'15007E',subject:'PCB assembly / layer package',category:'PCB / Vector-native',markets:['IN','JP','EU'],files:[
+  ['15007E_ADT.pdf','PDF','PCB assembly — top','Vector-native top-side placement/reference inventory'],
+  ['15007E_ADB.pdf','PDF','PCB assembly — bottom','Vector-native bottom-side references + test points'],
+  ['15007E_--_LPL.pdf','PDF','PCB layer / plot package','Multisheet copper, placement and assembly plots'],
+  ['15007E · DERIVED PANEL PREVIEW','PDF','PCB manufacturing panel / layout','Panelization array, tooling holes, fiducials, breakout tabs']
+ ],standards:['GD&T / ISO','JASO','VDA','REACH / ELV / IMDS'],revision:'ADT / ADB / LPL',state:'VALIDATION FLAGGED',color:'#62c3d7',
+  info:{customer:'Cross-program PCB package',domain:'PCB assembly / layer data',input:'Vector-native PDFs',drawings:'3 source drawings · 1 multisheet package',evidence:'Embedded text + vector coordinates',scope:'Layer order, mirror state, marking, panel layout, reference parity',market:'India · Japan · European Union'},
+  work:['Source inventory','Normalized document package','Drawing-role classification','PCB reference inventory','PCB manufacturing panel / layout drawing','Notes & standards register','PCB package consistency report','Cross-document validation findings','Confidence & review queue','Review & correction record','Verification status report','Excel characteristic sheet','PPTX engineering review pack','Audit trail & export manifest'],
+ }
+];
+
+let project=projects[0],page='Projects',selectedField='F-002',selectedDrawing=project.files[0][0],toastMsg='',chat=[],filterWork='All',modal=null,fieldJustChanged=false,drawingView='board',entered=false,workOpen={},standardsState={},drawer=null,simResult=null,modelView='iso',modelAngle=18,drawFilter='',findingFilter='All';
+projects.forEach(p=>workOpen[p.id]=true); standards.forEach(s=>standardsState[s[0]]=s[2]!=='flag');
+function enterApp(){entered=true;renderApp()}
+function setDrawingView(v){drawingView=v;fieldJustChanged=true;renderApp()}
+
+const fields=[
+ {id:'F-001',name:'Drawing Number',value:'10003825889_D11_001_C',page:1,type:'titleblock',b:{x:66,y:70,w:230,h:40},conf:'98%',band:'high',state:'accepted',method:'vector_text',e:true,a:[['accepted','Demo Reviewer']]},
+ {id:'F-002',name:'Special Characteristic',value:'SC/F — 3',page:1,type:'specialchar',b:{x:300,y:246,w:150,h:46},conf:'72%',band:'medium',state:'unreviewed',method:'ocr',e:true,a:[]},
+ {id:'F-003',name:'Standard Reference',value:'VDA 19',page:2,type:'standard',b:{x:100,y:150,w:180,h:40},conf:'91%',band:'high',state:'flagged',method:'vector_text',e:true,a:[['flagged','Demo Reviewer']]},
+ {id:'F-004',name:'Datum Scheme',value:'A | B | C',page:1,type:'datum',b:null,conf:'44%',band:'low',state:'unreviewed',method:'ocr',e:false,a:[]},
+ {id:'F-005',name:'Revision',value:project.revision,page:1,type:'titleblock',b:{x:606,y:68,w:76,h:36},conf:'96%',band:'high',state:'accepted',method:'vector_text',e:true,a:[['accepted','Demo Reviewer']]}
+];
+const fieldTypes={
+ titleblock:{label:'Title block',hue:'var(--violet)',dash:'5 3'},
+ dimension:{label:'Dimension',hue:'var(--cyan)',dash:'0'},
+ tolerance:{label:'Tolerance',hue:'var(--amber)',dash:'1 3'},
+ datum:{label:'Datum',hue:'var(--magenta)',dash:'0'},
+ standard:{label:'Standard / cert',hue:'var(--green)',dash:'6 2 1 2'},
+ specialchar:{label:'Special characteristic',hue:'var(--red)',dash:'0'}
+};
+function confTicks(band){return `<span class="conf-ticks ${band}"><b></b><b></b><b></b></span>`}
+function gdtIcon(kind){
+ const s='<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" stroke="#1b1d20" stroke-width="1.4" fill="none">';
+ if(kind==='position') return s+'<circle cx="10" cy="10" r="6"/><path d="M10 2v16M2 10h16" stroke-width="1"/></svg>';
+ if(kind==='flatness') return s+'<path d="M3 14 L9 6 L17 6 L11 14 Z"/></svg>';
+ if(kind==='perpendicularity') return s+'<path d="M4 16h12M6 16V4"/></svg>';
+ if(kind==='profile') return s+'<path d="M3 14a7 7 0 0 1 14 0"/></svg>';
+ return s+'<circle cx="10" cy="10" r="6"/></svg>';
+}
+function gdtFrame(kind,tol,datums){return `<span class="gdt-frame"><span>${gdtIcon(kind)}</span><span>${tol}</span><span>${datums}</span></span>`}
+const findings=[
+ ['SC checksum','fail','critical','10003825889','Printed count 3','Callouts 2'],
+ ['BOM parity','fail','high','Product memory map','7 expected','6 matched / 1 unmatched'],
+ ['Standards coverage','flag','medium','Mechanical drawing','Relevant citations','VDA 19 cited'],
+ ['PCB mirror validation','not_evaluable','medium','15007E','Mirror state','CAM fixture not available'],
+ ['Panel layout parity','pass','low','15007E panel/layout','6 units expected','6 units placed · fiducials verified'],
+ ['Revision consistency','pass','low','Product set','R05 → R06','Controlled change'],
+];
+const lifecycleCatalog=[
+ ['Source inventory','Excel / register','G1 SPEC','Input set registered'],
+ ['Normalized document package','Document package','G1 SPEC','Pages + metadata'],
+ ['Title-block record','Form / record','Extraction','Drawing identity'],
+ ['Revision & compliance record','Form / record','Review','Revision rows + approvals'],
+ ['Parts-list / BOM record','Excel / table','Extraction','Callouts + quantities'],
+ ['Notes & standards register','Excel / checklist','Review','ISO / JASO / GD&T / VDA'],
+ ['Special-characteristic register','Excel / checklist','Validation','SC / IC markers + checksum'],
+ ['Datum / dimension / tolerance register','Excel / record','Extraction','GD&T + tolerances'],
+ ['PCB reference inventory','Excel / report','PCB extraction','Refs + test points'],
+ ['PCB manufacturing panel / layout drawing','Drawing / report','PCB extraction','Panel array, tooling holes, fiducials, breakout tabs'],
+ ['PCB package consistency report','Report','Validation','ADT / ADB / LPL parity'],
+ ['Review & correction record','Audit / log','Human review','Immutable events'],
+ ['Verification status report','Report','Sign-off','Pass / fail / not evaluable'],
+ ['Excel characteristic sheet','Excel','Export','Verified values only'],
+ ['Word compliance summary','Word','Export','Findings + standards + evidence'],
+ ['PPTX engineering review pack','PPTX','Export','Overview + findings'],
+ ['Audit trail & export manifest','Audit / manifest','Export','Source → reviewer → export']
+];
+const standards=[
+ ['GD&T / ISO','Geometric tolerancing references','review','Primary review lens for dimensions / tolerances'],
+ ['ISO','Referenced ISO requirements','check','Standards coverage register'],
+ ['JASO','JASO automotive standards','check','Project-specific standards reference'],
+ ['VDA','VDA requirements','flag','VDA 19 appears in the demo review path'],
+ ['VDG','VDG series references','check','Applicable where cited'],
+ ['HN-series','HN-series requirements','check','Applicable where cited'],
+ ['REACH / ELV / IMDS','Material / compliance requirements','check','Compliance register']
+];
+
+function icon(name){return ({Projects:'▦',Ingestion:'⇩','Product Map':'⌘',Review:'◈',Findings:'⚠','Revision Diff':'⇄','3D View':'◇','Simulation / Tests':'◌','Product Info':'ⓘ','Work Products':'▤','Drawings':'▥','Blueprint Chat':'✦',Exports:'⇧',Administration:'⚙'})[name]||'•'}
+const navSections=[
+ ['WORKSPACE',['Projects','Ingestion','Drawings','Product Map','Product Info']],
+ ['ENGINEERING',['Review','Findings','Revision Diff','3D View','Simulation / Tests']],
+ ['KNOWLEDGE',['Blueprint Chat','Work Products','Exports']],
+ ['SYSTEM',['Administration']]
+];
+
+function setPage(p){page=p;renderApp()}
+function selectProject(id){project=projects.find(p=>p.id===id)||project;selectedDrawing=project.files[0][0];drawingView='board';renderApp()}
+function selectDrawing(f){selectedDrawing=f;setPage('Review')}
+function toast(msg){toastMsg=msg;renderApp();setTimeout(()=>{toastMsg='';renderApp()},1400)}
+function welcomeScreen(){
+ return `<div class=welcome><div class=hero-grid></div><div class=welcome-inner>
+  <div class=welcome-wordmark>INGENIOUS <span>BLUEPRINT</span></div>
+  <div class=welcome-tagline>Evidence-first engineering drawing intelligence. Local review, immutable audit trail, verification-gated exports — nothing leaves this machine.</div>
+  <div>
+   <button class=welcome-mark onclick="enterApp()" aria-label="Enter the Ingenious Blueprint workspace" title="Enter workspace">
+    <svg class=cog viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#9bb6da" stroke-width="2">
+     <path d="M24 4v5M24 39v5M44 24h-5M9 24H4M37.6 10.4l-3.5 3.5M13.9 34.1l-3.5 3.5M37.6 37.6l-3.5-3.5M13.9 13.9l-3.5-3.5" stroke-linecap="round"/>
+     <circle cx="24" cy="24" r="12" fill="#101820"/>
+     <circle cx="24" cy="24" r="12"/>
+     <circle cx="24" cy="24" r="4.5" fill="#4c86d6" stroke="none"/>
+    </svg>
+   </button>
+   <div class=welcome-enter-label style="margin-top:10px">Enter workspace</div>
+  </div>
+ </div><div class=welcome-foot><span class="pill green">OFFLINE READY</span></div></div>`;
+}
+function renderApp(){
+ if(!entered){document.getElementById('app').innerHTML=welcomeScreen();return}
+ document.getElementById('app').innerHTML=`<div class="app"><aside class="nav">
+  <div class="brand">INGENIOUS <span>BLUEPRINT</span></div>
+  ${navSections.map(sec=>`<div class="nav-group">${sec[0]}</div>${sec[1].map(n=>`<button class="${page===n?'active':''}" onclick="setPage('${n}')"><span class="ico">${icon(n)}</span><span class="label">${n}</span></button>`).join('')}`).join('')}
+  <div class="nav-footer"><b>LOCAL ENGINEERING MODE</b><br>Zero outbound calls<br>Evidence stays local<br><br><span class="pill green">OFFLINE READY</span></div>
+ </aside><main class="main">${contextBar()}<div class="content">${renderPage()}</div></main></div>${toastMsg?`<div class=toast>${toastMsg}</div>`:''}${modal?renderModal():''}`;
+ fieldJustChanged=false;
+}
+function contextBar(){
+ const failed=findings.filter(f=>f[1]==='fail').length;
+ const ne=findings.filter(f=>f[1]==='not_evaluable').length;
+ return `<div class=context>
+  <div class=project-name>${project.name}</div>
+  <div class=ctxitem><span class=label>Subject</span>${project.subject}</div>
+  <div class=ctxitem><span class=pill>${project.revision}</span></div>
+  <div class=ctxitem><span class="pill blue">${project.files.length} DRAWING${project.files.length>1?'S':''}</span></div>
+  <div class=ctxitem><span class=label>Market</span>${marketPills(project.markets)}</div>
+  <div class=ctxitem><span class="pill red">${failed} FAILED</span></div>
+  <div class=ctxitem><span class="pill gray">${ne} NOT EVALUABLE</span></div>
+  <div class=ctxitem><span class="pill ${project.state==='BLOCKED'?'amber':project.state==='VALIDATION FLAGGED'?'flag':'blue'}">${project.state}</span></div>
+  <div class=ctxitem><span class="pill green">LOCAL ONLY</span></div>
+ </div>`;
+}
+function pageHead(t,s,actions=''){return `<div class=page-head><div><div class=eyebrow>ENGINEERING WORKSPACE</div><div class=h1>${t}</div><div class=sub>${s}</div></div><div class=btn-row>${actions}</div></div>`}
+
+function renderPage(){
+ switch(page){
+  case 'Projects': return projectsPage();
+  case 'Ingestion': return ingestionPage();
+  case 'Drawings': return drawingsPage();
+  case 'Product Map': return mapPage();
+  case 'Product Info': return productInfoPage();
+  case 'Review': return reviewPage();
+  case 'Findings': return findingsPage();
+  case 'Revision Diff': return diffPage();
+  case '3D View': return modelPage();
+  case 'Simulation / Tests': return simPage();
+  case 'Blueprint Chat': return chatPage();
+  case 'Work Products': return workProductsPage();
+  case 'Exports': return exportsPage();
+  default: return adminPage();
+ }
+}
+
+function projectsPage(){
+ return pageHead('Project portfolio','Five catalogued engineering workspaces / seven source drawings. Select a project to drive the entire console.',
+  `<button class="btn primary" onclick="setPage('Ingestion')">Ingest product folder</button>`) +
+ `<div class=hero><div class=hero-grid></div><div class=hero-copy>
+  <div class=eyebrow>PRODUCT ENGINEERING MEMORY</div><div class=hero-title>${project.name}</div>
+  <div class=sub>${project.subject}. This console combines source drawings, evidence, rules, review state and controlled outputs around a single product context.</div>
+  <div class=kpis style="margin-top:17px">
+   <div class=kpi><span class=tiny>DRAWINGS</span><b>${project.files.length}</b></div>
+   <div class=kpi><span class=tiny>INPUT TYPE</span><b>${project.info.input}</b></div>
+   <div class=kpi><span class=tiny>STANDARDS</span><b>${project.standards.length}</b></div>
+   <div class=kpi><span class=tiny>WORK PRODUCTS</span><b>${project.work.length}</b></div>
+   <div class=kpi><span class=tiny>MARKET OF SALE</span><b style="font-size:13px">${marketPills(project.markets)}</b></div>
+  </div>
+  <div class=btn-row style="margin-top:13px"><button class="btn primary" onclick="setPage('Product Info')">Open product context</button><button class=btn onclick="setPage('Review')">Open review</button><button class=btn onclick="setPage('3D View')">Open 3D view</button></div>
+ </div>${productHeroSvg(project)}</div>
+ <div class=grid style="margin-top:12px">
+   <div class="card s8"><div class=h2>Engineering projects</div>
+   <table class=table><tr><th>Project</th><th>Engineering subject</th><th>Drawings</th><th>Market of sale</th><th>Status</th><th></th></tr>
+   ${projects.map(p=>`<tr><td><button class="btn ghost" onclick="selectProject('${p.id}')">${p.name}</button></td><td>${p.subject}</td><td><b>${p.files.length}</b></td><td>${marketPills(p.markets)}</td><td><span class="status ${p.state==='BLOCKED'?'flag':p.state==='VALIDATION FLAGGED'?'fail':'info'}">${p.state}</span></td><td><button class=btn onclick="selectProject('${p.id}')">Open</button></td></tr>`).join('')}
+   </table></div>
+   <div class="card s4"><div class=h2>Workspace snapshot</div>${workspaceSnapshot()}</div>
+ </div>`;
+}
+function workspaceSnapshot(){
+ return `<div class=info-box><div class=info-label>Source drawing catalog</div><div class=info-val><b>7</b> proprietary source drawings currently catalogued</div></div>
+ <div class=info-box><div class=info-label>Formats</div><div class=info-val>4 TIFF/TIF mechanical · 3 PDF PCB (incl. 1 multisheet package)</div></div>
+ <div class=info-box><div class=info-label>Evidence assets</div><div class=info-val>Previews · crops · region scans · OCR · drawing graph · project summaries</div></div>
+ <div class=info-box><div class=info-label>Control</div><div class=info-val>Local-first · source files immutable · evidence required</div></div>`;
+}
+function productHeroSvg(p){
+ let shape='';
+ if(p.id==='P05') shape=`<g transform="translate(25,38) rotate(-4 240 120)"><polygon points="80,160 355,145 470,205 190,224" class=model-accent/><polygon points="80,160 190,224 190,295 80,229" class=model-part/><polygon points="190,224 470,205 470,270 190,295" class=model-part/><circle cx="250" cy="220" r="14" class=model-hot/><rect x="135" y="181" width="34" height="12" class=model-part/><rect x="322" y="176" width="44" height="13" class=model-part/><text x="96" y="140" class=model-text>15007E PCB PACKAGE</text></g>`;
+ else if(p.id==='P02') shape=`<g transform="translate(35,38)"><polygon points="95,165 430,135 500,200 165,235" class=model-part/><polygon points="95,165 165,235 165,315 95,245" class=model-shadow/><polygon points="165,235 500,200 500,280 165,315" fill="#26323f" stroke="#91a5bb" stroke-width="2"/><g class=model-hot>${Array.from({length:7},(_,i)=>`<rect x="${190+i*38}" y="215" width="22" height="46" rx="3"/>`).join('')}</g><text x="110" y="125" class=model-text>CEPS A3W3 HEATSINK</text></g>`;
+ else if(p.id==='P04') shape=`<g transform="translate(58,32)"><polygon points="120,175 395,150 470,205 195,232" class=model-accent/><polygon points="120,175 195,232 195,292 120,238" class=model-part/><polygon points="195,232 470,205 470,265 195,292" class=model-part/><rect x="270" y="190" width="74" height="48" class=model-hot/><circle cx="360" cy="218" r="15" class=model-part/><text x="134" y="145" class=model-text>TATA M6 IBS</text></g>`;
+ else if(p.id==='P03') shape=`<g transform="translate(45,40)"><polygon points="130,155 390,136 454,186 191,208" class=model-part/><polygon points="130,155 191,208 191,280 130,226" class=model-shadow/><polygon points="191,208 454,186 454,260 191,280" class=model-part/><rect x="250" y="170" width="78" height="32" class=model-hot/><text x="140" y="125" class=model-text>33570-74Q00-000</text></g>`;
+ else shape=`<g transform="translate(45,40)"><polygon points="125,158 392,134 465,190 193,216" class=model-accent/><polygon points="125,158 193,216 193,286 125,226" class=model-part/><polygon points="193,216 465,190 465,260 193,286" class=model-part/><rect x="245" y="165" width="68" height="36" class=model-hot/><rect x="330" y="157" width="52" height="24" class=model-part/><circle cx="213" cy="196" r="14" class=model-part/><text x="132" y="128" class=model-text>DC-DC CONVERTER</text></g>`;
+ return `<div class=hero-model><svg viewBox="0 0 560 310" aria-label="Engineering product visual">${shape}<path d="M35 270 H510" class=model-line opacity=".35"/><text x="40" y="294" class=model-text>VISUALIZATION PREVIEW · NOT ENGINEERING EVIDENCE</text></svg></div>`;
+}
+
+function ingestionPage(){
+ return pageHead('Ingestion & product setup','Local input set, classification, evidence generation and quarantine. Source files remain unchanged.')+
+ `<div class=card><div class=h2>Workflow stages</div><div class=timeline>${['Inventory','Normalize','Vector detect','Render','OCR','Extract','Evidence','Graph','Validate','Review'].map((x,i)=>`<div class=stage><b class="${i<8?'green':''}">${i<8?'✓':i===8?'!':'○'} ${x}</b><span>${i<8?'completed':i===8?'warning':'pending'}</span></div>`).join('')}</div></div>
+ <div class=grid style="margin-top:12px">
+ <div class="card s8"><div class=h2>Current product set · ${project.name}</div><table class=table><tr><th>File</th><th>Type</th><th>Role</th><th>Source state</th><th>Evidence</th></tr>${project.files.map((f,i)=>`<tr><td class=mono>${f[0]}</td><td>${f[1]}</td><td>${f[2]}</td><td><span class="status pass">REGISTERED</span></td><td>${f[3]}</td></tr>`).join('')}</table></div>
+ <div class="card s4"><div class=h2>Input rules</div><p><span class="status pass">PDF</span> multipage supported</p><p><span class="status pass">TIFF/TIF</span> raster supported</p><p><span class="status pass">VECTOR</span> preferred when available</p><p><span class="status ne">QUARANTINE</span> unreadable files are retained</p><div class=tiny style="margin-top:10px">Repository inventory also includes processed previews, evidence crops, OCR text and structured drawing graph records.</div></div></div>`;
+}
+
+function drawingsPage(){
+ let rows=projects.flatMap(p=>p.files.map(f=>({p,file:f}))); 
+ if(drawFilter){rows=rows.filter(r=>(r.p.name+' '+r.file.join(' ')).toLowerCase().includes(drawFilter.toLowerCase()));}
+ return pageHead('Drawing intelligence','Catalogue of the actual source drawings available to the workspace, with role, format, evidence and project context.',
+  `<button class="btn" onclick="setPage('Ingestion')">Open ingestion</button>`)+
+ `<div class=grid><div class="card s3"><div class=h2>Workspace inventory</div><div class=metric>7</div><div class=tiny>proprietary source drawing files</div><div class=rail-strip style="grid-template-columns:1fr 1fr"><div class=rail-item><div><b>4</b><br><span>TIF / TIFF</span></div></div><div class=rail-item><div><b>3</b><br><span>PDF</span></div></div></div></div>
+ <div class="card s9"><div class=h2>Drawing coverage</div><div class=kpis><div class=kpi><b>4</b><span class=tiny>MECHANICAL / PRODUCT</span></div><div class=kpi><b>3</b><span class=tiny>PCB SOURCE DRAWINGS</span></div><div class=kpi><b>1</b><span class=tiny>MULTISHEET PACKAGE</span></div><div class=kpi><b>5</b><span class=tiny>PROJECT CONTEXTS</span></div></div></div></div>
+ <div class=card style="margin-top:12px"><div class=filter-row><input placeholder="Search drawing / project / role..." value="${drawFilter}" oninput="drawFilter=this.value;renderApp()"><button class="btn ghost" onclick="drawFilter='';renderApp()">Clear</button><span class=tiny style="margin-left:auto">Derived assets: previews · evidence crops · region scans · OCR · drawing graph · project summaries</span></div>
+ <table class=table style="margin-top:10px"><tr><th>Project</th><th>Source file</th><th>Format</th><th>Role / interpretation</th><th>Evidence path</th><th></th></tr>${rows.map(r=>`<tr><td><button class="btn ghost" onclick="selectProject('${r.p.id}')">${r.p.short}</button><div class=tiny>${r.p.name}</div></td><td class=mono>${r.file[0]}</td><td>${r.file[1]}</td><td>${r.file[2]}<div class=tiny>${r.file[3]}</div></td><td><span class="status pass">AVAILABLE</span></td><td><button class=btn onclick="selectProject('${r.p.id}');selectedDrawing='${r.file[0]}';setPage('Review')">Review</button></td></tr>`).join('')}</table></div>`;
+}
+
+function mapPage(){
+ return pageHead('Product Memory Map','Product → Assembly → Part → Characteristic → Document → Evidence, with explicit unresolved relationships.')+
+ `<div class=grid><div class="card s8"><div class=h2>${project.name}</div><div class=graph-wrap><svg viewBox="0 0 920 410">
+ <line x1="150" y1="205" x2="320" y2="120" stroke="#5d6b7d"/><line x1="150" y1="205" x2="320" y2="290" stroke="#5d6b7d"/><line x1="320" y1="120" x2="540" y2="75" stroke="#5d6b7d"/><line x1="320" y1="120" x2="540" y2="150" stroke="#5d6b7d"/><line x1="320" y1="290" x2="540" y2="255" stroke="#5d6b7d"/><line x1="320" y1="290" x2="540" y2="330" stroke="#5d6b7d"/><line x1="540" y1="75" x2="760" y2="120" stroke="#5d6b7d"/><line x1="540" y1="255" x2="760" y2="295" stroke="#5d6b7d"/>
+ ${[
+  ['PRODUCT',150,205,'#1c4b8e'],['ASSEMBLY',320,120,'#213955'],['PART',320,290,'#213955'],['DOCUMENT',540,75,'#264a37'],['CHARACTERISTIC',540,150,'#4a3a1c'],['PCB / TEST',540,255,'#244252'],['FINDING',540,330,'#3a2c3e'],['EVIDENCE',760,120,'#2b3a2f'],['REVIEW EVENT',760,295,'#3c3219']
+ ].map(n=>`<g><rect x=${n[1]-65} y=${n[2]-22} width=130 height=44 rx=6 fill=${n[3]} stroke="#556274"/><text x=${n[1]} y=${n[2]+4} fill="#edf3fa" font-size="11" text-anchor="middle">${n[0]}</text></g>`).join('')}
+ </svg></div></div>
+ <div class="card s4"><div class=h2>Relationship health</div><div class=kpis style="display:grid;grid-template-columns:1fr 1fr"><div class=kpi><b class=green>6</b><span class=tiny>BOM MATCHED</span></div><div class=kpi><b class=red>1</b><span class=tiny>UNMATCHED</span></div><div class=kpi><b class=amber>1</b><span class=tiny>ORPHAN</span></div><div class=kpi><b class=gray>1</b><span class=tiny>MISSING EVIDENCE</span></div></div><div class=tiny style="margin-top:11px">UC-02 is partially validated; complete parent/child relationships are not yet available in the repository inventory.</div><div class=btn-row style="margin-top:11px"><button class=btn onclick="setPage('Review')">Review evidence</button><button class=btn onclick="setPage('Findings')">Open findings</button></div></div></div>`;
+}
+
+function productInfoPage(){
+ return pageHead('Product information','Engineering context, source inventory, lifecycle state and connected work products for the active product.',
+  `<button class=btn onclick="setPage('Blueprint Chat')">Ask Blueprint</button><button class="btn primary" onclick="setPage('Work Products')">Open lifecycle</button>`)+
+ `<div class=grid><div class="card s5">${productHeroSvg(project)}<div style="padding-top:6px" class=tiny>Visualization is a navigation aid and is explicitly separated from engineering evidence.</div></div>
+ <div class="card s7"><div class=h2>Product record</div><div class=product-info>${Object.entries(project.info).map(([k,v])=>`<div class=info-box><div class=info-label>${k}</div><div class=info-val>${v}</div></div>`).join('')}</div><div style="margin-top:11px"><div class=h3>Control state</div><div class=btn-row><span class="status ${project.state==='BLOCKED'?'flag':project.state==='VALIDATION FLAGGED'?'fail':'info'}">${project.state}</span><span class="status green">SOURCE PRESERVED</span><span class="status blue">EVIDENCE-LINKED</span><span class="status gray">LOCAL ONLY</span></div></div></div>
+ <div class="card s8"><div class=h2>Engineering lifecycle</div><div class=stagebar>${['Input','Extraction','Validation','Review','Verify','Export'].map((x,i)=>`<span class="${i<4?'done':i===4?'warn':''}" title="${x}"></span>`).join('')}</div><div class=kpis style="margin-top:10px"><div class=kpi><b>${project.files.length}</b><span class=tiny>DRAWINGS</span></div><div class=kpi><b>${project.standards.length}</b><span class=tiny>STANDARD FAMILIES</span></div><div class=kpi><b>${project.work.length}</b><span class=tiny>WORK PRODUCTS</span></div><div class=kpi><b>${findings.length}</b><span class=tiny>RULE RESULTS</span></div></div></div>
+ <div class="card s4"><div class=h2>Connected surfaces</div><div class=feature-list>${[['Review','Evidence + standards'],['Findings','Cross-document rules'],['3D View','Navigation visualization'],['Simulation / Tests','Validation + v2 handoff'],['Work Products','Lifecycle register'],['Exports','Verification gated']].map(x=>`<div class=feature onclick="setPage('${x[0]}')"><div><b>${x[0]}</b><span>${x[1]}</span></div><span>OPEN →</span></div>`).join('')}</div></div>
+ <div class="card all"><div class=h2>Source drawing register</div><table class=table><tr><th>Source</th><th>Format</th><th>Role</th><th>Evidence</th><th></th></tr>${project.files.map(f=>`<tr><td class=mono>${f[0]}</td><td>${f[1]}</td><td>${f[2]}</td><td>${f[3]}</td><td><button class=btn onclick="selectedDrawing='${f[0]}';setPage('Review')">Open review</button></td></tr>`).join('')}</table></div></div>`;
+}
+
+function sheetFrame(){
+ const nums=[1,2,3,4,5,6],lets=['A','B','C','D'];
+ return `<rect x="6" y="6" width="788" height="608" fill="none" stroke="#2a2d32" stroke-width="2"/>
+  <rect x="20" y="20" width="760" height="580" fill="none" class=sheet-ink stroke-width="1"/>
+  ${nums.map((n,i)=>`<text x="${20+(i+.5)*760/6}" y="15" class=sheet-tb-label font-size="8" text-anchor="middle">${n}</text>`).join('')}
+  ${lets.map((l,i)=>`<text x="13" y="${20+(i+.5)*580/4}" class=sheet-tb-label font-size="8" text-anchor="middle">${l}</text>`).join('')}
+  <text x="400" y="605" class="sheet-water" font-size="34" text-anchor="middle" transform="rotate(-3 400 605)">INGENIOUS BLUEPRINT — SYNTHETIC DEMO EVIDENCE</text>`;
+}
+function dimLine(x1,y1,x2,y2,label,vertical){
+ const midx=(x1+x2)/2, midy=(y1+y2)/2;
+ return `<g class=sheet-ink2 stroke-width="1">
+  <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>
+  <path d="M${x1} ${y1} l${vertical?'6 8':'8 6'} M${x1} ${y1} l${vertical?'-6 8':'8 -6'}"/>
+  <path d="M${x2} ${y2} l${vertical?'6 -8':'-8 6'} M${x2} ${y2} l${vertical?'-6 -8':'-8 -6'}"/>
+ </g><text x="${midx+(vertical?8:0)}" y="${midy+(vertical?0:-5)}" class=sheet-text font-size="10">${label}</text>`;
+}
+function titleBlock(p){
+ const rows=[['DRAWING NO',p.short],['REV',p.revision],['SUBJECT',p.subject.toUpperCase().slice(0,34)],
+  ['STANDARD',p.standards[0]],['SCALE / UNITS','1:1 · MM'],['SHEET','1 OF '+p.files.length]];
+ const x0=520,y0=470,w=260,rh=22;
+ return `<g>
+  <rect x="${x0}" y="${y0}" width="${w}" height="${rh*rows.length+14}" fill="#eee" stroke="#2a2d32" stroke-width="1.4"/>
+  <text x="${x0+8}" y="${y0+16}" class=sheet-tb-text font-size="11" font-weight="700">INGENIOUS BLUEPRINT</text>
+  ${rows.map((r,i)=>`<line x1="${x0}" y1="${y0+26+i*rh}" x2="${x0+w}" y2="${y0+26+i*rh}" class=sheet-tb-line stroke-width=".6"/>
+   <text x="${x0+8}" y="${y0+26+i*rh+15}" class=sheet-tb-label font-size="7.5">${r[0]}</text>
+   <text x="${x0+118}" y="${y0+26+i*rh+15}" class=sheet-tb-text font-size="9">${r[1]}</text>`).join('')}
+ </g>`;
+}
+function mechanicalBody(p){
+ return `<g>
+  <!-- front view with partial section -->
+  <rect x="90" y="120" width="230" height="150" class=sheet-ink stroke-width="1.6"/>
+  <path d="M90 120 h50 v150 h-50 Z" class=sheet-hatch fill="none"/>
+  ${Array.from({length:9},(_,i)=>`<line x1="${94+i*5}" y1="122" x2="${138+i*5}" y2="268" class=sheet-hatch/>`).join('')}
+  <circle cx="255" cy="195" r="34" class=sheet-ink stroke-width="1.4"/>
+  <circle cx="255" cy="195" r="3" class=sheet-ink stroke-width="1"/>
+  <line x1="255" y1="150" x2="255" y2="240" class=sheet-ink2 stroke-dasharray="10 3 2 3"/>
+  <line x1="210" y1="195" x2="300" y2="195" class=sheet-ink2 stroke-dasharray="10 3 2 3"/>
+  <!-- top / plan view -->
+  <rect x="90" y="320" width="230" height="70" class=sheet-ink stroke-width="1.6"/>
+  <rect x="150" y="320" width="40" height="70" class=sheet-ink stroke-width="1"/>
+  <rect x="230" y="320" width="40" height="70" class=sheet-ink stroke-width="1"/>
+  ${dimLine(90,300,320,300,project.category.includes('PCB')?'':'186.40',false)}
+  ${dimLine(340,120,340,270,'',true)}
+  <text x="345" y="200" class=sheet-text font-size="10">${p.info&&p.info.domain?'':''}Ø48.0</text>
+  <g transform="translate(255,195)"><line x1="34" y1="0" x2="70" y2="-40" class=sheet-ink2 stroke-width=".8"/></g>
+  <foreignObject x="325" y="150" width="150" height="20">${gdtFrame('position','⌀0.10 Ⓜ','A B C')}</foreignObject>
+  <foreignObject x="95" y="278" width="150" height="20">${gdtFrame('flatness','0.05','—')}</foreignObject>
+  <foreignObject x="150" y="415" width="150" height="20">${gdtFrame('perpendicularity','0.08 Ⓜ','A')}</foreignObject>
+  <text x="90" y="450" class=sheet-text font-size="8.5">NOTES</text>
+  <text x="90" y="463" class=sheet-text font-size="7.5">1. BREAK ALL SHARP EDGES 0.2–0.4</text>
+  <text x="90" y="474" class=sheet-text font-size="7.5">2. UNLESS OTHERWISE SPECIFIED, TOL ±0.1</text>
+  <text x="90" y="485" class=sheet-text font-size="7.5">3. FINISH PER ${p.standards[0]||'PROJECT STANDARD'}</text>
+ </g>`;
+}
+function pcbBody(p){
+ const pads=Array.from({length:14},(_,i)=>({x:120+((i%7)*20),y:150+Math.floor(i/7)*90}));
+ const refs=['U3','R12','R13','C4','C5','J1','TP1','TP2','TP3','TP4','Q2','D1','L1','Y1'];
+ return `<g>
+  <rect x="80" y="120" width="420" height="220" fill="#123321" stroke="#2a2d32" stroke-width="1.6"/>
+  <circle cx="100" cy="140" r="7" class=sheet-ink stroke-width="1"/><circle cx="480" cy="140" r="7" class=sheet-ink stroke-width="1"/>
+  <circle cx="100" cy="320" r="7" class=sheet-ink stroke-width="1"/><circle cx="480" cy="320" r="7" class=sheet-ink stroke-width="1"/>
+  <rect x="170" y="165" width="120" height="60" fill="#1c1f24" stroke="#c9a14a" stroke-width="1.4"/>
+  ${Array.from({length:6},(_,i)=>`<rect x="${176+i*19}" y="159" width="8" height="8" fill="#c9a14a"/><rect x="${176+i*19}" y="219" width="8" height="8" fill="#c9a14a"/>`).join('')}
+  ${pads.map((pt,i)=>`<rect x="${pt.x}" y="${pt.y}" width="10" height="6" fill="#c9a14a"/><text x="${pt.x-2}" y="${pt.y-3}" font-size="6.5" fill="#bcd6c4" font-family="var(--mono)">${refs[i]}</text>`).join('')}
+  <path d="M290 195 H340 V150 H420" stroke="#c9a14a" stroke-width="1.4" fill="none"/>
+  <path d="M290 205 H360 V300" stroke="#c9a14a" stroke-width="1.4" fill="none"/>
+  <text x="96" y="360" class=sheet-text font-size="8.5">TOP-SIDE ASSEMBLY · MIRROR STATE: FLAGGED FOR REVIEW</text>
+  <g transform="translate(440,300)"><path d="M0 0 l14 0 l-4 -5 M14 0 l-4 5" stroke="#e5ad4f" stroke-width="1.6" fill="none"/><text x="-2" y="14" font-size="7" fill="#e5ad4f" font-family="var(--mono)">ORIENT</text></g>
+  <foreignObject x="90" y="380" width="160" height="20">${gdtFrame('profile','0.15','A B')}</foreignObject>
+  <text x="90" y="425" class=sheet-text font-size="8.5">NOTES</text>
+  <text x="90" y="438" class=sheet-text font-size="7.5">1. LAYER SET: ADT / ADB / LPL — PARITY UNDER REVIEW</text>
+  <text x="90" y="449" class=sheet-text font-size="7.5">2. TEST POINTS TP1–TP4 PER FIXTURE MAP</text>
+ </g>`;
+}
+function pcbPanelBody(p){
+ const cols=3,rowsN=2,ux=150,uy=180,gx=40,gy=170,ox=95,oy=95;
+ let units='';
+ for(let r=0;r<rowsN;r++)for(let c=0;c<cols;c++){
+  const x=ox+c*(ux+gx), y=oy+r*(uy+gy);
+  units+=`<g>
+   <rect x="${x}" y="${y}" width="${ux}" height="${uy}" fill="#123321" stroke="#3f8f63" stroke-width="1.3"/>
+   <rect x="${x+18}" y="${y+16}" width="55" height="30" fill="#1c1f24" stroke="#c9a14a" stroke-width="1"/>
+   ${Array.from({length:4},(_,i)=>`<rect x="${x+10+i*15}" y="${y+58}" width="8" height="5" fill="#c9a14a"/>`).join('')}
+   <text x="${x+8}" y="${y+uy-8}" font-size="7" font-family="var(--mono)" fill="#8fb59d">15007E · U${r*cols+c+1}</text>
+   ${r===0&&c<cols-1?`<line x1="${x+ux}" y1="${y+uy/2}" x2="${x+ux+gx}" y2="${y+uy/2}" stroke="#9aa5ad" stroke-width="1" stroke-dasharray="3 3"/>`:''}
+   ${c===0&&r<rowsN-1?`<line x1="${x+ux/2}" y1="${y+uy}" x2="${x+ux/2}" y2="${y+uy+gy}" stroke="#9aa5ad" stroke-width="1" stroke-dasharray="3 3"/>`:''}
+  </g>`;
+ }
+ const panelW=ox*2+cols*ux+(cols-1)*gx-ox, panelH=oy*2+rowsN*uy+(rowsN-1)*gy-oy;
+ return `<g>
+  <rect x="60" y="60" width="${panelW+70}" height="${panelH+70}" fill="none" stroke="#2a2d32" stroke-width="1.6"/>
+  <circle cx="80" cy="80" r="9" class=sheet-ink stroke-width="1.4"/><circle cx="80" cy="80" r="2" class=sheet-ink stroke-width="1"/>
+  <circle cx="${60+panelW+50}" cy="80" r="9" class=sheet-ink stroke-width="1.4"/><circle cx="${60+panelW+50}" cy="80" r="2" class=sheet-ink stroke-width="1"/>
+  <circle cx="80" cy="${60+panelH+50}" r="9" class=sheet-ink stroke-width="1.4"/><circle cx="80" cy="${60+panelH+50}" r="2" class=sheet-ink stroke-width="1"/>
+  <circle cx="${60+panelW+50}" cy="${60+panelH+50}" r="9" class=sheet-ink stroke-width="1.4"/><circle cx="${60+panelW+50}" cy="${60+panelH+50}" r="2" class=sheet-ink stroke-width="1"/>
+  <g fill="#c9a14a" opacity=".9"><circle cx="110" cy="80" r="4"/><circle cx="110" cy="80" r="7" fill="none" stroke="#c9a14a" stroke-width="1"/></g>
+  <g fill="#c9a14a" opacity=".9"><circle cx="${60+panelW+20}" cy="${60+panelH+50}" r="4"/><circle cx="${60+panelW+20}" cy="${60+panelH+50}" r="7" fill="none" stroke="#c9a14a" stroke-width="1"/></g>
+  ${units}
+  <text x="70" y="${60+panelH+65}" class=sheet-text font-size="8.5">PANEL: 3 × 2 · 6-UP · RAIL 5MM · V-SCORE BREAKOUT · FIDUCIALS GLOBAL ×2</text>
+ </g>`;
+}
+function overlayFor(f){
+ if(!f||!f.b) return '';
+ const t=fieldTypes[f.type]||fieldTypes.dimension;
+ const corners=(f.type==='datum'||f.type==='specialchar')?`<path d="M${f.b.x-4} ${f.b.y+8} v-12 h12M${f.b.x+f.b.w+4} ${f.b.y+8} v-12 h-12M${f.b.x-4} ${f.b.y+f.b.h-8} v12 h12M${f.b.x+f.b.w+4} ${f.b.y+f.b.h-8} v12 h-12" stroke="${t.hue}" stroke-width="2" fill="none"/>`:'';
+ const check=(f.state==='accepted')?`<g transform="translate(${f.b.x+f.b.w-2},${f.b.y-14})"><circle r="9" fill="var(--green)"/><path d="M-4 0 l3 4 l6 -8" stroke="#081019" stroke-width="2" fill="none" class="${fieldJustChanged?'chk-anim':''}"/></g>`:'';
+ return `<g class="${fieldJustChanged?'box-anim':''}">
+  <rect x="${f.b.x}" y="${f.b.y}" width="${f.b.w}" height="${f.b.h}" fill="${t.hue}" opacity=".12" stroke="${t.hue}" stroke-width="2" stroke-dasharray="${t.dash}"/>
+  ${corners}
+  <text x="${f.b.x}" y="${f.b.y-6}" font-size="9" font-family="var(--mono)" fill="${t.hue}">${f.name}</text>
+  ${check}
+ </g>`;
+}
+function renderDrawing(f){
+ const isPcb=project.id==='P05';
+ const body=isPcb?(drawingView==='panel'?pcbPanelBody(project):pcbBody(project)):mechanicalBody(project);
+ return `<svg class=sheet-svg viewBox="0 0 800 620" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="800" height="620" class=sheet-bg/>
+  ${sheetFrame()}
+  ${body}
+  ${titleBlock(project)}
+  ${drawingView==='panel'&&isPcb?'':overlayFor(f)}
+ </svg>`;
+}
+function reviewPage(){
+ const f=fields.find(x=>x.id===selectedField)||fields[0];
+ return pageHead('Drawing review','Evidence-first review workspace · keyboard-first navigation · standards checklist is part of the sign-off path.',
+ `<button class=btn onclick="setPage('Blueprint Chat')">Ask local copilot</button><button class="btn primary" onclick="setPage('Product Info')">Product context</button>`) +
+ `<div class=review>
+  <div class="panel left"><div class=ph>REVIEW QUEUE · ${fields.length}</div>${fields.map(x=>`<div class="field ${x.id===selectedField?'sel':''}" onclick="pickField('${x.id}')"><div>${x.name}</div><div class=mono style="font-size:10px;margin-top:3px">${x.value}</div><div class=tiny>${x.conf} · ${x.state}</div></div>`).join('')}
+  <div class=ph style="margin-top:6px">STANDARDS QUEUE</div>${standards.map(s=>`<div class="check"><input type=checkbox ${s[2]==='check'?'checked':''} onchange="toggleStd(this,'${s[0]}')"><div><b>${s[0]}</b><div class=tiny>${s[1]}</div></div><span class="status ${s[2]==='flag'?'flag':s[2]==='review'?'info':'pass'}">${s[2]}</span></div>`).join('')}</div>
+  <div class="panel viewer">${project.id==='P05'?`<div class=view-toggle><button class="btn ${drawingView==='board'?'primary':'ghost'}" onclick="setDrawingView('board')">Board / layer view</button><button class="btn ${drawingView==='panel'?'primary':'ghost'}" onclick="setDrawingView('panel')">Manufacturing panel view</button><span class=tiny style="margin-left:auto;align-self:center">15007E · DERIVED PANEL PREVIEW</span></div>`:''}<div class=legend-strip>${Object.entries(fieldTypes).map(([k,t])=>`<span class=sw><svg><line x1=0 y1=5 x2=16 y2=5 stroke="${t.hue}" stroke-width="2" stroke-dasharray="${t.dash}"/></svg>${t.label}</span>`).join('')}<span class="pill green">PAGE ${f.page} · OVERLAY ${drawingView==='panel'?'N/A · PANEL VIEW':'ON'}</span></div>${renderDrawing(f)}</div>
+  <div class="panel right"><div class=ph>FIELD INSPECTOR</div><div class=inspector>
+    <div class=eyebrow>SELECTED FIELD</div><div class=h2 style="margin-top:4px">${f.name}</div><div class=mono style="font-size:17px">${f.value}</div>
+    <div style="margin-top:7px"><span class="status ${f.state==='accepted'?'pass':f.state==='flagged'?'flag':f.state==='corrected'?'info':'ne'}">${f.state}</span> <span class="status ${f.band==='low'?'flag':f.band==='medium'?'info':'pass'}">${confTicks(f.band)} ${f.conf} confidence</span> <span class=tag>${(fieldTypes[f.type]||{}).label||''}</span></div>
+    ${f.e?`<div class=evidence-crop><div><b style="font-family:monospace">${f.value}</b><div class=tiny>Source crop · ${selectedDrawing}</div></div></div>`:`<div class=evidence-crop style="background:#252a30;color:#94a0af"><b>Evidence unavailable — cannot verify</b></div>`}
+    <div class=kv><div class=muted>Source document</div><div class=mono>${selectedDrawing}</div><div class=muted>Page</div><div>${f.page}</div><div class=muted>Bounding box</div><div class=mono>${f.b?`${f.b.x}, ${f.b.y}, ${f.b.w}, ${f.b.h}`:'none'}</div><div class=muted>Method</div><div class=mono>${f.method}</div><div class=muted>Verification</div><div>${f.e?'verifiable':'evidence_missing'}</div></div>
+    <div class=btn-row><button class=btn onclick="acceptField()" ${!f.e?'disabled':''}>Accept <span class=shortcut>A</span></button><button class=btn onclick="correctField()">Correct <span class=shortcut>C</span></button><button class=btn onclick="flagField()">Flag <span class=shortcut>F</span></button></div>
+    <div class=standards><div class=h3>Standards & compliance checklist</div>${standards.map(s=>`<div class=check><input type=checkbox ${s[2]==='check'?'checked':''}><div><b>${s[0]}</b><div class=tiny>${s[3]}</div></div><span class="status ${s[2]==='flag'?'flag':s[2]==='review'?'info':'pass'}">${s[2]==='review'?'REVIEW':s[2].toUpperCase()}</span></div>`).join('')}</div>
+    <div class=audit><div class=h3>Audit timeline</div>${f.a.length?f.a.slice().reverse().map(a=>`<div class=audititem><b>${a[0]}</b> · ${a[1]}</div>`).join(''):`<div class=tiny>No reviewer events yet.</div>`}</div>
+  </div></div></div>`;
+}
+function pickField(id){selectedField=id;fieldJustChanged=true;renderApp()}
+function acceptField(){const f=fields.find(x=>x.id===selectedField);if(!f.e){toast('Evidence unavailable — cannot verify');return}f.state='accepted';f.a.push(['accepted','Demo Reviewer']);fieldJustChanged=true;toast('Field accepted');}
+function flagField(){const f=fields.find(x=>x.id===selectedField);f.state='flagged';f.a.push(['flagged','Demo Reviewer']);fieldJustChanged=true;toast('Field flagged')}
+function correctField(){const f=fields.find(x=>x.id===selectedField);modal={title:'Correct extracted value',field:f};renderApp()}
+function submitCorrection(){const v=document.getElementById('correctionValue').value.trim();const reason=document.getElementById('correctionReason').value.trim();if(!v||!reason){toast('Correction needs a value and rationale');return}const f=modal.field;const old=f.value;f.value=v;f.state='corrected';f.a.push([`corrected ${old} → ${v}`,'Demo Reviewer']);modal=null;fieldJustChanged=true;toast('Immutable correction event created')}
+function toggleStdByName(name){standardsState[name]=!standardsState[name];toast(standardsState[name]?'Standard marked reviewed':'Standard reopened');renderApp()}
+function toggleStd(el,name){standardsState[name]=el.checked;toast(el.checked?'Standard marked reviewed':'Standard reopened');renderApp()}
+function renderModal(){
+ if(modal && modal.title==='Keyboard shortcuts') return `<div class=modal-back onclick="if(event.target===this){modal=null;renderApp()}"><div class=modal><h3>Keyboard shortcuts</h3><p><b>J / K</b> next / previous field · <b>A</b> accept · <b>C</b> correct · <b>F</b> flag · <b>Enter</b> open evidence · <b>Esc</b> close. Shortcuts are disabled while typing.</p><div class=btn-row style="justify-content:flex-end;margin-top:9px"><button class="btn primary" onclick="modal=null;renderApp()">Close</button></div></div></div>`;
+ return `<div class=modal-back onclick="if(event.target===this){modal=null;renderApp()}"><div class=modal><h3>${modal.title}</h3><p>Original extracted value: <span class=mono>${modal.field.value}</span><br>Source evidence is retained; this action creates a new correction event rather than overwriting the original extraction.</p><input id=correctionValue class=field-input style="width:100%;margin-bottom:7px" value="${modal.field.value}"><textarea id=correctionReason class=field-input style="width:100%;min-height:70px" placeholder="Required rationale">Observed value corrected during human review.</textarea><div class=btn-row style="justify-content:flex-end;margin-top:9px"><button class=btn onclick="modal=null;renderApp()">Cancel</button><button class="btn primary" onclick="submitCorrection()">Create correction event</button></div></div></div>`}
+
+function findingsPage(){
+ let rows=findings.filter(f=>findingFilter==='All'||f[1]===findingFilter.toLowerCase());
+ return pageHead('Findings dashboard','Cross-document validation with explicit pass / fail / flag / not_evaluable states, evidence links and controlled dispositions.',
+  `<div class=filter-row><select onchange="findingFilter=this.value;renderApp()"><option>All</option><option>Fail</option><option>Flag</option><option>Pass</option><option>Not evaluable</option></select><button class=btn onclick="setPage('Review')">Review linked evidence</button></div>`)+
+ `<div class=grid><div class="card s2"><div class=tiny>CRITICAL FAIL</div><div class="metric red">${findings.filter(f=>f[2]==='critical'&&f[1]==='fail').length}</div></div><div class="card s2"><div class=tiny>HIGH FAIL</div><div class="metric red">${findings.filter(f=>f[2]==='high'&&f[1]==='fail').length}</div></div><div class="card s2"><div class=tiny>FLAGS</div><div class="metric amber">${findings.filter(f=>f[1]==='flag').length}</div></div><div class="card s2"><div class=tiny>NOT EVALUABLE</div><div class="metric gray">${findings.filter(f=>f[1]==='not_evaluable').length}</div></div><div class="card s2"><div class=tiny>PASS</div><div class="metric green">${findings.filter(f=>f[1]==='pass').length}</div></div><div class="card s2"><div class=tiny>OPEN</div><div class=metric>${findings.filter(f=>f[1]!=='pass').length}</div></div>
+ <div class="card all"><div class=h2>Rule results</div><table class=table><tr><th>Rule</th><th>Status</th><th>Severity</th><th>Entity</th><th>Expected</th><th>Observed</th><th>Action</th></tr>${rows.map((f,i)=>`<tr><td>${f[0]}</td><td><span class="status ${f[1]==='fail'?'fail':f[1]==='flag'?'flag':f[1]==='pass'?'pass':'ne'}">${f[1]}</span></td><td>${f[2]}</td><td class=mono>${f[3]}</td><td>${f[4]}</td><td>${f[5]}</td><td><button class=btn onclick="drawer={type:'finding',index:${findings.indexOf(f)}};renderApp()">Inspect</button></td></tr>`).join('')}</table></div>
+ <div class="card s8"><div class=h2>Verification blockers</div><div class=btn-row><span class="status fail">${findings.filter(f=>f[1]==='fail').length} failed findings</span><span class="status flag">${findings.filter(f=>f[1]==='flag').length} flags</span><span class="status ne">${findings.filter(f=>f[1]==='not_evaluable').length} not evaluable</span><span class="status flag">1 low-confidence field</span></div></div>
+ <div class="card s4"><div class=h2>Rule coverage</div><p>SC checksum <span class=pill>evidence-linked</span></p><p>BOM parity <span class=pill>product graph</span></p><p>Revision consistency <span class=pill>controlled</span></p><p>PCB layer / mirror / marking <span class=pill>fixture dependent</span></p></div></div>${drawer?renderDrawer():''}`;
+}
+function renderDrawer(){
+ if(!drawer)return '';
+ if(drawer.type==='finding'){
+  const f=findings[drawer.index];return `<div class=drawer-back onclick="if(event.target===this){drawer=null;renderApp()}"><aside class=drawer><div class=drawer-head><div><div class=eyebrow>FINDING DETAIL</div><div class=h2 style="margin-top:3px">${f[0]}</div></div><button class=btn onclick="drawer=null;renderApp()">Close</button></div><div class=btn-row><span class="status ${f[1]==='fail'?'fail':f[1]==='flag'?'flag':f[1]==='pass'?'pass':'ne'}">${f[1]}</span><span class=pill>${f[2]}</span></div><div class=info-box style="margin-top:11px"><div class=info-label>Entity</div><div class=info-val>${f[3]}</div></div><div class=info-box><div class=info-label>Expected</div><div class=info-val>${f[4]}</div></div><div class=info-box><div class=info-label>Observed</div><div class=info-val>${f[5]}</div></div><div class=h3 style="margin-top:12px">Suggested review path</div><div class=timeline style="grid-template-columns:repeat(4,1fr)"><div class=stage><b>1</b><span>Open evidence</span></div><div class=stage><b>2</b><span>Check source</span></div><div class=stage><b>3</b><span>Correct / resolve</span></div><div class=stage><b>4</b><span>Re-run rule</span></div></div><div class=btn-row style="margin-top:12px"><button class="btn primary" onclick="drawer=null;setPage('Review')">Open linked review</button><button class=btn onclick="toast('Finding assigned to QA Lead')">Assign QA</button></div></aside></div>`;
+ }
+ return '';
+}
+function diffPage(){
+ return pageHead('Revision diff','Structured comparison first, visual emphasis second. Escalate special characteristics, standards and controlled requirements.',
+ `<button class=btn onclick="setPage('Review')">Open impact review</button>`)+
+ `<div class=grid><div class="card s5"><div class=h2>Prior revision</div><div class=mono>${project.short} · R05</div><div class=info-box style="margin-top:10px"><div class=info-label>Special characteristic</div><div class=info-val>SC/F — 2</div></div><div class=info-box><div class=info-label>Standards</div><div class=info-val>VDA 19 · GD&T / ISO</div></div></div>
+ <div class="card s5"><div class=h2>Current revision</div><div class=mono>${project.short} · ${project.revision==='V04'?'R06':project.revision}</div><div class="info-box" style="margin-top:10px;border-color:#6b561d;background:#21190c"><div class=info-label>Changed</div><div class=info-val>SC/F — 3</div></div><div class=info-box><div class=info-label>Standards</div><div class=info-val>VDA 19 · GD&T / ISO</div></div></div>
+ <div class="card s2"><div class=h2>Impact</div><span class="status fail">ESCALATE</span><div class=tiny style="margin-top:9px">Changed special characteristic.</div></div>
+ <div class="card all"><div class=h2>Visual comparison</div><div class=diff-wrap><div><div class=diff-sheet>${diffSheet('R05',false)}</div><div class=diff-note><b>Prior revision</b><span>SC/F summary count = 2</span></div></div><div><div class=diff-sheet>${diffSheet('R06',true)}</div><div class=diff-note><b>Current revision</b><span>SC/F summary count = 3 · escalation required</span></div></div></div></div>
+ <div class="card all"><div class=h2>Structured impact</div><table class=table><tr><th>Category</th><th>Change</th><th>Engineering impact</th><th>Action</th></tr><tr><td>Special characteristic</td><td class=amber>2 → 3</td><td>Checksum must be revalidated</td><td><button class=btn onclick="setPage('Review')">Review</button></td></tr><tr><td>Standards</td><td>unchanged</td><td>VDA 19 remains cited</td><td><button class=btn onclick="setPage('Review')">Review</button></td></tr><tr><td>Revision metadata</td><td>R05 → R06</td><td>Controlled change</td><td><button class=btn onclick="toast('Revision metadata linked to audit history')">Trace</button></td></tr></table></div></div>`;
+}
+function diffSheet(rev,changed){return `<svg viewBox="0 0 620 380" xmlns="http://www.w3.org/2000/svg"><rect width="620" height="380" fill="#e7e4da"/><rect x="22" y="22" width="576" height="336" fill="none" stroke="#30343a"/><rect x="80" y="85" width="170" height="120" fill="none" stroke="#353a40"/><circle cx="196" cy="145" r="31" fill="none" stroke="#353a40"/><rect x="315" y="90" width="196" height="95" fill="none" stroke="#353a40"/><text x="38" y="43" font-family="monospace" font-size="12" fill="#1f2429">${project.short} · ${rev}</text><text x="335" y="145" font-family="monospace" font-size="13" fill="#1f2429">SC/F = ${changed?'3':'2'}</text>${changed?`<rect x="302" y="76" width="225" height="125" fill="#c9963c" opacity=".14" stroke="#c9963c" stroke-width="3"/><text x="304" y="217" font-family="monospace" font-size="10" fill="#5a461d">IMPACT REGION</text>`:''}<text x="40" y="330" font-family="monospace" font-size="9" fill="#5e656d">SYNTHETIC DIFF PREVIEW · LINKED TO STRUCTURED CHANGE</text></svg>`}
+
+function modelSvg(p){
+ let body='';
+ if(p.id==='P05') body=`<g transform="translate(80,120)"><polygon points="40,120 430,85 515,135 125,175" fill="#173a6d" stroke="#5b9fff" stroke-width="3"/><polygon points="40,120 125,175 125,265 40,210" fill="#162330" stroke="#7991ab" stroke-width="2"/><polygon points="125,175 515,135 515,225 125,265" fill="#1b2937" stroke="#7991ab" stroke-width="2"/><g fill="#4b3d1a" stroke="#e5ad4f">${Array.from({length:9},(_,i)=>`<rect x="${180+i*28}" y="${148+(i%2)*16}" width="18" height="36" rx="3"/>`).join('')}</g><text x="48" y="95" fill="#9fb4cf" font-size="13" font-family="monospace">15007E · VECTOR PCB PREVIEW</text></g>`;
+ else if(p.id==='P02') body=`<g transform="translate(90,100)"><polygon points="70,160 420,115 515,185 165,230" fill="#1c2733" stroke="#8da2b9" stroke-width="3"/><polygon points="70,160 165,230 165,340 70,260" fill="#111b26" stroke="#6f879d" stroke-width="2"/><polygon points="165,230 515,185 515,295 165,340" fill="#26333f" stroke="#6f879d" stroke-width="2"/>${Array.from({length:9},(_,i)=>`<rect x="${192+i*30}" y="215" width="18" height="70" rx="2" fill="${i%3===0?'#4a3517':'#324458'}" stroke="${i%3===0?'#e5ad4f':'#6d8298'}"/>`).join('')}<text x="82" y="88" fill="#9fb4cf" font-size="13" font-family="monospace">CEPS A3W3 HEATSINK · VISUAL PREVIEW</text></g>`;
+ else if(p.id==='P04') body=`<g transform="translate(105,115)"><polygon points="70,125 395,90 490,145 165,185" fill="#173a6d" stroke="#5b9fff" stroke-width="3"/><polygon points="70,125 165,185 165,290 70,225" fill="#162330" stroke="#738ba4" stroke-width="2"/><polygon points="165,185 490,145 490,245 165,290" fill="#1b2937" stroke="#738ba4" stroke-width="2"/><rect x="245" y="137" width="88" height="58" fill="#4a3517" stroke="#e5ad4f" stroke-width="2"/><circle cx="382" cy="171" r="20" fill="#24384a" stroke="#9ab0c8" stroke-width="2"/><text x="80" y="94" fill="#9fb4cf" font-size="13" font-family="monospace">IBS_GLOBAL_TATA_M6 · VISUAL PREVIEW</text></g>`;
+ else body=`<g transform="translate(105,115)"><polygon points="70,125 395,90 490,145 165,185" fill="#173a6d" stroke="#5b9fff" stroke-width="3"/><polygon points="70,125 165,185 165,290 70,225" fill="#162330" stroke="#738ba4" stroke-width="2"/><polygon points="165,185 490,145 490,245 165,290" fill="#1b2937" stroke="#738ba4" stroke-width="2"/><rect x="230" y="140" width="100" height="58" fill="#4a3517" stroke="#e5ad4f" stroke-width="2"/><circle cx="370" cy="169" r="17" fill="#24384a" stroke="#9ab0c8" stroke-width="2"/><text x="80" y="94" fill="#9fb4cf" font-size="13" font-family="monospace">${p.id==='P01'?'DC-DC CONVERTER':'33570-74Q00-000'} · VISUAL PREVIEW</text></g>`;
+ return `<svg viewBox="0 0 720 500" preserveAspectRatio="xMidYMid meet">${body}<g opacity=".55" stroke="#4d8dff"><line x1="72" y1="402" x2="620" y2="402"/><line x1="100" y1="382" x2="100" y2="420"/><line x1="600" y1="382" x2="600" y2="420"/></g><text x="72" y="440" fill="#6f849c" font-size="11" font-family="monospace">VISUALIZATION PREVIEW — NOT ENGINEERING EVIDENCE</text></svg>`;
+}
+function modelPage(){
+ const views=[['iso','Isometric'],['front','Front'],['top','Top'],['side','Side'],['exploded','Exploded']];
+ return pageHead('3D product view','Engineering visualization surface. Geometry remains separate from evidence; current view is a controlled navigation preview.',
+ `<button class=btn onclick="setPage('Product Map')">Product map</button><button class="btn primary" onclick="setPage('Blueprint Chat')">Ask Blueprint</button>`)+
+ `<div class=grid><div class="card s8"><div class=model-controls>${views.map(v=>`<button class="btn ${modelView===v[0]?'primary':''}" onclick="modelView='${v[0]}';renderApp()">${v[1]}</button>`).join('')}<label class=tiny style="margin-left:auto">Rotation <input class=slider type=range min=-40 max=40 value="${modelAngle}" oninput="modelAngle=+this.value;document.getElementById('angleRead').textContent=this.value+'°'"></label><span id=angleRead class=pill>${modelAngle}°</span></div><div class=model-stage style="margin-top:8px"><div class=grid3d></div><div class=model-caption><div class=eyebrow>3D VIEW · ${modelView.toUpperCase()}</div><div class=h2>${project.name}</div></div><div class=model-legend><span class="pill blue">VISUALIZATION</span><span class="pill gray">NOT EVIDENCE</span></div><div style="transform:rotate(${modelAngle/3}deg);width:100%;height:100%;transition:transform .15s linear">${modelSvg(project)}</div><div style="position:absolute;left:15px;bottom:13px" class=btn-row><button class=btn onclick="toast('Front datum view aligned')">Datum view</button><button class=btn onclick="toast('Dimension callout mode selected')">Callouts</button><button class=btn onclick="toast('Exploded preview selected')">Exploded</button></div></div></div>
+ <div class="card s4"><div class=h2>Feature tree</div><div class=feature-list>${[['Housing / body','Primary geometry'],['Interface / connector','Critical interface'],['Mounting features','Datum-linked'],['Special characteristics','Review-sensitive'],['PCB assembly','Vector source where applicable'],['Evidence overlays','Separate from 3D']].map((x,i)=>`<div class=feature><div><b>${x[0]}</b><span>${x[1]}</span></div><span>${i===3?'FLAG':'LINK'}</span></div>`).join('')}</div><div class=info-box style="margin-top:11px"><div class=info-label>3D scope</div><div class=info-val><span class="status ne">V2</span> Parametric reconstruction · STEP export · exploded assembly sequence</div></div></div>
+ <div class="card s8"><div class=h2>Visual-to-document bridge</div><table class=table><tr><th>Feature</th><th>Source</th><th>Status</th><th></th></tr>${[['Housing dimensions','Drawing review','Evidence-linked'],['Datum scheme','Drawing review','Evidence-missing'],['PCB reference inventory','15007E vector package','Evidence-linked'],['SC/F marker','SC register','Review required']].map(r=>`<tr><td>${r[0]}</td><td class=mono>${r[1]}</td><td><span class="status ${r[2]==='Evidence-linked'?'pass':'flag'}">${r[2]}</span></td><td><button class=btn onclick="setPage('${r[0].includes('PCB')?'Drawings':'Review'}')">Open</button></td></tr>`).join('')}</table></div><div class="card s4"><div class=h2>Visualization policy</div><p class=tiny>3D output can help navigate the engineering context, but it is not an evidence source and cannot satisfy review or export gates.</p></div></div>`;
+}
+
+function simPage(){
+ const sim=[
+  ['SC checksum / drawing validation','Available now','V1','Run rule set','Printed summary vs extracted callouts'],
+  ['BOM-to-child-drawing parity','Available now','V1','Run rule set','Parts-list callouts vs product tree'],
+  ['PCB layer / mirror / marking','Fixture-dependent','V1','Inspect','ADT / ADB / LPL evidence'],
+  ['Standards coverage','Available now','V1','Run rule set','ISO / JASO / VDA / VDG coverage'],
+  ['FEA / structural','Designed for V2','V2','Handoff','Parametric geometry + material inputs'],
+  ['Thermal analysis','Designed for V2','V2','Handoff','Geometry + thermal boundary conditions'],
+  ['Vibration / durability','Designed for V2','V2','Handoff','Test profile + model'],
+  ['Vehicle fitment / packaging','Designed for V2','V2','Handoff','Installation envelope'],
+  ['Assembly sequence / exploded view','Designed for V2','V2','Handoff','Assembly relationship model']
+ ];
+ return pageHead('Simulation & test center','A capability map showing what the product can validate today and what is designed for later handoff.',
+ `<span class="status blue">LOCAL RULE ENGINE</span>`)+
+ `<div class=card><div class=h2>Test / simulation catalog</div>${sim.map((s,i)=>`<div class=sim-row><div><b>${s[0]}</b><div class=tiny>${s[4]}</div></div><div><span class="status ${s[1]==='Available now'?'pass':s[1].startsWith('Fixture')?'flag':'ne'}">${s[1]}</span></div><div><span class=pill>${s[2]}</span></div><div><button class="btn ${s[1]==='Available now'?'primary':''}" onclick="${s[1]==='Available now'?`simResult='${s[0]}';renderApp()`:''}">${s[1]==='Available now'?'Run':'View handoff'}</button></div></div>`).join('')}</div>
+ ${simResult?`<div class=sim-panel><div style="display:flex;justify-content:space-between;align-items:center"><div><div class=eyebrow>RUN CONFIGURATION</div><div class=h2 style="margin-top:3px">${simResult}</div></div><button class=btn onclick="simResult=null;renderApp()">Close</button></div><div class=param-grid><div class=param><label>Revision</label><select><option>${project.revision}</option><option>Prior revision</option></select></div><div class=param><label>Evidence scope</label><select><option>Verified source evidence</option><option>All extracted fields</option></select></div><div class=param><label>Tolerance / rule set</label><input value="Default project rule set"></div><div class=param><label>Reviewer</label><input value="Demo Reviewer"></div></div><div class=btn-row style="margin-top:10px"><button class="btn primary" onclick="toast('${simResult} queued');setTimeout(()=>toast('${simResult} completed with evidence-linked result'),700)">Run validation</button><button class=btn onclick="setPage('Findings')">Open resulting findings</button></div></div>`:''}
+ <div class=grid style="margin-top:12px"><div class="card s6"><div class=h2>Current validated rule families</div><div class=btn-row><span class=pill>SC checksum</span><span class=pill>BOM parity</span><span class=pill>Revision consistency</span><span class=pill>Standards coverage</span><span class=pill>PCB layer</span><span class=pill>PCB mirror</span><span class=pill>PCB marking</span></div></div><div class="card s6"><div class=h2>Required inputs for v2 physics handoff</div><div class=kpis><div class=kpi><b>3D</b><span class=tiny>Parametric model</span></div><div class=kpi><b>MATERIAL</b><span class=tiny>Material / allowables</span></div><div class=kpi><b>BCs</b><span class=tiny>Boundary conditions</span></div><div class=kpi><b>LOADS</b><span class=tiny>Operational profile</span></div></div></div></div>`;
+}
+
+function chatPage(){
+ if(!chat.length) chat=[{who:'ai',text:`Local engineering context loaded for <b>${project.name}</b>. I can navigate the workspace and answer from structured records. I will show my basis for each answer rather than inventing engineering facts.`}];
+ return pageHead('Blueprint Chat','Local structured query surface. The demo assistant navigates the product model without sending drawings, OCR or extracted values outside this machine.')+
+ `<div class=chat><div class=chat-main><div class=chat-stream>${chat.map(m=>`<div class="msg ${m.who}"><div class=who>${m.who==='ai'?'ENGINEERING COPILOT':'YOU'}</div>${m.text}</div>`).join('')}</div><div class=chatbox><textarea id=chatInput placeholder="Ask: Which drawings belong to the PCB package? What standards remain open? Which forms are incomplete? Show me the SC review..."></textarea><button class="btn primary" onclick="sendChat()">Send</button></div><div class=chipbar>${['Show PCB drawings','Open SC review','Which standards are open?','Show incomplete forms','Compare revisions','Show 3D','Run BOM check'].map(x=>`<button class=chip onclick="document.getElementById('chatInput').value='${x}';sendChat()">${x}</button>`).join('')}</div></div>
+ <div class=chat-nav><div class=h2>Workspace map</div>${[
+  ['Current product','Open Product Info'],['All source drawings','Open Drawings'],['SC / standards review','Open Review'],['Failed findings','Open Findings'],['Revision impact','Open Revision Diff'],['3D product surface','Open 3D View'],['Simulation / tests','Open Simulation / Tests'],['Lifecycle work products','Open Work Products'],['Controlled exports','Open Exports']
+ ].map(x=>`<div class=navcard onclick="chatNav('${x[1]}')"><b>${x[0]}</b><div class=tiny>${x[1]}</div></div>`).join('')}<div class=h3 style="margin-top:11px">Evidence basis</div><div class=chat-evidence><div class=ce-card><b>${project.files.length} source drawings</b><span>Workspace inventory</span></div><div class=ce-card><b>${project.standards.length} standards families</b><span>Standards register</span></div><div class=ce-card><b>${project.work.length} work products</b><span>Lifecycle register</span></div><div class=ce-card><b>${findings.length} rule results</b><span>Validation dashboard</span></div></div></div></div>`;
+}
+function chatNav(action){
+ const m={
+ 'Open Product Info':`I navigated to <b>Product Info</b> for ${project.name}. The product context is separate from engineering evidence and shows the source register, lifecycle state and connected work products.`,
+ 'Open Drawings':`I navigated to <b>Drawings</b>. The workspace source inventory contains <b>7 proprietary drawing files</b> across five engineering workspaces: four raster mechanical/product drawings and three PCB PDFs.`,
+ 'Open Review':`I navigated to <b>Review</b>. The checklist tracks GD&T / ISO, ISO, JASO, VDA, VDG, HN-series and REACH / ELV / IMDS, with evidence-backed review state.`,
+ 'Open Findings':`I navigated to <b>Findings</b>. Current demo blockers include SC checksum, BOM parity, a standards flag and one not-evaluable PCB mirror check.`,
+ 'Open Revision Diff':`I navigated to <b>Revision Diff</b>. The visual + structured comparison highlights the special-characteristic change and escalates it.`,
+ 'Open 3D View':`I navigated to <b>3D View</b>. This is a visualization surface only; parametric reconstruction and STEP generation remain v2.`,
+ 'Open Simulation / Tests':`I navigated to <b>Simulation / Tests</b>. Current rule families can be queued; FEA, thermal, vibration and fitment are v2 handoff surfaces.`,
+ 'Open Work Products':`I navigated to <b>Work Products</b>. Each of the five project workspaces is grouped with its project-specific lifecycle forms, registers, spreadsheets, reports and controlled exports.`,
+ 'Open Exports':`I navigated to <b>Exports</b>. The release gate stays blocked until the verification conditions are cleared.`
+ }[action];
+ chat.push({who:'ai',text:m});page=action.replace('Open ','');renderApp();
+}
+function sendChat(){
+ const el=document.getElementById('chatInput');const q=el.value.trim();if(!q)return;
+ chat.push({who:'user',text:q}); const l=q.toLowerCase(); let answer=''; let nav=null; let actions=[];
+ const drawingCount=projects.reduce((a,p)=>a+p.files.length,0);
+ if(l.includes('pcb')&&l.includes('drawing')){answer=`The workspace contains <b>three PCB source drawings</b>: 15007E_ADT.pdf, 15007E_ADB.pdf and 15007E_--_LPL.pdf. The LPL package is multisheet and vector-native.`;nav='Drawings';actions=['Open Drawings'];}
+ else if((l.includes('form')||l.includes('template')||l.includes('excel'))&&(l.includes('incomplete')||l.includes('open')||l.includes('need'))){answer=`The lifecycle register is grouped by project. Controlled exports are gated, while source inventory, extraction records and review artifacts can be progressed. I can open the work-product register and show the project-specific package.`;nav='Work Products';actions=['Open Work Products'];}
+ else if(l.includes('standard')||l.includes('gdt')||l.includes('jaso')||l.includes('vda')){answer=`The Review checklist tracks <b>GD&T / ISO, ISO, JASO, VDA, VDG, HN-series, and REACH / ELV / IMDS</b>. VDA 19 is explicitly surfaced in the demo review path.`;nav='Review';actions=['Open Review'];}
+ else if(l.includes('sc/f')||l.includes('special characteristic')||l.includes('sc checksum')){answer=`The active review path contains an evidence-backed <b>SC/F — 3</b> field, while the Findings dashboard shows a checksum discrepancy between the printed summary and extracted callouts.`;nav='Review';actions=['Open Review','Open Findings'];}
+ else if(l.includes('revision')||l.includes('change')){answer=`The revision diff shows a controlled <b>SC/F 2 → 3</b> change, so the review path escalates the change before verification.`;nav='Revision Diff';actions=['Open Revision Diff'];}
+ else if(l.includes('3d')||l.includes('render')){answer=`The 3D surface provides a navigational product visualization. Parametric reconstruction, STEP export and exploded assembly sequence are explicitly v2.`;nav='3D View';actions=['Open 3D View'];}
+ else if(l.includes('simulation')||l.includes('fea')||l.includes('thermal')||l.includes('vibration')){answer=`Current executable rule families include SC checksum, BOM parity, standards coverage and PCB validation. FEA, thermal and vibration are shown as v2 handoff surfaces.`;nav='Simulation / Tests';actions=['Open Simulation / Tests'];}
+ else if(l.includes('finding')||l.includes('fail')){answer=`The active demo has <b>${findings.filter(f=>f[1]==='fail').length} fail</b>, <b>${findings.filter(f=>f[1]==='flag').length} flag</b>, and <b>${findings.filter(f=>f[1]==='not_evaluable').length} not_evaluable</b> outcomes.`;nav='Findings';actions=['Open Findings'];}
+ else if(l.includes('product info')||l.includes('about this product')){answer=`The active product is <b>${project.name}</b>: ${project.subject}. It has ${project.files.length} source drawing${project.files.length>1?'s':''}, ${project.standards.length} standard families and ${project.work.length} lifecycle work products.`;nav='Product Info';actions=['Open Product Info'];}
+ else if(l.includes('drawings')||l.includes('drawing count')){answer=`The full workspace source inventory is <b>${drawingCount} drawing files</b> across five project contexts: four TIF/TIFF mechanical/product drawings and three PDF PCB drawings.`;nav='Drawings';actions=['Open Drawings'];}
+ else {answer=`I can navigate structured product context. Ask about <b>drawings</b>, <b>forms/templates</b>, <b>standards</b>, <b>SC/F</b>, <b>findings</b>, <b>revision changes</b>, <b>3D</b>, or <b>simulations</b>.`}
+ if(actions.length) answer += `<div class=ai-action>${actions.map(a=>`<button class=btn onclick="chatNav('${a}')">${a}</button>`).join('')}</div>`;
+ chat.push({who:'ai',text:answer});renderApp();if(nav)setTimeout(()=>{page=nav;renderApp()},180);
+}
+
+function workProductsPage(){
+ const allRows=projects.flatMap(p=>p.work.map(name=>{const cat=lifecycleCatalog.find(x=>x[0]===name)||[name,'Work product','Lifecycle','Project-specific deliverable'];let state=['Source inventory','Normalized document package','Title-block record'].includes(name)?'complete':name.includes('Verification')?'blocked':(name.includes('Excel')||name.includes('Word')||name.includes('PPTX'))?'gated':name.includes('Audit')?'live':(p.id==='P03'&&name.includes('Special-characteristic'))?'in review':'ready';return {p,name,type:cat[1],gate:cat[2],state};}));
+ let visible=filterWork==='All'?allRows:allRows.filter(r=>r.type.toLowerCase().includes(filterWork.toLowerCase()));
+ return pageHead('Lifecycle work products','Project-specific templates, forms, registers, spreadsheets, reports and controlled outputs. Every project has its own lifecycle package.',
+  `<div class=filter-row><select onchange="filterWork=this.value;renderApp()"><option>All</option><option>Excel</option><option>Form</option><option>Report</option><option>Audit</option></select><button class=btn onclick="toast('Work-product package review requested')">Request package review</button></div>`)+
+ `<div class=grid><div class="card s3"><div class=h2>Workspace coverage</div><div class=metric>${projects.length}</div><div class=tiny>project-specific workspaces</div><div class=kpis style="margin-top:10px"><div class=kpi><b>${visible.length}</b><span class=tiny>VISIBLE ITEMS</span></div><div class=kpi><b>${projects.reduce((a,p)=>a+p.work.length,0)}</b><span class=tiny>TOTAL RECORDS</span></div></div></div><div class="card s9"><div class=h2>Lifecycle model</div><div class=rail-strip><div class=rail-item><div><b>INPUT</b><br><span>Source inventory</span></div><span>01</span></div><div class=rail-item><div><b>EXTRACT</b><br><span>Records / registers</span></div><span>04+</span></div><div class=rail-item><div><b>VALIDATE</b><br><span>Rules / findings</span></div><span>02</span></div><div class=rail-item><div><b>CONTROL</b><br><span>Verify / export</span></div><span>03+</span></div></div></div></div>
+ <div class=card style="margin-top:12px"><div class=h2>Project packages</div><div class=group-grid>${projects.map(p=>{const rows=visible.filter(r=>r.p.id===p.id);return `<div class="project-group ${workOpen[p.id]?'open':''}"><div class=project-group-head onclick="workOpen['${p.id}']=!workOpen['${p.id}'];renderApp()"><div><b>${p.name}</b><div class=tiny>${p.short} · ${p.files.length} source drawing${p.files.length>1?'s':''} · ${p.work.length} work products</div></div><div class=btn-row><span class="status ${p.state==='BLOCKED'?'flag':p.state==='VALIDATION FLAGGED'?'fail':'info'}">${p.state}</span><span class=pill>${workOpen[p.id]?'COLLAPSE':'OPEN'}</span></div></div>${workOpen[p.id]?`<div class=project-group-body>${rows.map(r=>`<div class=form-row><div><div class=name>${r.name}</div><div class=meta>${r.type} · ${r.gate}</div></div><span class="status ${r.state==='complete'||r.state==='ready'?'pass':r.state==='blocked'?'fail':r.state==='gated'?'flag':'info'}">${r.state}</span><div><div class=meta>${r.state==='gated'?'Verified data only':r.state==='blocked'?'Blocked by verification':'Project lifecycle item'}</div></div><button class=btn onclick="toast('${r.name} opened for ${p.short}')">Open</button></div>`).join('')}</div>`:''}</div>`}).join('')}</div></div>`;
+}
+
+function exportsPage(){
+ return pageHead('Export center','Controlled Excel, Word and PPTX outputs generated only from verified data.',
+ `<button class=btn onclick="setPage('Work Products')">Work-product register</button>`)+
+ `<div class=grid><div class="card s7"><div class=h2>Verification gate</div><div class=btn-row><span class="status fail">BLOCKED</span><span class="status fail">2 FAILED FINDINGS</span><span class="status flag">1 LOW-CONFIDENCE</span><span class="status ne">1 NOT EVALUABLE</span></div><div style="margin-top:12px"><div class=progress><span style="width:63%"></span></div><div class=tiny style="margin-top:5px">Demo readiness 63% · exported records would not yet be trustworthy as a verified engineering release.</div></div></div>
+ <div class="card s5"><div class=h2>Available controlled artifacts</div><div class=btn-row><span class=pill>Excel characteristic sheet</span><span class=pill>Word compliance summary</span><span class=pill>PPTX engineering review pack</span></div><div class=tiny style="margin-top:10px">All artifacts carry product, revision, evidence and audit context.</div></div>
+ <div class="card all"><div class=h2>Export history</div><table class=table><tr><th>Artifact</th><th>Format</th><th>Snapshot</th><th>State</th><th>Action</th></tr><tr><td>SC / characteristic review</td><td>Excel</td><td class=mono>SNAP-DEMO-04</td><td><span class="status flag">BLOCKED</span></td><td><button class=btn disabled>Generate</button></td></tr><tr><td>Engineering review pack</td><td>PPTX</td><td class=mono>SNAP-DEMO-04</td><td><span class="status flag">BLOCKED</span></td><td><button class=btn disabled>Generate</button></td></tr></table></div></div>`;
+}
+
+function adminPage(){
+ return pageHead('Administration','Local runtime policy, roles and audit controls.')+
+ `<div class=grid><div class="card s6"><div class=h2>Runtime policy</div><p>Network <span class="status pass">LOCAL ONLY</span></p><p>Outbound AI <span class="status pass">DISABLED</span></p><p>Source mutation <span class="status pass">BLOCKED</span></p><p>Evidence requirement <span class="status pass">ENFORCED</span></p><p>Export gate <span class="status pass">ENFORCED</span></p></div><div class="card s6"><div class=h2>Review roles</div><table class=table><tr><td>Engineer Reviewer</td><td>Review · Correct · Flag</td></tr><tr><td>QA Lead</td><td>Review · Resolve · Verify</td></tr><tr><td>Administrator</td><td>Policy · Users · Audit</td></tr></table></div><div class="card all"><div class=h2>Traceability chain</div><div class=kpis>${['Source file','Page','Region','Crop','OCR pass','Rule','Reviewer','Export'].map(x=>`<div class=kpi><b>${x}</b><span class=tiny>immutable link</span></div>`).join('')}</div></div></div>`;
+}
+
+window.addEventListener('keydown',e=>{
+ if(!entered)return;
+ if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
+ if(e.key==='Escape'&&drawer){drawer=null;modal=null;renderApp();return;}
+ if(e.key==='?'&&!['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)){modal={title:'Keyboard shortcuts',field:{value:'',e:true,a:[]}};renderApp();return;}
+ if(page!=='Review')return;
+ const i=fields.findIndex(f=>f.id===selectedField);
+ if(e.key.toLowerCase()==='j'){selectedField=fields[(i+1)%fields.length].id;fieldJustChanged=true;renderApp()}
+ if(e.key.toLowerCase()==='k'){selectedField=fields[(i-1+fields.length)%fields.length].id;fieldJustChanged=true;renderApp()}
+ if(e.key.toLowerCase()==='a')acceptField();
+ if(e.key.toLowerCase()==='f')flagField();
+ if(e.key.toLowerCase()==='c')correctField();
+});
+function showRuntimeError(err){
+ const msg=(err&&err.message)?err.message:String(err);
+ const stack=(err&&err.stack)?err.stack:'';
+ const el=document.getElementById('app');
+ if(el) el.innerHTML=`<div class=boot-fallback><div class=boot-mark>!</div><div class=boot-title>Workspace failed to start</div><div class=boot-sub style="max-width:680px;text-align:center;margin-top:8px">${msg.replace(/[<>]/g,'')}</div><pre style="margin-top:14px;padding:12px;background:#11171e;border:1px solid #3a4655;border-radius:6px;max-width:86vw;overflow:auto;color:#8fa1b8;font:10px ui-monospace,monospace">${stack.replace(/[<>]/g,'')}</pre><button class="btn primary" style="margin-top:12px" onclick="location.reload()">Reload workspace</button></div>`;
+}
+window.addEventListener('error',e=>{ if(e.error) showRuntimeError(e.error); });
+try{ renderApp(); }catch(err){ showRuntimeError(err); }
+</script>
+</body>
+</html>

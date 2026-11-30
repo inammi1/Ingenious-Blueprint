@@ -160,7 +160,8 @@ table,.metric,.mono,.kpi b{font-variant-numeric:tabular-nums}
 .modal{width:min(560px,92vw);background:#11171e;border:1px solid #3a4655;border-radius:9px;box-shadow:var(--shadow);padding:16px}
 .modal h3{margin:0 0 8px}.modal p{font-size:11px;color:var(--muted);line-height:1.5}
 .welcome{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:
- radial-gradient(circle at 50% 38%,#152238 0,#0b0d0f 55%);}{position:absolute;inset:0;background-image:linear-gradient(#2b3d5433 1px,transparent 1px),linear-gradient(90deg,#2b3d5433 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(circle at 50% 40%,#000 0%,transparent 72%);opacity:.75}
+ radial-gradient(circle at 50% 38%,#152238 0,#0b0d0f 55%);}
+.welcome .hero-grid{position:absolute;inset:0;background-image:linear-gradient(#2b3d5433 1px,transparent 1px),linear-gradient(90deg,#2b3d5433 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(circle at 50% 40%,#000 0%,transparent 72%);opacity:.75}
 .welcome-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px;padding:24px}
 .welcome-wordmark{font-size:34px;font-weight:850;letter-spacing:.07em}
 .welcome-wordmark span{color:var(--blue)}
@@ -747,7 +748,10 @@ renderApp();
 
   // Ground the demo in the supplied workspace inventory: 7 source drawings, not 8.
   const pcb=projects.find(p=>p.id==='P05');
-  if(pcb){pcb.files=pcb.files.filter(f=>f[0]!=='15007E_PANEL_LAYOUT.pdf');}
+  if(pcb){
+    pcb.files=pcb.files.filter(f=>f[0]!=='15007E_PANEL_LAYOUT.pdf');
+    if(pcb.info) pcb.info.drawings='3 source drawings · 1 multisheet package';
+  }
 
   // Deterministic status so a refresh never changes the apparent product state.
   function workState(name,pid){
@@ -786,6 +790,49 @@ renderApp();
 
   const stdState={};
   standards.forEach(s=>{stdState[s[0]]=s[2]==='check';});
+  let consoleManifest=null;
+  function recordsForProject(p){
+    if(!consoleManifest)return [];
+    const key=p.short.toLowerCase();
+    return consoleManifest.drawings.filter(d=>{
+      const source=(d.sourceFile||'').toLowerCase();
+      return source.includes(key) || d.drawingId.toLowerCase().includes(key);
+    });
+  }
+  function applyRepositoryData(){
+    const records=recordsForProject(project);
+    if(!records.length)return;
+    const record=records[0];
+    const title=record.titleBlock||{};
+    const number=fields.find(f=>f.id==='F-001');
+    const standard=fields.find(f=>f.id==='F-003');
+    const revision=fields.find(f=>f.id==='F-005');
+    if(number&&title.document_no)number.value=title.document_no;
+    if(standard&&record.standards[0])standard.value=record.standards[0];
+    if(revision&&title.revision)revision.value=title.revision;
+    if(record.standards.length){
+      standards.splice(0,standards.length,...record.standards.map((name,index)=>[
+        name,'Repository-detected standard citation',index===0?'review':'check',
+        'Detected in the stored extraction record'
+      ]));
+    }
+    const checksum=record.findings[0];
+    if(checksum){
+      findings.splice(0,findings.length,[
+        'SC checksum',checksum.status,'critical',project.short,
+        'Printed summary',checksum.evidence||'Stored extraction finding'
+      ]);
+    }
+  }
+  function loadRepositoryManifest(){
+    if(typeof fetch!=='function')return;
+    fetch('console-data.json').then(response=>response.ok?response.json():null).then(data=>{
+      if(!data||!Array.isArray(data.drawings))return;
+      consoleManifest=data;
+      applyRepositoryData();
+      renderApp();
+    }).catch(()=>{});
+  }
   function syncFieldContext(){
     const num=fields.find(f=>f.id==='F-001'); if(num) num.value=project.short;
     const rev=fields.find(f=>f.id==='F-005'); if(rev) rev.value=project.revision;
@@ -797,6 +844,7 @@ renderApp();
     drawingView='board';
     selectedField='F-002';
     syncFieldContext();
+    applyRepositoryData();
     chat=[];
     renderApp();
   };
@@ -883,6 +931,12 @@ renderApp();
     let out=original.reviewPage()
       .replace('15007E_PANEL_LAYOUT.pdf','DERIVED · MANUFACTURING PANEL VIEW')
       .replace('Manufacturing panel view','Derived manufacturing panel view');
+    const record=recordsForProject(project)[0];
+    const crop=record&&record.evidence&&record.evidence.title_block&&record.evidence.title_block.cropPath;
+    if(crop){
+      out=out.replace(/<div class=evidence-crop><div>[\s\S]*?<\/div><\/div>/,
+        `<div class=evidence-crop><img src="${safe(crop)}" alt="Stored title block evidence crop" style="max-width:100%;max-height:100%;object-fit:contain"></div>`);
+    }
     let i=0;
     out=out.replace(/<input type=checkbox[^>]*>/g,()=>{
       const name=standards[i%standards.length][0];
@@ -904,6 +958,7 @@ renderApp();
     });
     window.__ibOriginalKeyHandler=true;
   }
+  loadRepositoryManifest();
 })();
 </script>
 </body>

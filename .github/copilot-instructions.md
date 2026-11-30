@@ -44,4 +44,10 @@ On architecture and config:
 - do not bake in OS-specific paths or environment assumptions
 - preserve the GSD/TDD gate flow
 
+## Copilot subagents
+- Use Codebase Scout for bounded, read-only investigation; keep task sequencing and decisions in the main agent.
+- Use Implementer only for a scoped task with its requirement identified and a failing test established; avoid overlapping edits.
+- Use Code Reviewer after implementation for a read-only review of the diff and relevant tests.
+- Never provide hosted agents with proprietary drawings, crops, OCR output, or extracted drawing records. Do not inspect `data/drawings/raw/` or `data/training data/` for code tasks.
+
 This repo is confidential and must remain private. Treat it as a local engineering asset, not as a public SaaS or cloud AI playground.
